@@ -30,3 +30,27 @@
     <a class="me" href="#/me" title="Your profile & progress">
       <span class="xpring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3.5"/><circle id="xpRing" cx="20" cy="20" r="18" fill="none" stroke="url(#gradA)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="113" transform="rotate(-90 20 20)"/></svg><b id="lvlNum">1</b><span class="xppop" id="xpPop"></span></span>
       <span class="meinfo"><b id="rankLabel">Listener</b><small id="xpLabel">0/150 XP</small></span>
+    </a>
+    <div class="sound">
+      <button class="iconbtn" id="soundBtn" title="Sound settings" aria-expanded="false">🔊</button>
+      <div class="pop" id="soundPop">
+        <h4>Sound</h4>
+        <div class="instpick" id="instPick"></div>
+        <label class="field">Volume <input type="range" id="vol" min="0" max="100" value="70"></label>
+        <h4>Piano labels</h4>
+        <label class="switch"><input type="checkbox" id="showNames" checked><i></i>Note names</label>
+        <label class="switch"><input type="checkbox" id="showKeys" checked><i></i>Computer-key letters</label>
+        <label class="switch"><input type="checkbox" id="showColors" checked><i></i>Rainbow note colours</label>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<div class="piano-drawer" id="pianoWrap">
+  <div class="pbar">
+    <span class="ptitle">🎹 Piano</span>
+    <span class="oct" id="octInfo"></span>
+    <span class="oct hide-sm">Play with <kbd>A</kbd>–<kbd>'</kbd> white · <kbd>W</kbd><kbd>E</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd> black · <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd> octave</span>
+    <button class="iconbtn sm" id="pianoClose" title="Hide piano">✕</button>
