@@ -1,0 +1,8 @@
+/* =========================================================
+   Melodia — "neon concert" design system
+   ========================================================= */
+:root{
+  --bg:#07060f;--bg2:#0d0b1c;--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.075);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+  --text:#f5f3ff;--muted:#a9a4c9;--dim:#6f6a92;
+  --a1:#7c5cff;--a2:#00e0ff;--a3:#ff4fd8;--gold:#ffd23f;--good:#3ee69a;--bad:#ff5577;
+  --grad:linear-gradient(120deg,#00e0ff,#7c5cff 50%,#ff4fd8);
