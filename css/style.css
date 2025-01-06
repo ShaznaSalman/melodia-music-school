@@ -6,3 +6,22 @@
   --text:#f5f3ff;--muted:#a9a4c9;--dim:#6f6a92;
   --a1:#7c5cff;--a2:#00e0ff;--a3:#ff4fd8;--gold:#ffd23f;--good:#3ee69a;--bad:#ff5577;
   --grad:linear-gradient(120deg,#00e0ff,#7c5cff 50%,#ff4fd8);
+  --r:20px;--hdr:68px;--pianoH:206px;
+  --display:'Bricolage Grotesque','Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;
+  --body:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.55;-webkit-font-smoothing:antialiased;padding-top:var(--hdr);transition:padding .35s var(--ease)}
+body.piano-on{padding-bottom:var(--pianoH)}
+a{color:var(--a2);text-decoration:none}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:800}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1.12rem;font-weight:700;margin-bottom:6px}
+p{margin-bottom:.35em}
+kbd{display:inline-block;font:600 .72rem var(--body);padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid var(--line2);border-bottom-width:2px;color:var(--text);margin:0 1px}
+code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px;font-size:.9em}
+::selection{background:var(--a1)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:10px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
