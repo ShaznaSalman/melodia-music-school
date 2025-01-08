@@ -25,3 +25,14 @@ kbd{display:inline-block;font:600 .72rem var(--body);padding:1px 6px;border-radi
 code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px;font-size:.9em}
 ::selection{background:var(--a1)}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:10px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- living background ---------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 50% -20%,#1b1440 0%,var(--bg) 60%)}
+.bg i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 28s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:#7c5cff;left:-15vmax;top:-10vmax}
+.bg i:nth-child(2){background:#00c2ff;right:-20vmax;top:10vmax;animation-duration:34s;opacity:.18}
+.bg i:nth-child(3){background:#ff4fd8;left:30vmax;bottom:-30vmax;animation-duration:40s;opacity:.16}
+.bg i:nth-child(4){background:#ffa62b;right:10vmax;bottom:-35vmax;animation-duration:46s;opacity:.08}
+.bg::after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(#000,transparent 70%)}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,4vmax) scale(1.1)}100%{transform:translate(-4vmax,8vmax) scale(.95)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
