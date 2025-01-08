@@ -36,3 +36,14 @@ code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px;font-siz
 .bg::after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(#000,transparent 70%)}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,4vmax) scale(1.1)}100%{transform:translate(-4vmax,8vmax) scale(.95)}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
+
+/* ---------- header ---------- */
+.top{position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:50;display:flex;align-items:center;gap:18px;padding:0 22px;
+  background:rgba(7,6,15,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--text);font:800 1.35rem var(--display);letter-spacing:-.02em}
+.logo-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--grad);font-size:1.3rem;box-shadow:0 6px 24px -6px #7c5cffaa;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 6px 34px -2px #ff4fd899}}
+.nav{display:flex;gap:4px;margin:0 auto;padding:5px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px}
+.nav a{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:12px;color:var(--muted);font-weight:600;font-size:.95rem;transition:.25s var(--ease);position:relative}
+.nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav a.active{color:#fff;background:linear-gradient(135deg,rgba(124,92,255,.55),rgba(255,79,216,.35));box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),0 8px 24px -10px #7c5cff}
