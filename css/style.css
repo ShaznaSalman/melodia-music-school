@@ -61,3 +61,15 @@ code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px;font-siz
 .xppop{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font:800 .85rem var(--display);color:var(--gold);opacity:0;pointer-events:none;white-space:nowrap;text-shadow:0 0 12px #ffd23f}
 .xppop.go{animation:xpPop 1.3s var(--ease)}
 @keyframes xpPop{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,-14px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-34px)}}
+.meinfo{display:flex;flex-direction:column;line-height:1.15}
+.meinfo b{font-size:.9rem}.meinfo small{color:var(--muted);font-size:.74rem}
+.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--text);font-size:1.05rem;cursor:pointer;transition:.2s;display:grid;place-items:center}
+.iconbtn:hover{background:var(--glass2);border-color:var(--line2)}
+.iconbtn.sm{width:30px;height:30px;font-size:.85rem;border-radius:9px}
+.sound{position:relative}
+.pop{position:absolute;right:0;top:52px;width:300px;padding:18px;border-radius:18px;background:rgba(20,17,40,.94);backdrop-filter:blur(20px);border:1px solid var(--line2);box-shadow:0 30px 60px -20px #000;
+  opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;transition:.22s var(--ease);z-index:70}
+.pop.open{opacity:1;transform:none;pointer-events:auto}
+.pop h4{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:4px 0 10px}
+.pop h4:not(:first-child){margin-top:16px}
+.instpick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
