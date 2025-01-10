@@ -47,3 +47,17 @@ code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px;font-siz
 .nav a{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:12px;color:var(--muted);font-weight:600;font-size:.95rem;transition:.25s var(--ease);position:relative}
 .nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 .nav a.active{color:#fff;background:linear-gradient(135deg,rgba(124,92,255,.55),rgba(255,79,216,.35));box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),0 8px 24px -10px #7c5cff}
+.ni{font-size:1.05rem}
+.hright{display:flex;align-items:center;gap:12px}
+.streak{display:flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:rgba(255,166,43,.1);border:1px solid rgba(255,166,43,.25);font-weight:700;color:#ffc56b}
+.flame{display:inline-block;animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{50%{transform:scale(1.15) rotate(-6deg)}}
+.me{display:flex;align-items:center;gap:10px;color:var(--text);padding:4px 12px 4px 4px;border-radius:999px;transition:.2s}
+.me:hover{background:rgba(255,255,255,.06)}
+.xpring{position:relative;width:42px;height:42px;display:grid;place-items:center}
+.xpring svg{position:absolute;inset:0;width:100%;height:100%}
+.xpring circle{transition:stroke-dashoffset 1s var(--ease)}
+.xpring b{font:800 .95rem var(--display)}
+.xppop{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font:800 .85rem var(--display);color:var(--gold);opacity:0;pointer-events:none;white-space:nowrap;text-shadow:0 0 12px #ffd23f}
+.xppop.go{animation:xpPop 1.3s var(--ease)}
+@keyframes xpPop{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,-14px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-34px)}}
