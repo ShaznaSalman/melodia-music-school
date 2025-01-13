@@ -73,3 +73,19 @@ code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px;font-siz
 .pop h4{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:4px 0 10px}
 .pop h4:not(:first-child){margin-top:16px}
 .instpick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.instpick button{padding:8px 2px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--text);cursor:pointer;font-size:.68rem;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.2s}
+.instpick button span{font-size:1.25rem}
+.instpick button.on{border-color:var(--a1);background:rgba(124,92,255,.25);box-shadow:0 0 0 1px var(--a1)}
+.field{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--muted)}
+.field input{flex:1}
+.switch{display:flex;align-items:center;gap:10px;font-size:.9rem;cursor:pointer;padding:5px 0}
+.switch input{display:none}
+.switch i{width:36px;height:20px;border-radius:20px;background:rgba(255,255,255,.14);position:relative;transition:.2s;flex:none}
+.switch i::after{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s var(--ease)}
+.switch input:checked+i{background:var(--a1)}
+.switch input:checked+i::after{left:18px}
+
+/* ---------- page layout ---------- */
+#main{max-width:1320px;margin:0 auto;padding:30px 28px 60px}
+.view{animation:viewIn .5s var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
