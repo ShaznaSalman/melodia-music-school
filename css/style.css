@@ -89,3 +89,17 @@ code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px;font-siz
 #main{max-width:1320px;margin:0 auto;padding:30px 28px 60px}
 .view{animation:viewIn .5s var(--ease)}
 @keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--a2)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:1.04rem;max-width:760px;margin:6px 0 22px}
+.hint,.muted{color:var(--muted);font-size:.9rem}
+.backlink{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-size:.9rem;padding:6px 12px 6px 8px;border-radius:10px;margin-bottom:14px;transition:.2s}
+.backlink:hover{color:var(--text);background:var(--glass)}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.page-head .sub{margin-bottom:0}
+.section-title{display:flex;align-items:center;gap:12px;margin:34px 0 14px;font-size:1.3rem}
+.section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+
+/* ---------- primitives ---------- */
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px;backdrop-filter:blur(8px);position:relative}
+.card>h2:first-child,.card>h3:first-child{margin-bottom:10px}
