@@ -132,3 +132,14 @@ input[type=checkbox]{accent-color:var(--a1)}
 .tog{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
 .tog b{color:var(--text);min-width:28px}
 .tip{background:linear-gradient(135deg,rgba(255,210,63,.1),rgba(255,166,43,.05));border:1px solid rgba(255,210,63,.25);border-radius:14px;padding:12px 16px;margin:14px 0;color:#ffeab0}
+.warnbox{background:rgba(255,85,119,.1);border:1px solid rgba(255,85,119,.3);border-radius:14px;padding:12px 16px;margin:12px 0}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.b-basic{background:rgba(62,230,154,.15);color:#7dffc4}.b-inter{background:rgba(0,224,255,.14);color:#8eefff}.b-adv{background:rgba(255,79,216,.15);color:#ffa3ec}
+.progress{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--grad);border-radius:8px;transition:width .8s var(--ease)}
+.pathbar{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);font:600 .9rem var(--body);cursor:default;transition:.2s}
+button.chip{cursor:pointer}button.chip:hover{border-color:var(--line2);background:rgba(255,255,255,.1)}
+.chip.on{background:rgba(124,92,255,.3);border-color:var(--a1)}
+.chip.done{background:rgba(62,230,154,.14);border-color:rgba(62,230,154,.4);color:#bfffe3}
