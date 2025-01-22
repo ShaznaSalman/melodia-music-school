@@ -167,3 +167,16 @@ table.simple tr:last-child td{border-bottom:0}
 
 /* tiles (generic clickable cards) */
 .tile{display:flex;flex-direction:column;gap:4px;padding:20px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);color:var(--text);position:relative;overflow:hidden;
+  transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;cursor:pointer;font:inherit;text-align:left}
+.tile:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 20px 40px -20px rgba(124,92,255,.6)}
+.tile b{font:700 1.08rem var(--display)}
+.tile small{color:var(--muted);font-size:.86rem}
+.tile .ic{font-size:2rem;margin-bottom:6px}
+.tile .done{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:var(--good);color:#04130c;display:grid;place-items:center;font-weight:800;font-size:.8rem}
+
+/* play buttons inside lessons */
+.play{display:inline-flex;align-items:center;gap:7px;margin:3px 4px 3px 0;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid rgba(0,224,255,.35);background:rgba(0,224,255,.08);color:#bdf7ff;
+  font:600 .86rem var(--body);cursor:pointer;transition:.2s var(--ease)}
+.play::before{content:'';width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:4px}
+.play:hover{background:rgba(0,224,255,.2);box-shadow:0 0 22px -6px var(--a2);transform:translateY(-1px)}
+.play:active{transform:scale(.96)}
