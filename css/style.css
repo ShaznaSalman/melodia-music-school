@@ -180,3 +180,25 @@ table.simple tr:last-child td{border-bottom:0}
 .play::before{content:'';width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:4px}
 .play:hover{background:rgba(0,224,255,.2);box-shadow:0 0 22px -6px var(--a2);transform:translateY(-1px)}
 .play:active{transform:scale(.96)}
+
+/* youtube links */
+.ytlist{display:flex;flex-direction:column;gap:8px}
+.yt{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(255,0,0,.06);border:1px solid rgba(255,60,60,.2);color:var(--text);font-size:.9rem;font-weight:500;transition:.2s}
+.yt::before{content:'▶';display:grid;place-items:center;width:28px;height:20px;border-radius:6px;background:#ff2d2d;color:#fff;font-size:.6rem;flex:none}
+.yt:hover{background:rgba(255,0,0,.13);border-color:rgba(255,60,60,.45);transform:translateX(3px)}
+
+/* lesson body content */
+.lbody{font-size:1.02rem}
+.lbody h3{font-size:1.25rem;margin:20px 0 8px;color:#fff}
+.lbody h3:first-child{margin-top:0}
+.lbody p,.lbody li{color:#dcd8f5}
+.lbody ul,.lbody ol{margin:6px 0 10px 22px}
+.lbody li{margin:4px 0}
+.lbody b{color:#fff}
+.lbody table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.92rem}
+.lbody td,.lbody th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.lbody .staff{max-width:520px}
+
+/* ---------- staff / chord boxes ---------- */
+.staff{width:100%;max-width:620px;background:#f7f5ff;border-radius:16px;padding:6px;display:block;box-shadow:0 14px 40px -18px #7c5cff}
+.cbox{background:#f7f5ff;border-radius:14px;padding:8px 6px 2px;cursor:pointer;transition:.25s var(--ease)}
