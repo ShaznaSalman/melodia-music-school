@@ -230,3 +230,18 @@ table.simple tr:last-child td{border-bottom:0}
 .fstring{display:grid;position:relative}
 .fstring::before{content:'';position:absolute;left:50px;right:0;top:50%;height:var(--sw,1px);background:linear-gradient(90deg,#d8d2c2,#a7a095);transform:translateY(-50%);opacity:.85}
 .fcell{height:32px;display:grid;place-items:center;border-right:2px solid #b8b09a55;position:relative;cursor:pointer;z-index:1}
+.fcell.open{border-right:5px solid #efe7d0;background:rgba(0,0,0,.25)}
+.fcell span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.66rem;font-weight:800;opacity:0;transform:scale(.4);transition:.25s var(--ease);background:var(--nc);color:#140f24}
+.fcell.show span{opacity:1;transform:scale(1);box-shadow:0 0 12px -2px var(--nc)}
+.fcell.root span{outline:3px solid #fff;outline-offset:1px}
+.fcell:hover span{opacity:.7;transform:scale(.9)}
+.fcell.hit span{opacity:1;transform:scale(1.25)}
+.fnums{display:grid;color:var(--muted);font-size:.7rem;text-align:center;margin-top:4px}
+body.nocolors .fcell span{background:var(--a1);color:#fff}
+
+/* ---------- drum machine / metronome ---------- */
+.dm{display:grid;grid-template-columns:90px repeat(16,minmax(28px,1fr));gap:5px;min-width:640px}
+.dm .lab{font-size:.8rem;color:var(--muted);display:flex;align-items:center}
+.step{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;transition:background .15s,transform .1s}
+.step.beat{background:rgba(255,255,255,.1)}
+.step.on{background:var(--grad);border-color:transparent;box-shadow:0 0 14px -4px var(--a3)}
