@@ -245,3 +245,18 @@ body.nocolors .fcell span{background:var(--a1);color:#fff}
 .step{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;transition:background .15s,transform .1s}
 .step.beat{background:rgba(255,255,255,.1)}
 .step.on{background:var(--grad);border-color:transparent;box-shadow:0 0 14px -4px var(--a3)}
+.step.playing{outline:2px solid #fff;transform:scale(1.08)}
+.beats{display:flex;gap:12px;justify-content:center;margin:24px 0 10px}
+.beat{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid var(--line2);transition:.08s}
+.beat.first{border-color:var(--a3)}
+.beat.on{background:var(--a2);box-shadow:0 0 30px var(--a2);transform:scale(1.18)}
+.beat.first.on{background:var(--a3);box-shadow:0 0 30px var(--a3)}
+.tapzone{margin:12px auto;max-width:520px;padding:30px;border-radius:20px;border:2px dashed var(--line2);text-align:center;font:800 1.2rem var(--display);letter-spacing:.1em;color:var(--muted);cursor:pointer;user-select:none;transition:.1s}
+.tapzone.hit{background:rgba(0,224,255,.15);border-color:var(--a2);color:#fff;transform:scale(.98)}
+.circle svg{width:100%;max-width:460px;display:block;margin:0 auto}
+.circle .seg{cursor:pointer;transition:opacity .2s}
+.circle .seg:hover{opacity:.8}
+
+/* ---------- piano drawer ---------- */
+.piano-drawer{position:fixed;left:0;right:0;bottom:0;height:var(--pianoH);z-index:40;padding:0 14px 12px;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,rgba(14,11,30,.86),rgba(7,6,15,.97));backdrop-filter:blur(18px);border-top:1px solid var(--line2);
