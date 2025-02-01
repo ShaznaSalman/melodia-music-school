@@ -272,3 +272,19 @@ body.piano-on .piano-drawer{transform:none}
 .key .kb,.key .nm{position:absolute;left:0;right:0;text-align:center;pointer-events:none;font-weight:700;line-height:1.1}
 .key .kb{top:6px;font-size:.62rem;color:#8a84aa}
 .key.black .kb{color:#8f89b3}
+.key .nm{bottom:8px;font-size:.72rem;color:#5b5578}
+.key .nm i{display:block;font-style:normal;font-size:.55rem;opacity:.6}
+.key.black .nm{bottom:6px;font-size:.55rem;color:#a39dc5}
+.piano.nonames .nm,.piano.nokeys .kb{display:none}
+.key.white.hl{background:linear-gradient(180deg,#fbfaff 40%,color-mix(in srgb,var(--nc) 45%,#fff))}
+.key.black.hl{background:linear-gradient(180deg,#2a2546 30%,color-mix(in srgb,var(--nc) 70%,#000))}
+.key.root{background:linear-gradient(180deg,#fff 20%,var(--nc))!important;box-shadow:inset 0 0 0 3px #fff}
+.key.black.root{background:linear-gradient(180deg,#2a2546,var(--nc))!important}
+.key.next{background:linear-gradient(180deg,#fff7d6,var(--gold))!important;animation:pulseKey 1s ease-in-out infinite}
+.key.black.next{background:linear-gradient(180deg,#5a4a10,var(--gold))!important}
+@keyframes pulseKey{50%{box-shadow:0 0 26px 2px var(--gold)}}
+.key.on{background:var(--nc)!important;box-shadow:0 0 30px 4px var(--nc),inset 0 -6px 12px rgba(0,0,0,.2)!important;transform:translateY(2px)}
+.key.on .nm,.key.on .kb{color:#140f24}
+.key.wrong{background:var(--bad)!important;animation:shake .3s}
+body.nocolors .key{--nc:#8b6cff!important}
+.piano-fab{position:fixed;right:22px;bottom:22px;z-index:45;width:60px;height:60px;border-radius:20px;border:0;cursor:pointer;font-size:1.6rem;color:#fff;
