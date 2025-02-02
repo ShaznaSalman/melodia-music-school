@@ -288,3 +288,14 @@ body.piano-on .piano-drawer{transform:none}
 .key.wrong{background:var(--bad)!important;animation:shake .3s}
 body.nocolors .key{--nc:#8b6cff!important}
 .piano-fab{position:fixed;right:22px;bottom:22px;z-index:45;width:60px;height:60px;border-radius:20px;border:0;cursor:pointer;font-size:1.6rem;color:#fff;
+  background:var(--grad);box-shadow:0 14px 34px -8px #7c5cff,inset 0 1px 0 rgba(255,255,255,.35);transition:.35s var(--ease)}
+.piano-fab:hover{transform:translateY(-3px) rotate(-4deg)}
+.piano-fab::after{content:'';position:absolute;inset:-4px;border-radius:24px;border:2px solid #ff4fd8;opacity:0;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{opacity:.7;transform:scale(.9)}100%{opacity:0;transform:scale(1.25)}}
+body.piano-on .piano-fab{bottom:calc(var(--pianoH) + 14px);width:46px;height:46px;font-size:1.1rem;border-radius:14px}
+body.piano-on .piano-fab::after{display:none}
+
+/* ---------- toasts / modal ---------- */
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:90;display:flex;gap:10px;align-items:center;padding:12px 20px;border-radius:999px;
+  background:rgba(20,17,40,.92);backdrop-filter:blur(14px);border:1px solid var(--line2);font-weight:600;box-shadow:0 20px 40px -14px #000;animation:toastIn 2.3s var(--ease) forwards}
+@keyframes toastIn{0%{opacity:0;transform:translate(-50%,-16px) scale(.9)}10%,82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
