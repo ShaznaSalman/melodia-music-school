@@ -299,3 +299,18 @@ body.piano-on .piano-fab::after{display:none}
 .toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:90;display:flex;gap:10px;align-items:center;padding:12px 20px;border-radius:999px;
   background:rgba(20,17,40,.92);backdrop-filter:blur(14px);border:1px solid var(--line2);font-weight:600;box-shadow:0 20px 40px -14px #000;animation:toastIn 2.3s var(--ease) forwards}
 @keyframes toastIn{0%{opacity:0;transform:translate(-50%,-16px) scale(.9)}10%,82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(5,4,12,.6);backdrop-filter:blur(10px);opacity:0;transition:opacity .3s}
+.modal.open{opacity:1}
+.modal-box{width:min(620px,100%);max-height:90vh;overflow:auto;border-radius:28px;padding:34px;background:linear-gradient(160deg,rgba(32,26,66,.97),rgba(14,11,30,.98));border:1px solid var(--line2);
+  box-shadow:0 40px 100px -30px #7c5cff;transform:translateY(20px) scale(.96);transition:transform .4s var(--ease)}
+.modal.open .modal-box{transform:none}
+.modal-box.wide{width:min(860px,100%)}
+.lvlup{text-align:center}
+.lvlup h2{font-size:2rem;margin:6px 0 8px}
+.lvlup .btn{margin-top:20px}
+.lvlup-badge{width:120px;height:120px;margin:0 auto 18px;border-radius:36px;display:grid;place-items:center;font:800 3.4rem var(--display);background:var(--grad);transform:rotate(-8deg);animation:badgeIn .8s var(--ease);box-shadow:0 20px 60px -10px #ff4fd8}
+@keyframes badgeIn{0%{transform:scale(0) rotate(-180deg)}100%{transform:rotate(-8deg)}}
+
+/* ---------- onboarding ---------- */
+.ob h2{font-size:1.9rem;margin:6px 0 4px}
+.ob-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
