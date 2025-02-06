@@ -314,3 +314,17 @@ body.piano-on .piano-fab::after{display:none}
 /* ---------- onboarding ---------- */
 .ob h2{font-size:1.9rem;margin:6px 0 4px}
 .ob-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.ob-grid.three{grid-template-columns:repeat(3,1fr)}
+.ob-card{padding:18px 10px;border-radius:18px;border:1px solid var(--line2);background:var(--glass);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font:600 .9rem var(--body);transition:.25s var(--ease)}
+.ob-card span{font-size:2.2rem}
+.ob-card small{color:var(--muted);font-weight:500;font-size:.78rem}
+.ob-card:hover{transform:translateY(-4px);border-color:var(--c,var(--a1));box-shadow:0 14px 30px -14px var(--c,var(--a1))}
+.ob-card.on{border-color:var(--c,var(--a1));background:color-mix(in srgb,var(--c,#7c5cff) 22%,transparent)}
+.ob-dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.ob-dots i{width:8px;height:8px;border-radius:8px;background:var(--line2);transition:.3s}
+.ob-dots i.on{width:26px;background:var(--grad)}
+
+/* ---------- JOURNEY (home) ---------- */
+.journey{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.hero{position:relative;border-radius:28px;padding:34px;overflow:hidden;margin-bottom:10px;border:1px solid var(--line2);
+  background:radial-gradient(120% 140% at 100% 0%,rgba(255,79,216,.28),transparent 50%),radial-gradient(100% 120% at 0% 100%,rgba(0,224,255,.2),transparent 55%),linear-gradient(135deg,rgba(124,92,255,.3),rgba(20,16,44,.6))}
