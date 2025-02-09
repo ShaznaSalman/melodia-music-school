@@ -362,3 +362,19 @@ body.piano-on .piano-fab::after{display:none}
 .side .card{margin:0}
 .goal{display:flex;align-items:center;gap:16px}
 .quest{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;color:var(--text);transition:.2s;border:1px solid transparent}
+.quest:hover{background:var(--glass2);border-color:var(--line)}
+.quest .qi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:rgba(255,255,255,.07);flex:none}
+.quest b{display:block;font-size:.92rem}.quest small{color:var(--muted);font-size:.8rem}
+.quest .go{margin-left:auto;color:var(--dim);font-size:1.2rem}
+.inst-mini{display:flex;align-items:center;gap:14px}
+.inst-mini .io{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:2rem;background:color-mix(in srgb,var(--c) 28%,transparent);box-shadow:0 0 30px -8px var(--c)}
+
+/* ---------- LESSON stepper ---------- */
+.stepper{max-width:860px;margin:0 auto}
+.st-top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.st-prog{flex:1;display:flex;gap:5px}
+.st-prog i{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.08);transition:.4s var(--ease);position:relative;overflow:hidden}
+.st-prog i.done{background:var(--grad)}
+.st-prog i.cur{background:rgba(255,255,255,.25)}
+.st-prog i.q{border-radius:50%;flex:0 0 8px}
+.st-prog i.q.done{background:var(--gold)}
