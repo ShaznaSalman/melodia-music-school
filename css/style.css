@@ -378,3 +378,16 @@ body.piano-on .piano-fab::after{display:none}
 .st-prog i.cur{background:rgba(255,255,255,.25)}
 .st-prog i.q{border-radius:50%;flex:0 0 8px}
 .st-prog i.q.done{background:var(--gold)}
+.st-count{font-size:.82rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.st-card{border-radius:28px;padding:36px 40px;min-height:340px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--line2);box-shadow:0 30px 80px -40px #7c5cff;animation:cardIn .45s var(--ease)}
+@keyframes cardIn{from{opacity:0;transform:translateX(30px) scale(.98)}to{opacity:1;transform:none}}
+.st-card.back{animation:cardBack .45s var(--ease)}
+@keyframes cardBack{from{opacity:0;transform:translateX(-30px) scale(.98)}to{opacity:1;transform:none}}
+.st-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.st-head .si{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:1.8rem;background:var(--grad);flex:none;box-shadow:0 10px 30px -10px #7c5cff}
+.st-head h1{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.st-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+.st-nav .hint{flex:1;text-align:center}
+.qcard h2{font-size:1.5rem;margin:10px 0 18px}
+.answers{display:grid;gap:12px}
+.ans{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text);font:600 1rem var(--body);cursor:pointer;text-align:left;transition:.2s var(--ease)}
