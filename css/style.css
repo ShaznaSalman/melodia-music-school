@@ -416,3 +416,16 @@ body.piano-on .piano-fab::after{display:none}
 .game-card:hover::before{opacity:.6;transform:scale(1.2)}
 .game-card .gi{font-size:2.6rem;position:relative;margin-bottom:auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4));transition:.4s var(--ease)}
 .game-card:hover .gi{transform:scale(1.15) rotate(-8deg)}
+.game-card b{font:800 1.25rem var(--display);position:relative;margin-top:16px}
+.game-card small{color:#d2cdef;font-size:.86rem;position:relative}
+.game-card .gstat{position:absolute;top:18px;right:18px;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.35);color:#fff}
+.game-card.feature{grid-column:span 2;min-height:240px}
+.game-card.feature b{font-size:1.8rem}
+.game-card .tag{position:relative;display:inline-block;margin-top:10px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c);width:fit-content}
+
+/* ---------- EAR game ---------- */
+.arena{max-width:900px;margin:0 auto;text-align:center}
+.arena-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.orb-wrap{position:relative;width:190px;height:190px;margin:26px auto 12px}
+.play-orb{position:absolute;inset:0;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#b8a6ff,#7c5cff 45%,#3b1fa8);color:#fff;font-size:3rem;
+  box-shadow:0 20px 60px -10px #7c5cff,inset 0 -10px 30px rgba(0,0,0,.3),inset 0 6px 16px rgba(255,255,255,.35);transition:transform .2s var(--ease)}
