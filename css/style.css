@@ -429,3 +429,15 @@ body.piano-on .piano-fab::after{display:none}
 .orb-wrap{position:relative;width:190px;height:190px;margin:26px auto 12px}
 .play-orb{position:absolute;inset:0;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#b8a6ff,#7c5cff 45%,#3b1fa8);color:#fff;font-size:3rem;
   box-shadow:0 20px 60px -10px #7c5cff,inset 0 -10px 30px rgba(0,0,0,.3),inset 0 6px 16px rgba(255,255,255,.35);transition:transform .2s var(--ease)}
+.play-orb:hover{transform:scale(1.05)}
+.play-orb:active{transform:scale(.95)}
+.orb-wrap i{position:absolute;inset:0;border-radius:50%;border:2px solid #a28bff;opacity:0;pointer-events:none}
+.orb-wrap.playing i{animation:ripple 1.6s ease-out infinite}
+.orb-wrap.playing i:nth-child(2){animation-delay:.5s}.orb-wrap.playing i:nth-child(3){animation-delay:1s}
+@keyframes ripple{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+.orb-wrap.good .play-orb{background:radial-gradient(circle at 35% 30%,#b8ffe0,#3ee69a 45%,#0f8a55);box-shadow:0 20px 60px -10px #3ee69a}
+.orb-wrap.bad .play-orb{background:radial-gradient(circle at 35% 30%,#ffb8c6,#ff5577 45%,#a3112f);box-shadow:0 20px 60px -10px #ff5577;animation:shake .35s}
+.arena .feedback{font:700 1.2rem var(--display);min-height:34px}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.opt{padding:18px 12px;border-radius:18px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--text);font:700 1.02rem var(--display);cursor:pointer;transition:.2s var(--ease);position:relative}
+.opt:hover{background:rgba(124,92,255,.18);border-color:var(--a1);transform:translateY(-3px)}
