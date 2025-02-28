@@ -441,3 +441,18 @@ body.piano-on .piano-fab::after{display:none}
 .opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
 .opt{padding:18px 12px;border-radius:18px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--text);font:700 1.02rem var(--display);cursor:pointer;transition:.2s var(--ease);position:relative}
 .opt:hover{background:rgba(124,92,255,.18);border-color:var(--a1);transform:translateY(-3px)}
+.opt.right{background:rgba(62,230,154,.2);border-color:var(--good);box-shadow:0 0 30px -8px var(--good)}
+.opt.wrong{background:rgba(255,85,119,.15);border-color:var(--bad);animation:shake .35s;opacity:.6}
+.opt .sw{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 6px;background:var(--nc)}
+.scorebar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-weight:700;font-size:.86rem}
+.pill small{color:var(--muted);font-weight:600}
+.pill.hot{background:rgba(255,166,43,.15);border-color:rgba(255,166,43,.4);color:#ffc56b}
+.combo-pop{animation:comboPop .4s var(--ease)}
+@keyframes comboPop{50%{transform:scale(1.3)}}
+.opts-extra{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+
+/* ---------- MELODY HERO ---------- */
+.hero-stage{position:fixed;left:0;right:0;top:var(--hdr);bottom:var(--pianoH);z-index:5;overflow:hidden}
+.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-hud{position:absolute;left:20px;right:20px;top:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;flex-wrap:wrap}
