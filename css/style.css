@@ -456,3 +456,16 @@ body.piano-on .piano-fab::after{display:none}
 .hero-stage{position:fixed;left:0;right:0;top:var(--hdr);bottom:var(--pianoH);z-index:5;overflow:hidden}
 .hero-stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero-hud{position:absolute;left:20px;right:20px;top:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;flex-wrap:wrap}
+.hero-hud>*{pointer-events:auto}
+.hud-card{padding:14px 18px;border-radius:18px;background:rgba(12,10,26,.72);backdrop-filter:blur(14px);border:1px solid var(--line2)}
+.hud-card h2{font-size:1.3rem}
+.hud-score{text-align:right}
+.hud-score .big{font:800 2rem var(--display);line-height:1}
+.hud-combo{font:800 1rem var(--display);color:var(--gold)}
+.hero-center{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.hero-center>div{pointer-events:auto;text-align:center}
+.hero-judge{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font:800 1.6rem var(--display);pointer-events:none;text-shadow:0 0 20px currentColor}
+.hero-judge.go{animation:judge .6s var(--ease)}
+@keyframes judge{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}30%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-20px)}}
+.song-card{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--glass);border:1px solid var(--line);color:var(--text);transition:.25s var(--ease)}
+.song-card:hover{border-color:var(--line2);transform:translateX(4px);background:var(--glass2)}
