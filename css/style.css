@@ -469,3 +469,15 @@ body.piano-on .piano-fab::after{display:none}
 @keyframes judge{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}30%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-20px)}}
 .song-card{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--glass);border:1px solid var(--line);color:var(--text);transition:.25s var(--ease)}
 .song-card:hover{border-color:var(--line2);transform:translateX(4px);background:var(--glass2)}
+.song-card .disc{width:48px;height:48px;border-radius:50%;flex:none;background:conic-gradient(from 0deg,var(--c1),var(--c2),var(--c1));display:grid;place-items:center;box-shadow:0 0 20px -6px var(--c1)}
+.song-card .disc::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--bg)}
+.song-card:hover .disc{animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song-card b{display:block;font-size:.98rem}.song-card small{color:var(--muted);font-size:.8rem}
+.song-card .st{margin-left:auto;color:var(--gold);letter-spacing:2px;font-size:.9rem;white-space:nowrap}
+
+/* ---------- INSTRUMENT page ---------- */
+.inst-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.inst-card{position:relative;padding:24px;border-radius:24px;overflow:hidden;color:var(--text);border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,transparent),rgba(255,255,255,.02));transition:.35s var(--ease)}
+.inst-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 26px 50px -24px var(--c)}
+.inst-card .io{font-size:3rem;display:block;margin-bottom:10px;transition:.4s var(--ease)}
