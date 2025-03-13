@@ -582,3 +582,21 @@ html,body{overflow-x:hidden}
 .grade-card b{font-family:var(--display);font-size:1.25rem;position:relative}
 .gnum{position:absolute;left:18px;top:8px;font:900 4.6rem/1 var(--display);color:var(--c);opacity:.9;text-shadow:0 0 30px var(--c)}
 .qnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.qn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);background:var(--glass);color:var(--muted);font:700 .8rem var(--body);cursor:pointer;transition:.15s}
+.qn:hover{border-color:var(--a1);color:var(--text)}
+.qn.done{background:rgba(124,92,255,.25);color:var(--text);border-color:rgba(124,92,255,.5)}
+.qn.ok{background:rgba(62,230,154,.2);border-color:var(--good);color:var(--good)}
+.qn.bad{background:rgba(255,85,119,.16);border-color:var(--bad);color:var(--bad)}
+.qn.cur{outline:2px solid var(--gold);outline-offset:2px;color:var(--text)}
+.xcard{max-width:900px;margin:0 auto}
+.xq{font-size:1.06rem;margin:10px 0 16px}
+.xq .score{max-width:640px}
+.ans.chosen{border-color:var(--a1);background:rgba(124,92,255,.2)}
+.ans.chosen .k{background:var(--a1)}
+.ans .ot{flex:1;min-width:0}
+.svgopts{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.svgopts .ans{padding:10px}
+.svgopts .score,.svgin .score{margin:0;max-width:200px!important}
+.svgin{display:inline-block;vertical-align:middle;width:180px}
+.term{font-family:Georgia,serif;font-style:italic;font-size:1.25em;color:var(--gold)}
+.secbars{display:grid;gap:8px;max-width:620px;margin:18px auto 0}
