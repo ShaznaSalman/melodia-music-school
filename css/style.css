@@ -600,3 +600,19 @@ html,body{overflow-x:hidden}
 .svgin{display:inline-block;vertical-align:middle;width:180px}
 .term{font-family:Georgia,serif;font-style:italic;font-size:1.25em;color:var(--gold)}
 .secbars{display:grid;gap:8px;max-width:620px;margin:18px auto 0}
+.review{display:grid;gap:10px}
+.rv{border:1px solid var(--line);border-radius:16px;background:var(--glass);padding:12px 16px}
+.rv.ok{border-left:4px solid var(--good)}.rv.bad{border-left:4px solid var(--bad)}
+.rv summary{cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600;list-style:none}
+.rv summary::-webkit-details-marker{display:none}
+.rv[open] summary{margin-bottom:8px}
+.rvn{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:.8rem}
+/* melody workshop */
+.mw-tools,.hw-tools{gap:10px;flex-wrap:wrap}
+.mw-tools select{background:var(--bg2);color:var(--text);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font:600 .86rem var(--body)}
+.mw{display:flex;gap:6px;min-width:860px}
+.mw-labels{display:grid;grid-auto-rows:22px;gap:1px;padding-top:0;font:700 .7rem var(--body);text-align:right;width:34px;flex:none}
+.mw-labels span{line-height:22px}
+.mw-bar{flex:1;display:grid;gap:1px;position:relative;background:rgba(255,255,255,.04);border-radius:10px;padding:0;border-right:2px solid var(--line2)}
+.mc{background:rgba(255,255,255,.035);cursor:pointer;transition:background .1s}
+.mc.mb{background:rgba(255,255,255,.07)}
