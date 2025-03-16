@@ -616,3 +616,18 @@ html,body{overflow-x:hidden}
 .mw-bar{flex:1;display:grid;gap:1px;position:relative;background:rgba(255,255,255,.04);border-radius:10px;padding:0;border-right:2px solid var(--line2)}
 .mc{background:rgba(255,255,255,.035);cursor:pointer;transition:background .1s}
 .mc.mb{background:rgba(255,255,255,.07)}
+.mc.mt{background:rgba(255,210,63,.09)}
+.mc:hover{background:rgba(124,92,255,.45)}
+.mev{z-index:1;margin:1px;border-radius:7px;background:var(--nc);color:#0b0820;font:800 .66rem/20px var(--body);padding:0 5px;overflow:hidden;white-space:nowrap;cursor:pointer;box-shadow:0 0 12px color-mix(in srgb,var(--nc) 60%,transparent)}
+.mev:hover{filter:brightness(1.2)}
+.mev.lock{outline:2px dashed rgba(255,255,255,.7);cursor:not-allowed}
+.mev.rest{background:repeating-linear-gradient(45deg,#3a3560,#3a3560 4px,#2b2748 4px,#2b2748 8px);color:var(--muted)}
+.mev.lit{transform:scale(1.12);filter:brightness(1.4);box-shadow:0 0 22px var(--nc)}
+.mw-num{position:absolute;top:-18px;left:4px;font:700 .7rem var(--body);color:var(--dim)}
+.mw{padding-top:18px}
+.mw-score{display:grid;gap:4px;margin-top:10px}
+.mw-score .score{max-width:none!important}
+.checks{display:grid;gap:8px;margin-top:12px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-radius:12px;background:var(--glass);border:1px solid var(--line)}
+.chk>span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:900;flex:none}
+.chk.ok>span{background:rgba(62,230,154,.2);color:var(--good)}
