@@ -631,3 +631,14 @@ html,body{overflow-x:hidden}
 .chk{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-radius:12px;background:var(--glass);border:1px solid var(--line)}
 .chk>span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:900;flex:none}
 .chk.ok>span{background:rgba(62,230,154,.2);color:var(--good)}
+.chk.no>span{background:rgba(255,85,119,.2);color:var(--bad)}
+.chk.warn>span{background:rgba(255,210,63,.2);color:var(--gold)}
+.chk small{display:block;color:var(--muted);font-size:.84rem}
+/* harmony workshop */
+.hw-tools .segc button:disabled{opacity:.35;cursor:not-allowed}
+.hw-tools .segc small{opacity:.6;font-size:.68rem}
+.hw-stave{margin-top:14px}
+.hw-stave .gstave{height:min(400px,56vh);width:auto;max-width:100%!important;margin:0 auto}
+.hw-picks{display:grid;grid-template-columns:repeat(var(--n),minmax(90px,1fr));gap:6px;margin-top:10px;min-width:520px}
+.hw-picks select{background:var(--bg2);color:var(--text);border:1px solid var(--line2);border-radius:10px;padding:8px 6px;font:600 .82rem var(--body);width:100%}
+@media (max-width:820px){.svgopts{grid-template-columns:1fr 1fr}.gnum{font-size:3.6rem}.qn{width:30px;height:30px}}
