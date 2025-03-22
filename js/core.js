@@ -19,3 +19,16 @@ const freqOf=m=>(store?.settings?.a4||440)*Math.pow(2,(m-69)/12);
 const today=()=>new Date().toISOString().slice(0,10);
 const ytUrl=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 function ytList(items){return`<div class="ytlist">${items.map(i=>{const[l,q]=Array.isArray(i)?i:[i,i];return`<a class="yt" href="${ytUrl(q)}" target="_blank" rel="noopener">${esc(l)}</a>`}).join('')}</div>`}
+
+/* ---------------- storage / XP ---------------- */
+const store=Object.assign({xp:0,lessons:{},ear:{},songs:{},inst:{},log:[],time:{},streak:{last:null,count:0},best:{},
+  settings:{inst:'piano',vol:70,a4:440,pianoCollapsed:false}},JSON.parse(localStorage.getItem('melodia2')||'{}'));
+(function migrate(){const old=JSON.parse(localStorage.getItem('melodia')||'null');if(old&&!store.migrated){store.xp+=old.xp||0;store.migrated=1}})();
+const persist=()=>localStorage.setItem('melodia2',JSON.stringify(store));
+/* one colour per pitch class — used on keys, fretboards, staff, effects */
+const NOTE_COLORS=['#ff4d6d','#ff7a45','#ffa62b','#ffd23f','#c6f432','#4ade80','#2dd4bf','#22d3ee','#60a5fa','#818cf8','#c084fc','#f472b6'];
+const noteColor=m=>NOTE_COLORS[((Math.round(m)%12)+12)%12];
+const LEVEL_XP=150,levelOf=xp=>Math.floor(xp/LEVEL_XP)+1;
+const RANKS=['Listener','Hummer','Busker','Garage Star','Session Player','Band Leader','Studio Pro','Virtuoso','Maestro','Legend'];
+const rankOf=lv=>RANKS[Math.min(RANKS.length-1,Math.floor((lv-1)/2))];
+function toast(msg,icon='✨'){const t=document.createElement('div');t.className='toast';t.innerHTML=`<span>${icon}</span>${esc(msg)}`;document.body.appendChild(t);setTimeout(()=>t.remove(),2300)}
