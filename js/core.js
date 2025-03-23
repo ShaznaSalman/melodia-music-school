@@ -32,3 +32,14 @@ const LEVEL_XP=150,levelOf=xp=>Math.floor(xp/LEVEL_XP)+1;
 const RANKS=['Listener','Hummer','Busker','Garage Star','Session Player','Band Leader','Studio Pro','Virtuoso','Maestro','Legend'];
 const rankOf=lv=>RANKS[Math.min(RANKS.length-1,Math.floor((lv-1)/2))];
 function toast(msg,icon='✨'){const t=document.createElement('div');t.className='toast';t.innerHTML=`<span>${icon}</span>${esc(msg)}`;document.body.appendChild(t);setTimeout(()=>t.remove(),2300)}
+function renderXP(){const lv=levelOf(store.xp),p=(store.xp%LEVEL_XP)/LEVEL_XP;
+  const r=$('#xpRing');if(r)r.style.strokeDashoffset=String(113*(1-p));
+  $('#lvlNum')&&($('#lvlNum').textContent=lv);$('#streakN')&&($('#streakN').textContent=store.streak.count||0);
+  $('#xpLabel')&&($('#xpLabel').textContent=`${store.xp%LEVEL_XP}/${LEVEL_XP} XP`);$('#rankLabel')&&($('#rankLabel').textContent=rankOf(lv))}
+function touchStreak(){const t=today();if(store.streak.last===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  store.streak.count=store.streak.last===y?store.streak.count+1:1;store.streak.last=t}
+function addXP(n,msg){const before=levelOf(store.xp);store.xp+=n;touchStreak();persist();renderXP();
+  const pop=$('#xpPop');if(pop){pop.textContent='+'+n;pop.classList.remove('go');void pop.offsetWidth;pop.classList.add('go')}
+  if(msg)toast(msg,'⭐');
+  if(levelOf(store.xp)>before)setTimeout(()=>levelUp(levelOf(store.xp)),400)}
+function levelUp(lv){modal(`<div class="lvlup"><div class="lvlup-badge">${lv}</div><div class="eyebrow">Level up!</div><h2>You’re now a ${rankOf(lv)}</h2><p class="muted">Keep the streak going — every session makes you better.</p><button class="btn primary big" data-close>Let’s go ✨</button></div>`);fx.confetti()}
