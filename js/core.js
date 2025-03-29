@@ -43,3 +43,14 @@ function addXP(n,msg){const before=levelOf(store.xp);store.xp+=n;touchStreak();p
   if(msg)toast(msg,'⭐');
   if(levelOf(store.xp)>before)setTimeout(()=>levelUp(levelOf(store.xp)),400)}
 function levelUp(lv){modal(`<div class="lvlup"><div class="lvlup-badge">${lv}</div><div class="eyebrow">Level up!</div><h2>You’re now a ${rankOf(lv)}</h2><p class="muted">Keep the streak going — every session makes you better.</p><button class="btn primary big" data-close>Let’s go ✨</button></div>`);fx.confetti()}
+function modal(html,opts={}){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="modal-box ${opts.cls||''}">${html}</div>`;document.body.appendChild(m);
+  requestAnimationFrame(()=>m.classList.add('open'));const close=()=>{m.classList.remove('open');setTimeout(()=>m.remove(),300)};
+  m.addEventListener('click',e=>{if(e.target===m&&!opts.sticky||e.target.closest('[data-close]'))close()});return{el:m,close}}
+/* active practice time tracking */
+let lastInteract=0;['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>lastInteract=Date.now(),{passive:true}));
+setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastInteract<60000){const t=today();store.time[t]=(store.time[t]||0)+30;touchStreak();persist();renderXP()}},30000);
+
+/* ---------------- audio engine ---------------- */
+let ctx,master,comp,noiseBuf;let audioTimers=[];
+function ac(){
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.connect(ctx.destination);newMaster();
