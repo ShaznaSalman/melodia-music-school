@@ -54,3 +54,16 @@ setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastInterac
 let ctx,master,comp,noiseBuf;let audioTimers=[];
 function ac(){
   if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.connect(ctx.destination);newMaster();
+    noiseBuf=ctx.createBuffer(1,ctx.sampleRate*1.5,ctx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  if(ctx.state==='suspended')ctx.resume();return ctx}
+function newMaster(){master=ctx.createGain();master.gain.value=store.settings.vol/100;master.connect(comp)}
+function stopSound(){audioTimers.forEach(clearTimeout);audioTimers=[];if(!ctx)return;const old=master;old.gain.setTargetAtTime(0,ctx.currentTime,.02);setTimeout(()=>old.disconnect(),300);newMaster();clearHl('on')}
+function later(fn,ms){const t=setTimeout(fn,ms);audioTimers.push(t);return t}
+const ksCache={};
+function ksBuffer(m,kind){
+  const key=kind+m+'_'+(store.settings.a4);if(ksCache[key])return ksCache[key];
+  const sr=ctx.sampleRate,f=freqOf(m),N=Math.max(2,Math.round(sr/f-.5)),dur=kind==='bass'?3:2.4,len=Math.floor(sr*dur);
+  const buf=ctx.createBuffer(1,len,sr),d=buf.getChannelData(0);
+  const decay=kind==='bass'?.9985:m<52?.998:m>76?.993:.996;
+  let prev=0;for(let i=0;i<N;i++){const r=Math.random()*2-1;prev=kind==='bass'?prev*.6+r*.4:prev*.25+r*.75;d[i]=prev}
+  for(let i=N;i<len;i++)d[i]=decay*.5*(d[i-N]+(i-N-1>=0?d[i-N-1]:0));
