@@ -77,3 +77,9 @@ function playNote(m,dur=1,when=0,opt={}){
   const g=c.createGain();g.connect(master);const end=t+dur;
   switch(inst){
     case'guitar':case'bass':{const s=c.createBufferSource();s.buffer=ksBuffer(m,inst);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=inst==='bass'?1400:5200;
+      s.connect(lp);lp.connect(g);g.gain.setValueAtTime(vol*(inst==='bass'?2.2:1.6),t);g.gain.setValueAtTime(vol*1.4,Math.max(t+.01,end-.05));g.gain.exponentialRampToValueAtTime(.0001,end+.25);s.start(t);s.stop(end+.3);break}
+    case'violin':{const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.Q.value=1.5;lp.connect(g);env(g,t,.09,vol*.55,.2,.85,end+.15);
+      const o=osc('sawtooth',f,t,end+.2,lp);const o2=osc('sawtooth',f,t,end+.2,lp,7);vibrato(o,t,f*.006);vibrato(o2,t,f*.006);break}
+    case'flute':{env(g,t,.06,vol*.8,.15,.8,end+.1);const o=osc('sine',f,t,end+.15,g);const tg=c.createGain();tg.gain.value=.12;tg.connect(g);osc('triangle',f*2,t,end+.15,tg);vibrato(o,t,f*.005,5);
+      const n=c.createBufferSource();n.buffer=noiseBuf;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*2;bp.Q.value=2;const ng=c.createGain();ng.gain.setValueAtTime(.05,t);ng.gain.exponentialRampToValueAtTime(.008,t+.2);n.connect(bp);bp.connect(ng);ng.connect(g);n.start(t);n.stop(end);break}
+    case'organ':{env(g,t,.02,vol*.45,.05,.95,end+.05);[[1,.5],[2,.3],[3,.15],[4,.1],[6,.05]].forEach(([h,a])=>{const hg=c.createGain();hg.gain.value=a;hg.connect(g);osc('sine',f*h,t,end+.1,hg)});break}
