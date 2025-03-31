@@ -67,3 +67,13 @@ function ksBuffer(m,kind){
   const decay=kind==='bass'?.9985:m<52?.998:m>76?.993:.996;
   let prev=0;for(let i=0;i<N;i++){const r=Math.random()*2-1;prev=kind==='bass'?prev*.6+r*.4:prev*.25+r*.75;d[i]=prev}
   for(let i=N;i<len;i++)d[i]=decay*.5*(d[i-N]+(i-N-1>=0?d[i-N-1]:0));
+  return ksCache[key]=buf;
+}
+function env(g,t,a,peak,dec,sus,end){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak*sus),t+a+dec);g.gain.setValueAtTime(Math.max(.0002,peak*sus),end-.08);g.gain.exponentialRampToValueAtTime(.0001,end)}
+function osc(type,f,t,end,dest,detune=0){const o=ctx.createOscillator();o.type=type;o.frequency.value=f;o.detune.value=detune;o.connect(dest);o.start(t);o.stop(end+.05);return o}
+function vibrato(o,t,depth,rate=5.5,delay=.25){const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=rate;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(depth,t+delay+.3);l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+8);}
+function playNote(m,dur=1,when=0,opt={}){
+  if(m==null)return;const c=ac(),inst=opt.inst||store.settings.inst,t=c.currentTime+Math.max(0,when),vol=opt.vol??.3,f=freqOf(m);
+  const g=c.createGain();g.connect(master);const end=t+dur;
+  switch(inst){
+    case'guitar':case'bass':{const s=c.createBufferSource();s.buffer=ksBuffer(m,inst);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=inst==='bass'?1400:5200;
