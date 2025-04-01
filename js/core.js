@@ -83,3 +83,13 @@ function playNote(m,dur=1,when=0,opt={}){
     case'flute':{env(g,t,.06,vol*.8,.15,.8,end+.1);const o=osc('sine',f,t,end+.15,g);const tg=c.createGain();tg.gain.value=.12;tg.connect(g);osc('triangle',f*2,t,end+.15,tg);vibrato(o,t,f*.005,5);
       const n=c.createBufferSource();n.buffer=noiseBuf;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*2;bp.Q.value=2;const ng=c.createGain();ng.gain.setValueAtTime(.05,t);ng.gain.exponentialRampToValueAtTime(.008,t+.2);n.connect(bp);bp.connect(ng);ng.connect(g);n.start(t);n.stop(end);break}
     case'organ':{env(g,t,.02,vol*.45,.05,.95,end+.05);[[1,.5],[2,.3],[3,.15],[4,.1],[6,.05]].forEach(([h,a])=>{const hg=c.createGain();hg.gain.value=a;hg.connect(g);osc('sine',f*h,t,end+.1,hg)});break}
+    case'synth':{const lp=c.createBiquadFilter();lp.type='lowpass';lp.Q.value=6;lp.frequency.setValueAtTime(400,t);lp.frequency.exponentialRampToValueAtTime(3500,t+.05);lp.frequency.exponentialRampToValueAtTime(900,t+.6);lp.connect(g);
+      env(g,t,.01,vol*.35,.3,.6,end+.1);osc('sawtooth',f,t,end+.1,lp,-6);osc('square',f,t,end+.1,lp,6);break}
+    default:{const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(9000,f*10),t);lp.frequency.exponentialRampToValueAtTime(Math.max(400,f*2.5),t+1.2);lp.connect(g);
+      const decay=m<55?2.4:m>75?.9:1.5;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(vol*.35,t+.25);
+      g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(dur,.3)+decay*.4);
+      osc('triangle',f,t,t+dur+decay,lp);const h=c.createGain();h.gain.value=.2;h.connect(lp);osc('sine',f*2,t,t+dur+decay,h,2);const h3=c.createGain();h3.gain.value=.06;h3.connect(lp);osc('sine',f*3,t,t+dur+decay,h3,-3)}
+  }
+  if(opt.hl!==false)later(()=>flash(m,Math.min(dur*800,600)),Math.max(0,when)*1000);
+}
+function playChord(ms,dur=1.6,when=0,opt={}){const strum=opt.strum??((opt.inst||store.settings.inst)==='guitar'?.035:.012);ms.forEach((m,i)=>playNote(toMidi(m),dur,when+i*strum,{...opt,vol:(opt.vol??.3)*(ms.length>3?.75:.9)}))}
