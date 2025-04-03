@@ -93,3 +93,11 @@ function playNote(m,dur=1,when=0,opt={}){
   if(opt.hl!==false)later(()=>flash(m,Math.min(dur*800,600)),Math.max(0,when)*1000);
 }
 function playChord(ms,dur=1.6,when=0,opt={}){const strum=opt.strum??((opt.inst||store.settings.inst)==='guitar'?.035:.012);ms.forEach((m,i)=>playNote(toMidi(m),dur,when+i*strum,{...opt,vol:(opt.vol??.3)*(ms.length>3?.75:.9)}))}
+function playSeq(seq,beat=.45,when=0,opt={}){let t=when;seq.forEach(([m,d])=>{if(m!=null)playNote(toMidi(m),Math.max(.25,d*beat*.95),t,opt);t+=d*beat});return t}
+function drum(type,when=0,vol=1){
+  const c=ac(),t=c.currentTime+Math.max(0,when),g=c.createGain();g.connect(master);
+  const noise=(hp,lp)=>{const n=c.createBufferSource();n.buffer=noiseBuf;let node=n;if(hp){const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=hp;node.connect(f);node=f}if(lp){const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=lp;node.connect(f);node=f}node.connect(g);n.start(t);n.stop(t+1.4)};
+  const ex=(a,d)=>{g.gain.setValueAtTime(a*vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d)};
+  switch(type){
+    case'kick':{const o=c.createOscillator();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);o.connect(g);ex(1,.45);o.start(t);o.stop(t+.5);break}
+    case'snare':{noise(1200);ex(.5,.2);const g2=c.createGain();g2.connect(master);const o=c.createOscillator();o.type='triangle';o.frequency.value=190;o.connect(g2);g2.gain.setValueAtTime(.35*vol,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.1);o.start(t);o.stop(t+.12);break}
