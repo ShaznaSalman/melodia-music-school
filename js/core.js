@@ -101,3 +101,11 @@ function drum(type,when=0,vol=1){
   switch(type){
     case'kick':{const o=c.createOscillator();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);o.connect(g);ex(1,.45);o.start(t);o.stop(t+.5);break}
     case'snare':{noise(1200);ex(.5,.2);const g2=c.createGain();g2.connect(master);const o=c.createOscillator();o.type='triangle';o.frequency.value=190;o.connect(g2);g2.gain.setValueAtTime(.35*vol,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.1);o.start(t);o.stop(t+.12);break}
+    case'hat':noise(7500);ex(.22,.05);break;
+    case'ohat':noise(7000);ex(.2,.32);break;
+    case'clap':noise(0,1500);g.gain.setValueAtTime(0,t);[0,.012,.024].forEach(d=>{g.gain.setValueAtTime(.6*vol,t+d);g.gain.exponentialRampToValueAtTime(.05,t+d+.01)});g.gain.exponentialRampToValueAtTime(.0001,t+.2);break;
+    case'tom':{const o=c.createOscillator();o.frequency.setValueAtTime(210,t);o.frequency.exponentialRampToValueAtTime(110,t+.3);o.connect(g);ex(.6,.35);o.start(t);o.stop(t+.4);break}
+    case'crash':noise(4500);ex(.25,1.3);break;
+    case'ride':noise(9000);ex(.12,.5);{const g2=c.createGain();g2.connect(master);const o=c.createOscillator();o.type='square';o.frequency.value=5200;o.connect(g2);g2.gain.setValueAtTime(.015,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.4);o.start(t);o.stop(t+.45)}break;
+    case'rim':{const o=c.createOscillator();o.type='square';o.frequency.value=1700;o.connect(g);ex(.3,.03);o.start(t);o.stop(t+.05);break}
+    case'click':case'accent':{const o=c.createOscillator();o.type='square';o.frequency.value=type==='accent'?1700:1050;o.connect(g);ex(.25,.05);o.start(t);o.stop(t+.06);break}
