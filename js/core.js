@@ -109,3 +109,21 @@ function drum(type,when=0,vol=1){
     case'ride':noise(9000);ex(.12,.5);{const g2=c.createGain();g2.connect(master);const o=c.createOscillator();o.type='square';o.frequency.value=5200;o.connect(g2);g2.gain.setValueAtTime(.015,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.4);o.start(t);o.stop(t+.45)}break;
     case'rim':{const o=c.createOscillator();o.type='square';o.frequency.value=1700;o.connect(g);ex(.3,.03);o.start(t);o.stop(t+.05);break}
     case'click':case'accent':{const o=c.createOscillator();o.type='square';o.frequency.value=type==='accent'?1700:1050;o.connect(g);ex(.25,.05);o.start(t);o.stop(t+.06);break}
+  }
+}
+
+/* ---------------- piano ---------------- */
+const LOW=48,HIGH=84,keyEl={};
+const KEYMAP={a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,y:8,h:9,u:10,j:11,k:12,o:13,l:14,p:15,';':16,"'":17};
+let kbBase=60;
+function buildPiano(){
+  const piano=$('#piano');piano.innerHTML='';
+  const whites=[];for(let m=LOW;m<=HIGH;m++)if(!isBlack(m))whites.push(m);
+  const W=100/whites.length;let wi=0;
+  for(let m=LOW;m<=HIGH;m++){const k=document.createElement('div');k.className='key '+(isBlack(m)?'black':'white');k.dataset.m=m;k.style.setProperty('--nc',noteColor(m));
+    if(isBlack(m)){k.style.left=`calc(${wi*W}% - ${W*.3}%)`;k.style.width=W*.6+'%'}else{k.style.left=wi*W+'%';k.style.width=W+'%';wi++}keyEl[m]=k;piano.appendChild(k)}
+  labelKeys();
+  piano.addEventListener('pointerdown',e=>{const k=e.target.closest('.key');if(k){e.preventDefault();userNote(+k.dataset.m)}});
+}
+function labelKeys(){const inv={};for(const[ch,o]of Object.entries(KEYMAP))inv[kbBase+o]=ch.toUpperCase();
+  for(const m in keyEl)keyEl[m].innerHTML=`<span class="kb">${inv[m]||''}</span><span class="nm">${pcName(+m)}${+m%12===0?`<i>${Math.floor(m/12)-1}</i>`:''}</span>`;
