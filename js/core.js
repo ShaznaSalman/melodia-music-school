@@ -127,3 +127,19 @@ function buildPiano(){
 }
 function labelKeys(){const inv={};for(const[ch,o]of Object.entries(KEYMAP))inv[kbBase+o]=ch.toUpperCase();
   for(const m in keyEl)keyEl[m].innerHTML=`<span class="kb">${inv[m]||''}</span><span class="nm">${pcName(+m)}${+m%12===0?`<i>${Math.floor(m/12)-1}</i>`:''}</span>`;
+  $('#octInfo')&&($('#octInfo').textContent='Computer keys start at '+midiName(kbBase))}
+function flash(m,ms=250){const k=keyEl[Math.round(m)];if(!k)return;k.classList.add('on');clearTimeout(k._t);k._t=setTimeout(()=>k.classList.remove('on'),ms);fx.note(Math.round(m))}
+function markWrong(m){const k=keyEl[m];if(!k)return;k.classList.add('wrong');setTimeout(()=>k.classList.remove('wrong'),350)}
+function hl(ms,cls='hl'){ms.forEach(m=>keyEl[toMidi(m)]?.classList.add(cls))}
+function clearHl(cls){$$('.key.'+cls).forEach(k=>k.classList.remove(cls))}
+let noteHandler=null;
+function userNote(m){playNote(m,1);noteHandler?.(m)}
+addEventListener('keydown',e=>{
+  const tg=e.target.tagName;if((tg==='INPUT'&&!['checkbox','range','radio'].includes(e.target.type))||tg==='SELECT'||tg==='TEXTAREA')return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const ch=e.key.toLowerCase();
+  if(ch===' '&&spaceHandler){e.preventDefault();spaceHandler();return}
+  if(keyOverride&&!e.repeat&&keyOverride(ch)){e.preventDefault();return}
+  if(e.repeat)return;
+  if(ch==='z'){kbBase=48;labelKeys();return}if(ch==='x'){kbBase=60;labelKeys();return}if(ch==='c'){kbBase=72;labelKeys();return}
+  if(ch in KEYMAP){const m=kbBase+KEYMAP[ch];if(m<=HIGH){e.preventDefault();userNote(m)}}
