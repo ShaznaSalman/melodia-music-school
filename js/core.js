@@ -143,3 +143,20 @@ addEventListener('keydown',e=>{
   if(e.repeat)return;
   if(ch==='z'){kbBase=48;labelKeys();return}if(ch==='x'){kbBase=60;labelKeys();return}if(ch==='c'){kbBase=72;labelKeys();return}
   if(ch in KEYMAP){const m=kbBase+KEYMAP[ch];if(m<=HIGH){e.preventDefault();userNote(m)}}
+});
+let spaceHandler=null,keyOverride=null;
+/* sample-accurate step scheduler: stepSec() returns length of each step; onStep(i, whenOffset) */
+function looper(stepSec,onStep){let timer=null,next=0,i=0;
+  return{start(){ac();next=ctx.currentTime+.1;i=0;clearInterval(timer);timer=setInterval(()=>{while(next<ctx.currentTime+.15){onStep(i,next-ctx.currentTime);next+=stepSec(i);i++}},25)},
+    stop(){clearInterval(timer);timer=null},get running(){return!!timer}}}
+
+/* ---------------- router ---------------- */
+const VIEWS={};let cleanups=[];
+function onLeave(fn){cleanups.push(fn)}
+function go(path){location.hash='#/'+path}
+/* old links → new structure */
+const ALIASES=[[/^theory\/drill$/,'practice/notes'],[/^theory\/keysig$/,'practice/keys'],[/^theory\/(.+)$/,'learn/$1'],[/^theory$/,'home'],[/^ear\/(.+)$/,'practice/$1'],[/^ear$/,'practice'],
+  [/^songs\/melody\/(\d+)$/,'practice/hero/$1'],[/^songs\/melody$/,'practice/hero'],[/^songs\/playalong$/,'practice/playalong'],[/^songs\/library$/,'practice/library'],[/^songs$/,'practice'],
+  [/^tools\/(.+)$/,'studio/$1'],[/^tools$/,'studio'],[/^progress$/,'me']];
+let pianoWanted=false;
+function usePiano(on=true){pianoWanted=on}
