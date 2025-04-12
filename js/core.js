@@ -160,3 +160,20 @@ const ALIASES=[[/^theory\/drill$/,'practice/notes'],[/^theory\/keysig$/,'practic
   [/^tools\/(.+)$/,'studio/$1'],[/^tools$/,'studio'],[/^progress$/,'me']];
 let pianoWanted=false;
 function usePiano(on=true){pianoWanted=on}
+function route(){
+  let h=location.hash.replace(/^#\/?/,'')||'home';
+  for(const[re,to]of ALIASES)if(re.test(h)){location.replace('#/'+h.replace(re,to));return}
+  cleanups.forEach(f=>{try{f()}catch(e){}});cleanups=[];noteHandler=null;spaceHandler=null;keyOverride=null;stopSound();clearHl('hl');clearHl('root');clearHl('next');
+  const parts=h.split('/').map(decodeURIComponent);
+  const name=parts[0],view=VIEWS[name]||VIEWS.home;const main=$('#main');main.innerHTML='';window.scrollTo(0,0);
+  const el=document.createElement('div');el.className='view';main.appendChild(el);
+  $$('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.v===name||(name==='learn'&&a.dataset.v==='home')));
+  pianoWanted=false;view(el,...parts.slice(1));setPiano(pianoWanted);
+}
+addEventListener('hashchange',route);
+
+/* ---------------- play buttons (delegated) ---------------- */
+function parseSeq(s){return s.trim().split(/\s+/).map(t=>{const[n,d]=t.split(':');return[n==='r'?null:toMidi(n),d?parseFloat(d):1]})}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.play');if(!b)return;e.preventDefault();stopSound();
+  const inst=b.dataset.inst?{inst:b.dataset.inst}:{},beat=60/(+b.dataset.tempo||120);
