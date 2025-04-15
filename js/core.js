@@ -177,3 +177,13 @@ function parseSeq(s){return s.trim().split(/\s+/).map(t=>{const[n,d]=t.split(':'
 document.addEventListener('click',e=>{
   const b=e.target.closest('.play');if(!b)return;e.preventDefault();stopSound();
   const inst=b.dataset.inst?{inst:b.dataset.inst}:{},beat=60/(+b.dataset.tempo||120);
+  if(b.dataset.chord){const ms=b.dataset.chord.split(/\s+/).map(toMidi);clearHl('hl');hl(ms);playChord(ms,1.8,0,inst);later(()=>clearHl('hl'),2500)}
+  else if(b.dataset.arp){const ms=b.dataset.arp.split(/\s+/).map(toMidi);ms.forEach((m,i)=>playNote(m,.9,i*.3,inst))}
+  else if(b.dataset.seq){playSeq(parseSeq(b.dataset.seq),beat,0,inst)}
+  else if(b.dataset.prog){let t=0;b.dataset.prog.split('|').forEach(c=>{const ms=c.trim().split(/\s+/).map(toMidi);playChord(ms,beat*3.6,t,inst);t+=beat*4})}
+  else if(b.dataset.rhythm){let t=0;b.dataset.rhythm.trim().split(/\s+/).forEach(x=>{const rest=x.startsWith('r');const d=parseFloat(rest?x.slice(1):x);if(!rest)drum(t===0?'accent':'rim',t);t+=d*beat})}
+  else if(b.dataset.drums){/* "k h s h" 8th notes */let t=0;b.dataset.drums.trim().split(/\s+/).forEach(x=>{x.split('+').forEach(d=>{const map={k:'kick',s:'snare',h:'hat',o:'ohat',c:'crash',t:'tom',r:'ride'};if(map[d])drum(map[d],t)});t+=beat/2})}
+});
+
+/* ---------------- quiz component ---------------- */
+function quizHTML(qs){return`<div class="quiz">${qs.map((q,i)=>`<div class="q"><b>${i+1}. ${q.q}</b>${q.play?`<button class="play" ${q.play}>Listen</button>`:''}<div class="qopts">${q.o.map((o,j)=>`<button class="qopt" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</div><div class="qex" id="qex${i}"></div></div>`).join('')}<div class="feedback" id="qres"></div></div>`}
