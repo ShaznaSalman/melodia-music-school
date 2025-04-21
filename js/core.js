@@ -187,3 +187,13 @@ document.addEventListener('click',e=>{
 
 /* ---------------- quiz component ---------------- */
 function quizHTML(qs){return`<div class="quiz">${qs.map((q,i)=>`<div class="q"><b>${i+1}. ${q.q}</b>${q.play?`<button class="play" ${q.play}>Listen</button>`:''}<div class="qopts">${q.o.map((o,j)=>`<button class="qopt" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</div><div class="qex" id="qex${i}"></div></div>`).join('')}<div class="feedback" id="qres"></div></div>`}
+function bindQuiz(root,qs,onDone){let answered=0,correct=0;
+  $$('.qopt',root).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,q=qs[i],grp=$$(`.qopt[data-i="${i}"]`,root);if(grp[0].disabled)return;grp.forEach(x=>x.disabled=true);
+    grp[q.a].classList.add('right');if(+b.dataset.j===q.a)correct++;else b.classList.add('wrong');if(q.ex)$('#qex'+i,root).textContent='💡 '+q.ex;
+    if(++answered===qs.length){const r=$('#qres',root);r.textContent=correct===qs.length?`🎉 Perfect! ${correct}/${qs.length}`:`You scored ${correct}/${qs.length}. ${correct/qs.length>=.66?'Passed! ':'Review and try again.'}`;r.className='feedback '+(correct/qs.length>=.66?'good':'bad');onDone?.(correct,qs.length)}})}
+
+/* ---------------- staff ---------------- */
+const LETTER=[0,0,1,1,2,3,3,4,4,5,5,6];
+function staffSVG(notes,clef='treble',opt={}){
+  const base=opt.base||120,sp=12,W=opt.w||420,ref=clef==='treble'?30:18;
+  let s='';for(let i=0;i<5;i++)s+=`<line x1="14" x2="${W-14}" y1="${base-i*sp}" y2="${base-i*sp}" stroke="#2e2a4f" stroke-width="1.6"/>`;
