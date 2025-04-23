@@ -197,3 +197,11 @@ const LETTER=[0,0,1,1,2,3,3,4,4,5,5,6];
 function staffSVG(notes,clef='treble',opt={}){
   const base=opt.base||120,sp=12,W=opt.w||420,ref=clef==='treble'?30:18;
   let s='';for(let i=0;i<5;i++)s+=`<line x1="14" x2="${W-14}" y1="${base-i*sp}" y2="${base-i*sp}" stroke="#2e2a4f" stroke-width="1.6"/>`;
+  s+=clef==='treble'?`<text x="18" y="${base+12}" font-size="90" fill="#2e2a4f" font-family="serif">𝄞</text>`:`<text x="20" y="${base-6}" font-size="62" fill="#2e2a4f" font-family="serif">𝄢</text>`;
+  if(opt.time)s+=`<text x="84" y="${base-26}" font-size="26" font-weight="700" fill="#2e2a4f" font-family="serif">${opt.time[0]}</text><text x="84" y="${base+2}" font-size="26" font-weight="700" fill="#2e2a4f" font-family="serif">${opt.time[1]}</text>`;
+  const startX=opt.time?140:120,step=notes.length>1&&!opt.chord?Math.min(60,(W-startX-30)/Math.max(1,notes.length-1)):0;
+  notes.forEach((n,i)=>{const m=typeof n==='object'&&n!==null?n.m:n;if(m==null)return;const col=n?.color||(opt.mono?'#1e1b4b':noteColor(m));
+    const pc=((m%12)+12)%12,d=(Math.floor(m/12)-1)*7+LETTER[pc],rel=d-ref,y=base-rel*sp/2,x=startX+(opt.chord?0:i*step)+(notes.length===1?60:0);
+    for(let r=-2;r>=rel;r-=2)s+=`<line x1="${x-18}" x2="${x+18}" y1="${base-r*sp/2}" y2="${base-r*sp/2}" stroke="#2e2a4f" stroke-width="1.6"/>`;
+    for(let r=10;r<=rel;r+=2)s+=`<line x1="${x-18}" x2="${x+18}" y1="${base-r*sp/2}" y2="${base-r*sp/2}" stroke="#2e2a4f" stroke-width="1.6"/>`;
+    if(isBlack(m))s+=`<text x="${x-26}" y="${y+6}" font-size="20" fill="${col}" font-family="serif">♯</text>`;
