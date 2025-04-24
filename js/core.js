@@ -205,3 +205,16 @@ function staffSVG(notes,clef='treble',opt={}){
     for(let r=-2;r>=rel;r-=2)s+=`<line x1="${x-18}" x2="${x+18}" y1="${base-r*sp/2}" y2="${base-r*sp/2}" stroke="#2e2a4f" stroke-width="1.6"/>`;
     for(let r=10;r<=rel;r+=2)s+=`<line x1="${x-18}" x2="${x+18}" y1="${base-r*sp/2}" y2="${base-r*sp/2}" stroke="#2e2a4f" stroke-width="1.6"/>`;
     if(isBlack(m))s+=`<text x="${x-26}" y="${y+6}" font-size="20" fill="${col}" font-family="serif">♯</text>`;
+    s+=`<ellipse cx="${x}" cy="${y}" rx="8.5" ry="6.5" transform="rotate(-20 ${x} ${y})" fill="${col}" stroke="#1e1b4b" stroke-width="1.4"/>`;
+    if(!opt.chord&&!opt.noStem)s+=rel<4?`<line x1="${x+7.6}" x2="${x+7.6}" y1="${y-2}" y2="${y-38}" stroke="#1e1b4b" stroke-width="2"/>`:`<line x1="${x-7.6}" x2="${x-7.6}" y1="${y+2}" y2="${y+38}" stroke="#1e1b4b" stroke-width="2"/>`;
+    if(opt.labels)s+=`<text x="${x}" y="${base+50}" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b4b" font-family="Segoe UI,sans-serif">${pcName(m)}</text>`;
+  });
+  return`<svg class="staff" viewBox="0 0 ${W} ${base+60}">${s}</svg>`;
+}
+
+/* ---------------- chord diagrams ---------------- */
+function chordBox(name,frets,opt={}){
+  const n=frets.length,w=110,h=138,left=18,right=w-14,top=42,fh=18,sx=(right-left)/(n-1);
+  const pos=frets.filter(f=>f>0),max=Math.max(0,...pos),min=pos.length?Math.min(...pos):1,base=max>4?min:1;
+  let s=`<text x="${w/2}" y="3" text-anchor="middle" font-weight="800" font-size="15" fill="#1e1b4b" dominant-baseline="hanging" font-family="Segoe UI,sans-serif">${esc(name)}</text>`;
+  if(base>1)s+=`<text x="${left-12}" y="${top+fh*.7}" font-size="10" fill="#555" text-anchor="middle">${base}</text>`;
