@@ -218,3 +218,18 @@ function chordBox(name,frets,opt={}){
   const pos=frets.filter(f=>f>0),max=Math.max(0,...pos),min=pos.length?Math.min(...pos):1,base=max>4?min:1;
   let s=`<text x="${w/2}" y="3" text-anchor="middle" font-weight="800" font-size="15" fill="#1e1b4b" dominant-baseline="hanging" font-family="Segoe UI,sans-serif">${esc(name)}</text>`;
   if(base>1)s+=`<text x="${left-12}" y="${top+fh*.7}" font-size="10" fill="#555" text-anchor="middle">${base}</text>`;
+  s+=`<rect x="${left}" y="${top-(base===1?4:0)}" width="${right-left}" height="${base===1?4:1}" fill="#1e1b4b"/>`;
+  for(let i=0;i<=5;i++)s+=`<line x1="${left}" x2="${right}" y1="${top+i*fh}" y2="${top+i*fh}" stroke="#888"/>`;
+  for(let i=0;i<n;i++)s+=`<line x1="${left+i*sx}" x2="${left+i*sx}" y1="${top}" y2="${top+5*fh}" stroke="#555"/>`;
+  frets.forEach((f,i)=>{const x=left+i*sx;
+    if(f<0)s+=`<text x="${x}" y="${top-8}" text-anchor="middle" font-size="11" fill="#c0392b">✕</text>`;
+    else if(f===0)s+=`<circle cx="${x}" cy="${top-11}" r="4" fill="none" stroke="#1e1b4b" stroke-width="1.5"/>`;
+    else s+=`<circle cx="${x}" cy="${top+(f-base+.5)*fh}" r="6.5" fill="#6d28d9"/>`});
+  return`<svg viewBox="0 0 ${w} ${h}">${s}</svg>`;
+}
+function chordMidis(frets,tuning){return frets.map((f,i)=>f<0?null:tuning[i]+f).filter(m=>m!=null)}
+
+/* ---------------- fretboard ---------------- */
+function fretboard(el,tuning,opt={}){
+  const frets=opt.frets||15,cols=`50px repeat(${frets},1fr)`,inst=opt.inst||'guitar',strings=[...tuning].map((m,i)=>({m,i})).reverse();
+  let h=`<div class="fbwrap"><div class="fretboard">`;
