@@ -233,3 +233,16 @@ function chordMidis(frets,tuning){return frets.map((f,i)=>f<0?null:tuning[i]+f).
 function fretboard(el,tuning,opt={}){
   const frets=opt.frets||15,cols=`50px repeat(${frets},1fr)`,inst=opt.inst||'guitar',strings=[...tuning].map((m,i)=>({m,i})).reverse();
   let h=`<div class="fbwrap"><div class="fretboard">`;
+  strings.forEach(({m,i},k)=>{h+=`<div class="fstring" style="grid-template-columns:${cols}">`;
+    for(let f=0;f<=frets;f++)h+=`<div class="fcell${f===0?' open':''}" data-m="${m+f}" style="--sw:${1+(strings.length-1-k)*.5}px;--nc:${noteColor(m+f)}"><span>${pcName(m+f)}</span></div>`;h+='</div>'});
+  h+=`<div class="fnums" style="grid-template-columns:${cols}">${Array.from({length:frets+1},(_,f)=>`<span>${f===0?'open':f}${[3,5,7,9,15].includes(f)?' •':f===12?' ••':''}</span>`).join('')}</div></div></div>`;
+  el.innerHTML=h;
+  $$('.fcell',el).forEach(c=>c.addEventListener('pointerdown',()=>{const m=+c.dataset.m;playNote(m,1.2,0,{inst,hl:true});c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),300);opt.onNote?.(m)}));
+  return{
+    mark(pcs,root){$$('.fcell',el).forEach(c=>{const pc=+c.dataset.m%12;c.classList.toggle('show',pcs.includes(pc));c.classList.toggle('root',pc===root)})},
+    markCells(ms){$$('.fcell',el).forEach(c=>c.classList.toggle('show',false));ms.forEach(([s,f])=>{const row=$$('.fstring',el)[strings.length-1-s];row&&row.children[f]?.classList.add('show')})},
+    clear(){$$('.fcell',el).forEach(c=>c.classList.remove('show','root'))}
+  };
+}
+
+/* ---------------- microphone pitch detection ---------------- */
