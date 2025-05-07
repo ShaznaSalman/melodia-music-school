@@ -246,3 +246,17 @@ function fretboard(el,tuning,opt={}){
 }
 
 /* ---------------- microphone pitch detection ---------------- */
+function autoCorrelate(buf,sr){
+  let SIZE=buf.length,rms=0;for(let i=0;i<SIZE;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/SIZE);if(rms<.012)return-1;
+  let r1=0,r2=SIZE-1;const th=.2;for(let i=0;i<SIZE/2;i++)if(Math.abs(buf[i])<th){r1=i;break}for(let i=1;i<SIZE/2;i++)if(Math.abs(buf[SIZE-i])<th){r2=SIZE-i;break}
+  buf=buf.slice(r1,r2);SIZE=buf.length;const c=new Float32Array(SIZE);
+  for(let i=0;i<SIZE;i++){let s=0;for(let j=0;j<SIZE-i;j++)s+=buf[j]*buf[j+i];c[i]=s}
+  let d=0;while(d<SIZE-1&&c[d]>c[d+1])d++;let mv=-1,mp=-1;for(let i=d;i<SIZE;i++)if(c[i]>mv){mv=c[i];mp=i}
+  let T0=mp;const x1=c[T0-1],x2=c[T0],x3=c[T0+1],a=(x1+x3-2*x2)/2,b=(x3-x1)/2;if(a)T0-=b/(2*a);return sr/T0;
+}
+async function startPitch(cb){
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  const c=ac(),src=c.createMediaStreamSource(stream),an=c.createAnalyser();an.fftSize=4096;src.connect(an);
+  const buf=new Float32Array(an.fftSize);const smooth=[];
+  const iv=setInterval(()=>{an.getFloatTimeDomainData(buf);let f=autoCorrelate(buf,c.sampleRate);
+    if(f>30&&f<2500){smooth.push(f);if(smooth.length>4)smooth.shift();const s=[...smooth].sort((a,b)=>a-b);f=s[Math.floor(s.length/2)]}else smooth.length=0;cb(f)},70);
