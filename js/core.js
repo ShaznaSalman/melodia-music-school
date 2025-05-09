@@ -260,3 +260,17 @@ async function startPitch(cb){
   const buf=new Float32Array(an.fftSize);const smooth=[];
   const iv=setInterval(()=>{an.getFloatTimeDomainData(buf);let f=autoCorrelate(buf,c.sampleRate);
     if(f>30&&f<2500){smooth.push(f);if(smooth.length>4)smooth.shift();const s=[...smooth].sort((a,b)=>a-b);f=s[Math.floor(s.length/2)]}else smooth.length=0;cb(f)},70);
+  return()=>{clearInterval(iv);stream.getTracks().forEach(t=>t.stop());src.disconnect()};
+}
+function freqToNote(f){const n=12*Math.log2(f/(store.settings.a4||440))+69,m=Math.round(n);return{m,cents:Math.round((n-m)*100)}}
+
+/* ---------------- theory helpers ---------------- */
+const SCALES={
+  'Major (Ionian)':[0,2,4,5,7,9,11],'Natural minor (Aeolian)':[0,2,3,5,7,8,10],'Harmonic minor':[0,2,3,5,7,8,11],'Melodic minor':[0,2,3,5,7,9,11],
+  'Major pentatonic':[0,2,4,7,9],'Minor pentatonic':[0,3,5,7,10],'Blues':[0,3,5,6,7,10],'Dorian':[0,2,3,5,7,9,10],'Phrygian':[0,1,3,5,7,8,10],
+  'Lydian':[0,2,4,6,7,9,11],'Mixolydian':[0,2,4,5,7,9,10],'Locrian':[0,1,3,5,6,8,10],'Chromatic':[0,1,2,3,4,5,6,7,8,9,10,11],'Whole tone':[0,2,4,6,8,10],
+  'Diminished (half-whole)':[0,1,3,4,6,7,9,10],'Phrygian dominant':[0,1,4,5,7,8,10]
+};
+const CHORDS={
+  '':{n:'major',iv:[0,4,7]},'m':{n:'minor',iv:[0,3,7]},'dim':{n:'diminished',iv:[0,3,6]},'aug':{n:'augmented',iv:[0,4,8]},
+  'sus2':{n:'suspended 2nd',iv:[0,2,7]},'sus4':{n:'suspended 4th',iv:[0,5,7]},'5':{n:'power chord',iv:[0,7,12]},'6':{n:'major 6th',iv:[0,4,7,9]},'m6':{n:'minor 6th',iv:[0,3,7,9]},
