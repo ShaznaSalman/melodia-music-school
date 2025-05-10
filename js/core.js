@@ -274,3 +274,16 @@ const SCALES={
 const CHORDS={
   '':{n:'major',iv:[0,4,7]},'m':{n:'minor',iv:[0,3,7]},'dim':{n:'diminished',iv:[0,3,6]},'aug':{n:'augmented',iv:[0,4,8]},
   'sus2':{n:'suspended 2nd',iv:[0,2,7]},'sus4':{n:'suspended 4th',iv:[0,5,7]},'5':{n:'power chord',iv:[0,7,12]},'6':{n:'major 6th',iv:[0,4,7,9]},'m6':{n:'minor 6th',iv:[0,3,7,9]},
+  'maj7':{n:'major 7th',iv:[0,4,7,11]},'7':{n:'dominant 7th',iv:[0,4,7,10]},'m7':{n:'minor 7th',iv:[0,3,7,10]},'m7b5':{n:'half-diminished',iv:[0,3,6,10]},
+  'dim7':{n:'diminished 7th',iv:[0,3,6,9]},'mMaj7':{n:'minor-major 7th',iv:[0,3,7,11]},'add9':{n:'add 9',iv:[0,4,7,14]},'9':{n:'dominant 9th',iv:[0,4,7,10,14]},
+  'maj9':{n:'major 9th',iv:[0,4,7,11,14]},'m9':{n:'minor 9th',iv:[0,3,7,10,14]},'11':{n:'dominant 11th',iv:[0,4,7,10,14,17]},'13':{n:'dominant 13th',iv:[0,4,10,14,21]},'7#9':{n:'7♯9 (Hendrix)',iv:[0,4,7,10,15]}
+};
+
+/* ---------------- piano drawer + misc UI ---------------- */
+function setPiano(on){on=!!on;document.body.classList.toggle('piano-on',on);$('#pianoFab')?.classList.toggle('on',on);$('#pianoFab')?.setAttribute('aria-pressed',on)}
+function setCrumbs(list){const l=list[list.length-1];document.title=(l&&l[0]?l[0]+' · ':'')+'Melodia'}
+/* a small header strip used by sub-pages: back link + eyebrow */
+function backBar(href,label){return`<a class="backlink" href="#/${href}">← ${label}</a>`}
+/* progress ring svg: p in 0..1 */
+function ring(p,size=64,stroke=7,col='url(#gradA)',inner=''){const r=(size-stroke)/2,c=2*Math.PI*r;
+  return`<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="${stroke}"/>
