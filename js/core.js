@@ -287,3 +287,12 @@ function backBar(href,label){return`<a class="backlink" href="#/${href}">← ${l
 /* progress ring svg: p in 0..1 */
 function ring(p,size=64,stroke=7,col='url(#gradA)',inner=''){const r=(size-stroke)/2,c=2*Math.PI*r;
   return`<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="${stroke}"/>
+  <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.max(0,Math.min(1,p)))}" transform="rotate(-90 ${size/2} ${size/2})"/>
+  ${inner?`<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="800" font-size="${size/4.2}">${inner}</text>`:''}</svg>`}
+
+/* ---------------- visual effects (one shared canvas) ---------------- */
+const fx=(()=>{
+  let cv,c,parts=[],raf=0,last=0,W=0,H=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
+  const ready=()=>{if(reduce)return false;if(!cv){cv=document.getElementById('fx');if(!cv)return false;c=cv.getContext('2d');size();addEventListener('resize',size)}return true};
+  function tick(t){const dt=last?Math.min(.05,(t-last)/1000):.016;last=t;c.clearRect(0,0,W,H);
