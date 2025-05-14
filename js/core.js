@@ -313,3 +313,5 @@ const fx=(()=>{
     note(m){if(!document.body.classList.contains('piano-on')||!ready())return;const k=keyEl[m];if(!k)return;const r=k.getBoundingClientRect();if(!r.width||r.top>H)return;
       const col=noteColor(m),x=r.left+r.width/2;add([{k:'beam',x,y:r.top+2,w:r.width*.85,h:150+Math.random()*60,vx:0,vy:-30,col,age:0,life:.75},...sparks(x,r.top,col,5,90,160)])},
     confetti(n=160){if(!ready())return;add(Array.from({length:n},()=>({k:'conf',x:Math.random()*W,y:-20-Math.random()*H*.3,vx:(Math.random()-.5)*160,vy:80+Math.random()*220,g:260,drag:.99,r:4+Math.random()*4,rot:Math.random()*6,spin:(Math.random()-.5)*12,col:pick(NOTE_COLORS),age:0,life:3.5+Math.random()*1.5})))}
+  };
+})();
