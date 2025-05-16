@@ -21,3 +21,9 @@ body:`<p>Every piece of music — from a lullaby to a symphony — is made from 
 <p>${ps('Low C (C3)','C3:2')} ${ps('Middle C (C4)','C4:2')} ${ps('High C (C6)','C6:2')}</p>
 <h3>2. Rhythm — when sounds happen</h3><p>The pattern of long and short sounds in time. The steady pulse underneath is the <b>beat</b>.</p><p>${pr('Steady beat','1 1 1 1 1 1 1 1')} ${pr('A rhythm','1 .5 .5 1 1 .5 .5 .5 .5 2')}</p>
 <h3>3. Melody — a tune</h3><p>A series of pitches in rhythm that we hear as one idea — the part you sing along to.</p><p>${ps('A short melody','C4 C4 G4 G4 A4 A4 G4:2',140)}</p>
+<h3>4. Harmony — notes together</h3><p>Two or more notes sounding at the same time. Three or more is a <b>chord</b>.</p><p>${pc('Major chord (happy)',V.C)} ${pc('Minor chord (sad)','C4 Eb4 G4')}</p>
+<h3>5. Timbre — the tone colour</h3><p>Why a piano and a violin playing the same note sound different. Try the same A:</p>
+<p>${ps('Piano','A4:3',120,'data-inst="piano"')} ${ps('Guitar','A3:3',120,'data-inst="guitar"')} ${ps('Violin','A4:3',120,'data-inst="violin"')} ${ps('Flute','A4:3',120,'data-inst="flute"')} ${ps('Organ','A4:3',120,'data-inst="organ"')}</p>
+<h3>6. Dynamics — loud or soft</h3><p>Volume and how it changes. Shown with Italian words like <i>piano</i> (soft) and <i>forte</i> (loud).</p>
+<h3>7. Texture — how layers combine</h3><ul><li><b>Monophonic</b> — one melody alone (someone singing solo).</li><li><b>Homophonic</b> — melody + chords (singer with guitar). Most pop music.</li><li><b>Polyphonic</b> — several independent melodies at once (a Bach fugue, a round like "Row, Row, Row Your Boat").</li></ul>
+<div class="tip">💡 Next time you listen to a song, try to focus on one building block at a time: first just the drums (rhythm), then the bass, then the chords, then the vocal melody.</div>`,
