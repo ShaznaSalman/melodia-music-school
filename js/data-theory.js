@@ -27,3 +27,11 @@ body:`<p>Every piece of music — from a lullaby to a symphony — is made from 
 <h3>6. Dynamics — loud or soft</h3><p>Volume and how it changes. Shown with Italian words like <i>piano</i> (soft) and <i>forte</i> (loud).</p>
 <h3>7. Texture — how layers combine</h3><ul><li><b>Monophonic</b> — one melody alone (someone singing solo).</li><li><b>Homophonic</b> — melody + chords (singer with guitar). Most pop music.</li><li><b>Polyphonic</b> — several independent melodies at once (a Bach fugue, a round like "Row, Row, Row Your Boat").</li></ul>
 <div class="tip">💡 Next time you listen to a song, try to focus on one building block at a time: first just the drums (rhythm), then the bass, then the chords, then the vocal melody.</div>`,
+quiz:[{q:'What makes a pitch higher?',o:['Louder volume','Faster vibration (higher frequency)','Longer notes'],a:1,ex:'Pitch = frequency. A4 vibrates 440 times per second.'},
+ {q:'A piano and flute play the same note but sound different. This is…',o:['Dynamics','Timbre','Tempo'],a:1},
+ {q:'A singer with guitar chords is an example of which texture?',o:['Monophonic','Homophonic','Polyphonic'],a:1}],
+yt:[['Elements of music explained','elements of music explained for beginners'],['What is timbre?','what is timbre music explained']]},
+
+{id:'keyboard',level:'basic',icon:'🎹',title:'The Musical Alphabet & the Keyboard',sum:'Seven letters, black-key groups, octaves and Middle C.',
+body:`<p>Music uses only <b>seven letter names</b>: <b>A B C D E F G</b>. After G, it starts again at A.</p>
+<h3>Finding notes on a keyboard</h3><ul><li>Black keys come in groups of <b>2</b> and <b>3</b>.</li><li><b>C</b> is the white key just left of every group of <b>two</b> black keys.</li><li><b>F</b> is the white key just left of every group of <b>three</b> black keys.</li><li>From C, the white keys go C D E F G A B, then C again.</li></ul>
