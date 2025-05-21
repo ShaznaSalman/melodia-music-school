@@ -35,3 +35,12 @@ yt:[['Elements of music explained','elements of music explained for beginners'],
 {id:'keyboard',level:'basic',icon:'🎹',title:'The Musical Alphabet & the Keyboard',sum:'Seven letters, black-key groups, octaves and Middle C.',
 body:`<p>Music uses only <b>seven letter names</b>: <b>A B C D E F G</b>. After G, it starts again at A.</p>
 <h3>Finding notes on a keyboard</h3><ul><li>Black keys come in groups of <b>2</b> and <b>3</b>.</li><li><b>C</b> is the white key just left of every group of <b>two</b> black keys.</li><li><b>F</b> is the white key just left of every group of <b>three</b> black keys.</li><li>From C, the white keys go C D E F G A B, then C again.</li></ul>
+<p>Use the piano below: ${ps('Play all white keys C → C','C4:.5 D4:.5 E4:.5 F4:.5 G4:.5 A4:.5 B4:.5 C5:1')}</p>
+<h3>Octaves</h3><p>From one C to the next C is an <b>octave</b> — the notes sound "the same, but higher". An octave spans <b>12 keys</b> (white + black). The higher C vibrates exactly twice as fast.</p>
+<p>${ps('C3 → C4 → C5 → C6','C3 C4 C5 C6')} ${pc('C octave together','C3 C4 C5')}</p>
+<h3>Scientific pitch names</h3><p>We add a number to show which octave: <b>C4 = Middle C</b> (near the centre of a piano). The A above it, <b>A4</b>, is the tuning note at 440 Hz. A full piano has 88 keys from A0 to C8.</p>
+<div class="tip">💡 Press <b>Note names</b> on/off under the piano to test yourself. Can you find every F without labels?</div>`,
+quiz:[{q:'Which white key sits just left of a group of TWO black keys?',o:['F','C','A'],a:1},{q:'How many keys (white + black) are in one octave?',o:['7','8','12'],a:2},{q:'What is Middle C called in scientific pitch?',o:['C3','C4','C5'],a:1}],
+yt:[['Learn the piano keyboard notes','piano keyboard note names beginners'],['Musical alphabet explained','musical alphabet explained']]},
+
+{id:'staff',level:'basic',icon:'🎼',title:'Reading Music: Staff, Clefs & Ledger Lines',sum:'Treble and bass clef, the grand staff and memory tricks.',
