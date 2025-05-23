@@ -44,3 +44,10 @@ quiz:[{q:'Which white key sits just left of a group of TWO black keys?',o:['F','
 yt:[['Learn the piano keyboard notes','piano keyboard note names beginners'],['Musical alphabet explained','musical alphabet explained']]},
 
 {id:'staff',level:'basic',icon:'🎼',title:'Reading Music: Staff, Clefs & Ledger Lines',sum:'Treble and bass clef, the grand staff and memory tricks.',
+body:`<p>Music is written on a <b>staff</b> of <b>5 lines and 4 spaces</b>. Higher on the staff = higher pitch.</p>
+<h3>Treble clef 𝄞 (G clef)</h3><p>Used for higher sounds: right hand of piano, violin, flute, guitar, voice. Its curl wraps around the G line.</p>
+${staffSVG([64,67,71,74,77],'treble',{noStem:true})}<p>Lines (bottom→top): <b>E G B D F</b> — "<i>Every Good Boy Does Fine</i>". ${ps('Play lines','E4 G4 B4 D5 F5')}</p>
+${staffSVG([65,69,72,76],'treble',{noStem:true})}<p>Spaces: <b>F A C E</b> — spells "<i>FACE</i>". ${ps('Play spaces','F4 A4 C5 E5')}</p>
+<h3>Bass clef 𝄢 (F clef)</h3><p>Used for lower sounds: left hand of piano, bass guitar, cello, tuba. The two dots surround the F line.</p>
+${staffSVG([43,47,50,53,57],'bass',{noStem:true})}<p>Lines: <b>G B D F A</b> — "<i>Good Boys Do Fine Always</i>". ${ps('Play','G2 B2 D3 F3 A3')} Spaces: <b>A C E G</b> — "<i>All Cows Eat Grass</i>". ${ps('Play','A2 C3 E3 G3')}</p>
+<h3>Ledger lines & the grand staff</h3><p>Short extra lines above or below the staff are <b>ledger lines</b>. Piano music uses the <b>grand staff</b> — treble and bass joined. <b>Middle C</b> sits on one ledger line between them.</p>${staffSVG([60],'treble',{noStem:true})}
