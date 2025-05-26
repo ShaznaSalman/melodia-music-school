@@ -51,3 +51,10 @@ ${staffSVG([65,69,72,76],'treble',{noStem:true})}<p>Spaces: <b>F A C E</b> — s
 <h3>Bass clef 𝄢 (F clef)</h3><p>Used for lower sounds: left hand of piano, bass guitar, cello, tuba. The two dots surround the F line.</p>
 ${staffSVG([43,47,50,53,57],'bass',{noStem:true})}<p>Lines: <b>G B D F A</b> — "<i>Good Boys Do Fine Always</i>". ${ps('Play','G2 B2 D3 F3 A3')} Spaces: <b>A C E G</b> — "<i>All Cows Eat Grass</i>". ${ps('Play','A2 C3 E3 G3')}</p>
 <h3>Ledger lines & the grand staff</h3><p>Short extra lines above or below the staff are <b>ledger lines</b>. Piano music uses the <b>grand staff</b> — treble and bass joined. <b>Middle C</b> sits on one ledger line between them.</p>${staffSVG([60],'treble',{noStem:true})}
+<div class="tip">💡 Practise daily with the <a href="#/theory/drill">Note Reading Drill</a> — 5 minutes a day makes reading automatic within weeks. Learn "landmark notes" (Middle C, treble G, bass F) and read others by step from them.</div>`,
+quiz:[{q:'Treble clef LINES from bottom to top spell…',o:['F A C E','E G B D F','G B D F A'],a:1},{q:'Bass clef SPACES are…',o:['A C E G','F A C E','E G B D'],a:0},{q:'Middle C on the grand staff sits…',o:['On the top line','On a ledger line between the staves','In the bottom space'],a:1}],
+yt:[['How to read sheet music','how to read sheet music beginners'],['Treble clef notes tricks','treble clef notes memorize'],['Bass clef notes made easy','bass clef notes easy']]},
+
+{id:'note-values',level:'basic',icon:'⏱️',title:'Note Values, Rests & Counting',sum:'Whole, half, quarter, eighth and sixteenth notes; dots and ties.',
+body:`<p>A note's <b>shape</b> tells you how long to hold it. Values are counted in <b>beats</b> (in 4/4 time, a quarter note = 1 beat).</p>
+<table><tr><th>Note</th><th>Name (US / UK)</th><th>Beats</th><th>Rest</th></tr>
