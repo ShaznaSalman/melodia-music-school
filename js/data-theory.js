@@ -65,3 +65,14 @@ body:`<p>A note's <b>shape</b> tells you how long to hold it. Values are counted
 <h3>Rests</h3><p>Rests are silences — just as important as notes. ${pr('Note, rest, note, rest','1 r1 1 r1 1 r1 1 r1')}</p>
 <h3>Dots and ties</h3><p>A <b>dot</b> adds half the note's value: dotted half = 3 beats, dotted quarter = 1½. A <b>tie</b> joins two notes of the same pitch into one longer sound.</p><p>${pr('Dotted quarter + eighth','1.5 .5 1.5 .5 1.5 .5 2')}</p>
 <div class="tip">💡 Always count out loud when learning rhythms, and tap your foot on the beat. Use the <a href="#/tools/metronome">metronome</a>.</div>`,
+quiz:[{q:'How many beats is a half note in 4/4?',o:['1','2','4'],a:1},{q:'A dotted quarter note lasts…',o:['1 beat','1½ beats','2 beats'],a:1},{q:'How do you count sixteenth notes?',o:['1 & 2 &','1 e & a','1 2 3 4'],a:1}],
+yt:[['Note values explained','note values and rests explained'],['How to count rhythms','how to count rhythm music']]},
+
+{id:'time-sig',level:'basic',icon:'📏',title:'Beat, Tempo & Time Signatures',sum:'Bars, 4/4, 3/4, 6/8, BPM and Italian tempo words.',
+body:`<p>Music is divided into <b>bars</b> (measures) by bar lines. The <b>time signature</b> at the start tells you how to count.</p>
+<ul><li><b>Top number</b> = how many beats in each bar.</li><li><b>Bottom number</b> = which note gets one beat (4 = quarter, 8 = eighth, 2 = half).</li></ul>
+<h3>Common time signatures</h3>
+<table><tr><th>Time</th><th>Feel</th><th>Count</th><th>Hear it</th></tr>
+<tr><td>4/4 (common time, 𝄴)</td><td>Most pop, rock, hip-hop</td><td>1 2 3 4</td><td>${pd('4/4 beat','k+h h s+h h k+h k+h s+h h')}</td></tr>
+<tr><td>3/4</td><td>Waltz, ballads</td><td>1 2 3</td><td>${pd('Waltz','k+h h s+h h s+h h',140)}</td></tr>
+<tr><td>2/4</td><td>Marches, polka</td><td>1 2</td><td>${pd('March','k+h h s+h h k+h h s+h h',120)}</td></tr>
