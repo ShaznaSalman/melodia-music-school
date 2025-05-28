@@ -58,3 +58,10 @@ yt:[['How to read sheet music','how to read sheet music beginners'],['Treble cle
 {id:'note-values',level:'basic',icon:'⏱️',title:'Note Values, Rests & Counting',sum:'Whole, half, quarter, eighth and sixteenth notes; dots and ties.',
 body:`<p>A note's <b>shape</b> tells you how long to hold it. Values are counted in <b>beats</b> (in 4/4 time, a quarter note = 1 beat).</p>
 <table><tr><th>Note</th><th>Name (US / UK)</th><th>Beats</th><th>Rest</th></tr>
+<tr><td>𝅝</td><td>Whole / Semibreve</td><td>4</td><td>𝄻</td></tr><tr><td>𝅗𝅥</td><td>Half / Minim</td><td>2</td><td>𝄼</td></tr>
+<tr><td>♩</td><td>Quarter / Crotchet</td><td>1</td><td>𝄽</td></tr><tr><td>♪</td><td>Eighth / Quaver</td><td>½</td><td>𝄾</td></tr><tr><td>𝅘𝅥𝅯</td><td>Sixteenth / Semiquaver</td><td>¼</td><td>𝄿</td></tr></table>
+<p>${pr('Whole notes','4 4')} ${pr('Half notes','2 2 2 2')} ${pr('Quarters','1 1 1 1 1 1 1 1')} ${pr('Eighths','.5 .5 .5 .5 .5 .5 .5 .5')} ${pr('Sixteenths','.25 .25 .25 .25 .25 .25 .25 .25 .25 .25 .25 .25 .25 .25 .25 .25')}</p>
+<h3>Counting out loud</h3><ul><li>Quarters: "<b>1 2 3 4</b>"</li><li>Eighths: "<b>1 & 2 & 3 & 4 &</b>"</li><li>Sixteenths: "<b>1 e & a 2 e & a</b>…"</li></ul>
+<h3>Rests</h3><p>Rests are silences — just as important as notes. ${pr('Note, rest, note, rest','1 r1 1 r1 1 r1 1 r1')}</p>
+<h3>Dots and ties</h3><p>A <b>dot</b> adds half the note's value: dotted half = 3 beats, dotted quarter = 1½. A <b>tie</b> joins two notes of the same pitch into one longer sound.</p><p>${pr('Dotted quarter + eighth','1.5 .5 1.5 .5 1.5 .5 2')}</p>
+<div class="tip">💡 Always count out loud when learning rhythms, and tap your foot on the beat. Use the <a href="#/tools/metronome">metronome</a>.</div>`,
