@@ -76,3 +76,9 @@ body:`<p>Music is divided into <b>bars</b> (measures) by bar lines. The <b>time 
 <tr><td>4/4 (common time, 𝄴)</td><td>Most pop, rock, hip-hop</td><td>1 2 3 4</td><td>${pd('4/4 beat','k+h h s+h h k+h k+h s+h h')}</td></tr>
 <tr><td>3/4</td><td>Waltz, ballads</td><td>1 2 3</td><td>${pd('Waltz','k+h h s+h h s+h h',140)}</td></tr>
 <tr><td>2/4</td><td>Marches, polka</td><td>1 2</td><td>${pd('March','k+h h s+h h k+h h s+h h',120)}</td></tr>
+<tr><td>6/8</td><td>Lilting, "rocking" — 2 big beats each split in 3</td><td>1 2 3 4 5 6</td><td>${pd('6/8','k+h h h s+h h h k+h h h s+h h h',200)}</td></tr></table>
+<p>Beat 1 is the strongest (the <b>downbeat</b>). In 4/4, beat 3 is medium-strong and 2 & 4 are weak — but rock and pop put the snare on 2 and 4 (the <b>backbeat</b>).</p>
+<h3>Tempo</h3><p>Tempo is speed, measured in <b>BPM</b> (beats per minute). Classical music uses Italian words:</p>
+<table><tr><th>Term</th><th>Meaning</th><th>≈ BPM</th></tr><tr><td>Largo</td><td>Very slow, broad</td><td>40–60</td></tr><tr><td>Adagio</td><td>Slow</td><td>66–76</td></tr><tr><td>Andante</td><td>Walking pace</td><td>76–108</td></tr><tr><td>Moderato</td><td>Moderate</td><td>108–120</td></tr><tr><td>Allegro</td><td>Fast, lively</td><td>120–156</td></tr><tr><td>Presto</td><td>Very fast</td><td>168–200</td></tr></table>
+<p>Changes: <i>accelerando</i> (speed up), <i>ritardando / rit.</i> (slow down), <i>a tempo</i> (back to the original speed), <i>rubato</i> (flexible).</p>`,
+quiz:[{q:'In 3/4, how many beats are in a bar?',o:['3','4','6'],a:0},{q:'"Allegro" means…',o:['Slow','Fast and lively','Getting louder'],a:1},{q:'In 4/4 rock, the snare usually plays on beats…',o:['1 and 3','2 and 4','Only 1'],a:1}],
