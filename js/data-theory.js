@@ -82,3 +82,12 @@ body:`<p>Music is divided into <b>bars</b> (measures) by bar lines. The <b>time 
 <table><tr><th>Term</th><th>Meaning</th><th>≈ BPM</th></tr><tr><td>Largo</td><td>Very slow, broad</td><td>40–60</td></tr><tr><td>Adagio</td><td>Slow</td><td>66–76</td></tr><tr><td>Andante</td><td>Walking pace</td><td>76–108</td></tr><tr><td>Moderato</td><td>Moderate</td><td>108–120</td></tr><tr><td>Allegro</td><td>Fast, lively</td><td>120–156</td></tr><tr><td>Presto</td><td>Very fast</td><td>168–200</td></tr></table>
 <p>Changes: <i>accelerando</i> (speed up), <i>ritardando / rit.</i> (slow down), <i>a tempo</i> (back to the original speed), <i>rubato</i> (flexible).</p>`,
 quiz:[{q:'In 3/4, how many beats are in a bar?',o:['3','4','6'],a:0},{q:'"Allegro" means…',o:['Slow','Fast and lively','Getting louder'],a:1},{q:'In 4/4 rock, the snare usually plays on beats…',o:['1 and 3','2 and 4','Only 1'],a:1}],
+yt:[['Time signatures explained','time signatures explained simply'],['What is tempo and BPM','tempo bpm explained music']]},
+
+{id:'accidentals',level:'basic',icon:'♯',title:'Sharps, Flats, Tones & Semitones',sum:'Accidentals, enharmonic notes, half steps and whole steps.',
+body:`<h3>Semitones and tones</h3><p>A <b>semitone</b> (half step) is the smallest distance on a keyboard — from one key to the very next, black or white. A <b>tone</b> (whole step) = 2 semitones.</p>
+<p>${ps('Semitone C → C#','C4:2 C#4:2')} ${ps('Tone C → D','C4:2 D4:2')}</p>
+<div class="warnbox">⚠️ <b>E–F</b> and <b>B–C</b> are semitones even though both are white keys — there's no black key between them.</div>
+<h3>Accidentals</h3><ul><li><b>♯ Sharp</b> raises a note by a semitone (F → F♯).</li><li><b>♭ Flat</b> lowers a note by a semitone (B → B♭).</li><li><b>♮ Natural</b> cancels a sharp or flat.</li><li><b>𝄪 Double sharp</b> / <b>𝄫 double flat</b> move it by two semitones.</li></ul>
+<p>An accidental lasts until the end of the bar, then resets.</p>
+<h3>Enharmonic notes</h3><p>Same key, different names: <b>C♯ = D♭</b>, <b>F♯ = G♭</b>, even <b>E♯ = F</b>. Which name you use depends on the key you're in.</p><p>${ps('C# / Db','C#4:2')}</p>
