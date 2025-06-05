@@ -91,3 +91,11 @@ body:`<h3>Semitones and tones</h3><p>A <b>semitone</b> (half step) is the smalle
 <h3>Accidentals</h3><ul><li><b>♯ Sharp</b> raises a note by a semitone (F → F♯).</li><li><b>♭ Flat</b> lowers a note by a semitone (B → B♭).</li><li><b>♮ Natural</b> cancels a sharp or flat.</li><li><b>𝄪 Double sharp</b> / <b>𝄫 double flat</b> move it by two semitones.</li></ul>
 <p>An accidental lasts until the end of the bar, then resets.</p>
 <h3>Enharmonic notes</h3><p>Same key, different names: <b>C♯ = D♭</b>, <b>F♯ = G♭</b>, even <b>E♯ = F</b>. Which name you use depends on the key you're in.</p><p>${ps('C# / Db','C#4:2')}</p>
+<div class="tip">💡 The chromatic scale plays every semitone in order: ${ps('Chromatic scale','C4:.5 C#4:.5 D4:.5 D#4:.5 E4:.5 F4:.5 F#4:.5 G4:.5 G#4:.5 A4:.5 A#4:.5 B4:.5 C5:1')}</div>`,
+quiz:[{q:'How many semitones make one tone?',o:['1','2','3'],a:1},{q:'Which pair of white keys is only a semitone apart?',o:['C–D','E–F','G–A'],a:1},{q:'C♯ and D♭ are…',o:['Enharmonic (same pitch)','An octave apart','A tone apart'],a:0}],
+yt:[['Sharps and flats explained','sharps flats naturals explained'],['Whole steps and half steps','whole steps half steps music theory']]},
+
+{id:'major-scale',level:'basic',icon:'🪜',title:'The Major Scale',sum:'The W-W-H-W-W-W-H formula, scale degrees and solfège.',
+body:`<p>A <b>scale</b> is a set of notes in order. The <b>major scale</b> is the foundation of Western music — the "Do Re Mi" sound.</p>
+<h3>The formula</h3><p style="font-size:1.2rem"><b>W – W – H – W – W – W – H</b></p><p>(W = whole step/tone, H = half step/semitone). Start on any note, follow the pattern and you get that major scale.</p>
+<p>${ps('C major (all white keys)','C4:.5 D4:.5 E4:.5 F4:.5 G4:.5 A4:.5 B4:.5 C5:1')} ${ps('G major (F♯)','G4:.5 A4:.5 B4:.5 C5:.5 D5:.5 E5:.5 F#5:.5 G5:1')} ${ps('D major (F♯ C♯)','D4:.5 E4:.5 F#4:.5 G4:.5 A4:.5 B4:.5 C#5:.5 D5:1')} ${ps('F major (B♭)','F4:.5 G4:.5 A4:.5 Bb4:.5 C5:.5 D5:.5 E5:.5 F5:1')}</p>
