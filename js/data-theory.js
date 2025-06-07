@@ -99,3 +99,8 @@ yt:[['Sharps and flats explained','sharps flats naturals explained'],['Whole ste
 body:`<p>A <b>scale</b> is a set of notes in order. The <b>major scale</b> is the foundation of Western music — the "Do Re Mi" sound.</p>
 <h3>The formula</h3><p style="font-size:1.2rem"><b>W – W – H – W – W – W – H</b></p><p>(W = whole step/tone, H = half step/semitone). Start on any note, follow the pattern and you get that major scale.</p>
 <p>${ps('C major (all white keys)','C4:.5 D4:.5 E4:.5 F4:.5 G4:.5 A4:.5 B4:.5 C5:1')} ${ps('G major (F♯)','G4:.5 A4:.5 B4:.5 C5:.5 D5:.5 E5:.5 F#5:.5 G5:1')} ${ps('D major (F♯ C♯)','D4:.5 E4:.5 F#4:.5 G4:.5 A4:.5 B4:.5 C#5:.5 D5:1')} ${ps('F major (B♭)','F4:.5 G4:.5 A4:.5 Bb4:.5 C5:.5 D5:.5 E5:.5 F5:1')}</p>
+<h3>Scale degrees</h3><table><tr><th>#</th><th>Name</th><th>Solfège</th><th>In C</th></tr>
+<tr><td>1</td><td>Tonic (home)</td><td>Do</td><td>C</td></tr><tr><td>2</td><td>Supertonic</td><td>Re</td><td>D</td></tr><tr><td>3</td><td>Mediant</td><td>Mi</td><td>E</td></tr><tr><td>4</td><td>Subdominant</td><td>Fa</td><td>F</td></tr><tr><td>5</td><td>Dominant</td><td>Sol</td><td>G</td></tr><tr><td>6</td><td>Submediant</td><td>La</td><td>A</td></tr><tr><td>7</td><td>Leading tone</td><td>Ti</td><td>B</td></tr></table>
+<p>The <b>leading tone</b> (7) is a semitone below the tonic and strongly "wants" to go up to it: ${ps('Ti → Do','B4:2 C5:2')}</p>
+<div class="tip">💡 Explore every major scale on piano <i>and</i> guitar in the <a href="#/tools/scales">Scale Explorer</a>.</div>`,
+quiz:[{q:'The major scale pattern is…',o:['W W H W W W H','W H W W H W W','H W W W H W W'],a:0},{q:'Which degree is the "dominant"?',o:['4th','5th','7th'],a:1},{q:'Which note is sharp in G major?',o:['C♯','F♯','B♭'],a:1}],
