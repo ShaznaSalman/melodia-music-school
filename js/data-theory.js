@@ -104,3 +104,10 @@ body:`<p>A <b>scale</b> is a set of notes in order. The <b>major scale</b> is th
 <p>The <b>leading tone</b> (7) is a semitone below the tonic and strongly "wants" to go up to it: ${ps('Ti → Do','B4:2 C5:2')}</p>
 <div class="tip">💡 Explore every major scale on piano <i>and</i> guitar in the <a href="#/tools/scales">Scale Explorer</a>.</div>`,
 quiz:[{q:'The major scale pattern is…',o:['W W H W W W H','W H W W H W W','H W W W H W W'],a:0},{q:'Which degree is the "dominant"?',o:['4th','5th','7th'],a:1},{q:'Which note is sharp in G major?',o:['C♯','F♯','B♭'],a:1}],
+yt:[['Major scale explained','major scale formula explained'],['Solfège do re mi','solfege do re mi singing beginners']]},
+
+{id:'dynamics',level:'basic',icon:'📢',title:'Dynamics, Articulation & Road-Map Symbols',sum:'pp to ff, crescendo, staccato, legato, repeats and codas.',
+body:`<h3>Dynamics (volume)</h3><table><tr><th>Symbol</th><th>Italian</th><th>Meaning</th></tr>
+<tr><td><b><i>pp</i></b></td><td>pianissimo</td><td>very soft</td></tr><tr><td><b><i>p</i></b></td><td>piano</td><td>soft</td></tr><tr><td><b><i>mp</i></b></td><td>mezzo-piano</td><td>moderately soft</td></tr><tr><td><b><i>mf</i></b></td><td>mezzo-forte</td><td>moderately loud</td></tr><tr><td><b><i>f</i></b></td><td>forte</td><td>loud</td></tr><tr><td><b><i>ff</i></b></td><td>fortissimo</td><td>very loud</td></tr></table>
+<p><b>Crescendo</b> (cresc. or &lt;) = gradually louder. <b>Diminuendo / decrescendo</b> (&gt;) = gradually softer. <b>sfz</b> = sudden strong accent.</p>
+<h3>Articulation (how a note starts and ends)</h3><ul><li><b>Staccato</b> (dot above note) — short and detached. ${ps('Staccato','C4:.25 r:.25 E4:.25 r:.25 G4:.25 r:.25 C5:.25 r:.25')}</li><li><b>Legato</b> (slur/curved line) — smooth and connected. ${ps('Legato','C4 E4 G4 C5')}</li><li><b>Accent</b> (&gt;) — emphasise the note.</li><li><b>Tenuto</b> (line) — hold for full value.</li><li><b>Fermata</b> (𝄐) — hold as long as you like.</li></ul>
