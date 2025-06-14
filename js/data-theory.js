@@ -116,3 +116,12 @@ quiz:[{q:'"mf" means…',o:['Very loud','Moderately loud','Moderately soft'],a:1
 yt:[['Dynamics in music','dynamics in music explained'],['Music symbols road map D.C. D.S. coda','music road map symbols da capo dal segno coda']]},
 
 {id:'chords-intro',level:'basic',icon:'🎶',title:'Your First Chords: Triads',sum:'Stacking thirds, major vs minor, chords from the C major scale.',
+body:`<p>A <b>chord</b> is 3 or more notes played together. The most common is the <b>triad</b>: a <b>root</b>, a <b>3rd</b> and a <b>5th</b> — built by stacking every other note of a scale.</p>
+<p>C – (D) – <b>E</b> – (F) – <b>G</b> → C E G = ${pc('C major',V.C)}</p>
+<h3>Major vs minor</h3><ul><li><b>Major</b> = root + 4 semitones + 3 semitones. Bright, happy. ${pc('C major','C4 E4 G4')}</li><li><b>Minor</b> = root + 3 semitones + 4 semitones. Darker, sadder. ${pc('C minor','C4 Eb4 G4')}</li></ul>
+<p>The only difference is the middle note (the 3rd)! Listen: ${pp('Major → Minor → Major','C4 E4 G4|C4 Eb4 G4|C4 E4 G4',70)}</p>
+<h3>Chords in C major</h3><p>Build a triad on every note of the C major scale (white keys only):</p>
+<p>${pc('C','C4 E4 G4')} ${pc('Dm','D4 F4 A4')} ${pc('Em','E4 G4 B4')} ${pc('F','F4 A4 C5')} ${pc('G','G4 B4 D5')} ${pc('Am','A4 C5 E5')} ${pc('B°','B4 D5 F5')}</p>
+<p>Pattern: <b>Major, minor, minor, Major, Major, minor, diminished</b> — the same in every major key.</p>
+<h3>Broken chords (arpeggios)</h3><p>Play the notes one after another: ${ps('C arpeggio','C4:.5 E4:.5 G4:.5 C5:.5 G4:.5 E4:.5 C4:1')}</p>
+<div class="tip">💡 You now know enough to play thousands of songs! Try <a href="#/songs/playalong">Chord Play-Along</a> and the <a href="#/tools/chords">Chord Finder</a>.</div>`,
