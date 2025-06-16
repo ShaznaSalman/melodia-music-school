@@ -125,3 +125,9 @@ body:`<p>A <b>chord</b> is 3 or more notes played together. The most common is t
 <p>Pattern: <b>Major, minor, minor, Major, Major, minor, diminished</b> — the same in every major key.</p>
 <h3>Broken chords (arpeggios)</h3><p>Play the notes one after another: ${ps('C arpeggio','C4:.5 E4:.5 G4:.5 C5:.5 G4:.5 E4:.5 C4:1')}</p>
 <div class="tip">💡 You now know enough to play thousands of songs! Try <a href="#/songs/playalong">Chord Play-Along</a> and the <a href="#/tools/chords">Chord Finder</a>.</div>`,
+quiz:[{q:'A triad is built from…',o:['Root, 2nd, 4th','Root, 3rd, 5th','Root, 4th, 6th'],a:1},{q:'Major vs minor triads differ in the…',o:['Root','3rd','5th'],a:1},{q:'Which chord in C major is diminished?',o:['B°','D','Am'],a:0}],
+yt:[['How chords work','how chords work music theory beginners'],['Major vs minor chords','major vs minor chords explained']]},
+
+{id:'practice',level:'basic',icon:'🧠',title:'How to Practise Effectively',sum:'Slow practice, chunking, metronome, recording and daily habits.',
+body:`<p>Talent matters less than <b>how</b> you practise. These habits are used by professional musicians everywhere.</p>
+<h3>The golden rules</h3><ol><li><b>Little and often</b> — 20 minutes daily beats 2 hours once a week. Your brain consolidates skills during sleep.</li><li><b>Slow is fast</b> — practise slowly enough to play it <i>perfectly</i>. Mistakes repeated become habits.</li><li><b>Chunk it</b> — work on 2–4 bars at a time, not the whole piece. Fix the hardest bit first.</li><li><b>Use a metronome</b> — start at a comfortable tempo; raise by 4–5 BPM only after 3 clean repetitions.</li><li><b>Record yourself</b> — you hear far more when listening back.</li><li><b>Set a goal</b> for each session: "bars 5–8 at 80 BPM with no mistakes".</li><li><b>Rest & stretch</b> — stop if anything hurts. Pain is not progress.</li></ol>
