@@ -135,3 +135,10 @@ body:`<p>Talent matters less than <b>how</b> you practise. These habits are used
 <div class="tip">💡 Track your sessions in <a href="#/progress">My Progress</a> — your streak 🔥 grows each day you practise.</div>`,
 quiz:[{q:'Which is better for learning?',o:['2 hours once a week','20 minutes every day'],a:1},{q:'When should you increase metronome speed?',o:['After every attempt','After several clean repetitions','Never'],a:1},{q:'"Chunking" means…',o:['Practising small sections','Playing everything loudly','Skipping hard parts'],a:0}],
 yt:[['How to practise music effectively','how to practice music effectively deliberate practice'],['Slow practice technique','slow practice musicians']]},
+
+/* ======================= INTERMEDIATE ======================= */
+{id:'minor-scales',level:'inter',icon:'🌙',title:'Minor Scales: Natural, Harmonic & Melodic',sum:'Three kinds of minor, relative and parallel keys.',
+body:`<h3>Natural minor</h3><p>Formula: <b>W – H – W – W – H – W – W</b>. A natural minor uses the same notes as C major, starting on A.</p><p>${ps('A natural minor','A3:.5 B3:.5 C4:.5 D4:.5 E4:.5 F4:.5 G4:.5 A4:1')}</p>
+<h3>Harmonic minor</h3><p>Raise the <b>7th</b> by a semitone (G → G♯). This creates a strong leading tone and an exotic gap (augmented 2nd) between 6 and 7.</p><p>${ps('A harmonic minor','A3:.5 B3:.5 C4:.5 D4:.5 E4:.5 F4:.5 G#4:.5 A4:1')}</p>
+<h3>Melodic minor</h3><p>Raise the <b>6th and 7th</b> going up; in classical music, use natural minor coming down. (In jazz it's the same both ways.)</p><p>${ps('A melodic minor (up & down)','A3:.5 B3:.5 C4:.5 D4:.5 E4:.5 F#4:.5 G#4:.5 A4:.5 G4:.5 F4:.5 E4:.5 D4:.5 C4:.5 B3:.5 A3:1')}</p>
+<h3>Relative vs parallel</h3><ul><li><b>Relative</b> keys share a key signature: C major ↔ A minor. The relative minor starts on the <b>6th degree</b> of the major (or 3 semitones below the tonic).</li><li><b>Parallel</b> keys share a tonic: C major ↔ C minor (3 flats).</li></ul>
