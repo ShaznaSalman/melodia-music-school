@@ -142,3 +142,11 @@ body:`<h3>Natural minor</h3><p>Formula: <b>W – H – W – W – H – W – W
 <h3>Harmonic minor</h3><p>Raise the <b>7th</b> by a semitone (G → G♯). This creates a strong leading tone and an exotic gap (augmented 2nd) between 6 and 7.</p><p>${ps('A harmonic minor','A3:.5 B3:.5 C4:.5 D4:.5 E4:.5 F4:.5 G#4:.5 A4:1')}</p>
 <h3>Melodic minor</h3><p>Raise the <b>6th and 7th</b> going up; in classical music, use natural minor coming down. (In jazz it's the same both ways.)</p><p>${ps('A melodic minor (up & down)','A3:.5 B3:.5 C4:.5 D4:.5 E4:.5 F#4:.5 G#4:.5 A4:.5 G4:.5 F4:.5 E4:.5 D4:.5 C4:.5 B3:.5 A3:1')}</p>
 <h3>Relative vs parallel</h3><ul><li><b>Relative</b> keys share a key signature: C major ↔ A minor. The relative minor starts on the <b>6th degree</b> of the major (or 3 semitones below the tonic).</li><li><b>Parallel</b> keys share a tonic: C major ↔ C minor (3 flats).</li></ul>
+<p>${ps('C major','C4:.5 D4:.5 E4:.5 F4:.5 G4:.5 A4:.5 B4:.5 C5:1')} vs ${ps('C natural minor','C4:.5 D4:.5 Eb4:.5 F4:.5 G4:.5 Ab4:.5 Bb4:.5 C5:1')}</p>`,
+quiz:[{q:'Harmonic minor raises which degree?',o:['3rd','6th','7th'],a:2},{q:'The relative minor of C major is…',o:['C minor','A minor','E minor'],a:1},{q:'Parallel keys share the same…',o:['Key signature','Tonic note','Number of notes'],a:1}],
+yt:[['3 types of minor scales','natural harmonic melodic minor scales explained'],['Relative minor explained','relative minor and parallel minor']]},
+
+{id:'circle',level:'inter',icon:'⭕',title:'Key Signatures & the Circle of Fifths',sum:'Order of sharps and flats, and the map of all keys.',
+body:`<p>A <b>key signature</b> lists the sharps or flats used throughout a piece, so you don't need to write them every time.</p>
+<h3>The Circle of Fifths</h3><p>Arrange the 12 keys so each is a <b>perfect 5th</b> (7 semitones) apart. Going clockwise adds one sharp; anticlockwise adds one flat.</p>
+<table><tr><th>Key</th><th>#</th><th>Sharps</th><th>Key</th><th>♭</th><th>Flats</th></tr>
