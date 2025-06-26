@@ -155,3 +155,11 @@ body:`<p>A <b>key signature</b> lists the sharps or flats used throughout a piec
 <tr><td>E / C♯m</td><td>4</td><td>+ D♯</td><td>D♭ / B♭m</td><td>5</td><td>+ G♭</td></tr><tr><td>B / G♯m</td><td>5</td><td>+ A♯</td><td>G♭ / E♭m</td><td>6</td><td>+ C♭</td></tr><tr><td>F♯ / D♯m</td><td>6</td><td>+ E♯</td><td>C♭ / A♭m</td><td>7</td><td>+ F♭</td></tr></table>
 <h3>Memory tricks</h3><ul><li>Order of sharps: <b>F C G D A E B</b> — "<i>Father Charles Goes Down And Ends Battle</i>".</li><li>Order of flats: <b>B E A D G C F</b> — the reverse ("<i>Battle Ends And Down Goes Charles' Father</i>").</li><li>Sharp keys: the key is <b>one semitone above the last sharp</b> (last sharp C♯ → D major).</li><li>Flat keys: the key is the <b>second-to-last flat</b> (B♭ E♭ A♭ → E♭ major). F major (1 flat) you just memorise.</li></ul>
 <h3>Why it matters</h3><p>Neighbouring keys on the circle share the most notes, so they sound related. The chords I, IV and V of any key sit side-by-side on the circle. Many progressions move around it: ${pp('Circle progression (vi–ii–V–I)','C4 E4 A4|D4 F4 A4|B3 D4 G4|C4 E4 G4',90)}</p>
+<div class="tip">💡 Play with the interactive <a href="#/tools/circle">Circle of Fifths</a> tool.</div>`,
+quiz:[{q:'Going clockwise on the circle adds one…',o:['Flat','Sharp','Octave'],a:1},{q:'A key with 3 sharps (F♯ C♯ G♯) is…',o:['A major','E major','D major'],a:0},{q:'The order of flats begins…',o:['F C G','B E A','C G D'],a:1}],
+yt:[['Circle of fifths explained','circle of fifths explained'],['How to memorize key signatures','memorize key signatures trick']]},
+
+{id:'intervals',level:'inter',icon:'↕️',title:'Intervals: Names, Qualities & Inversions',sum:'Perfect, major, minor, augmented and diminished distances.',
+body:`<p>An <b>interval</b> is the distance between two notes. It has a <b>number</b> (count the letter names, including both ends) and a <b>quality</b>.</p>
+<table><tr><th>Semitones</th><th>Interval</th><th>From C</th><th>Hear</th></tr>
+<tr><td>0</td><td>Perfect unison</td><td>C–C</td><td>${ps('Play','C4:1 C4:1')}</td></tr><tr><td>1</td><td>Minor 2nd</td><td>C–D♭</td><td>${ps('Play','C4 Db4')}</td></tr><tr><td>2</td><td>Major 2nd</td><td>C–D</td><td>${ps('Play','C4 D4')}</td></tr>
