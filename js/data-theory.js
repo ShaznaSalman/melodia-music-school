@@ -167,3 +167,12 @@ body:`<p>An <b>interval</b> is the distance between two notes. It has a <b>numbe
 <tr><td>6</td><td>Tritone (aug 4th / dim 5th)</td><td>C–F♯</td><td>${ps('Play','C4 F#4')}</td></tr><tr><td>7</td><td>Perfect 5th</td><td>C–G</td><td>${ps('Play','C4 G4')}</td></tr><tr><td>8</td><td>Minor 6th</td><td>C–A♭</td><td>${ps('Play','C4 Ab4')}</td></tr>
 <tr><td>9</td><td>Major 6th</td><td>C–A</td><td>${ps('Play','C4 A4')}</td></tr><tr><td>10</td><td>Minor 7th</td><td>C–B♭</td><td>${ps('Play','C4 Bb4')}</td></tr><tr><td>11</td><td>Major 7th</td><td>C–B</td><td>${ps('Play','C4 B4')}</td></tr><tr><td>12</td><td>Perfect octave</td><td>C–C</td><td>${ps('Play','C4 C5')}</td></tr></table>
 <h3>Quality rules</h3><ul><li>Unisons, 4ths, 5ths, octaves are <b>perfect</b>.</li><li>2nds, 3rds, 6ths, 7ths are <b>major</b> or <b>minor</b> (minor = 1 semitone smaller).</li><li>One semitone bigger than perfect/major = <b>augmented</b>; smaller than perfect/minor = <b>diminished</b>.</li></ul>
+<h3>Inversions</h3><p>Flip an interval (put the bottom note up an octave): the numbers add up to <b>9</b>, major ↔ minor, augmented ↔ diminished, perfect stays perfect. E.g. a major 3rd (C–E) inverts to a minor 6th (E–C).</p>
+<h3>Consonance & dissonance</h3><p><b>Consonant</b> (stable): unison, octave, 5th, 3rds, 6ths. <b>Dissonant</b> (tense): 2nds, 7ths, tritone. Dissonance isn't bad — it creates tension that wants to resolve.</p>
+<div class="tip">💡 Train your ear with <a href="#/ear/intervals">Interval Ear Training</a>.</div>`,
+quiz:[{q:'C up to G is a…',o:['Perfect 4th','Perfect 5th','Major 6th'],a:1},{q:'A major 3rd inverts to a…',o:['Minor 6th','Major 6th','Perfect 5th'],a:0},{q:'How many semitones in a tritone?',o:['5','6','7'],a:1}],
+yt:[['Intervals explained','music intervals explained major minor perfect'],['Interval ear training songs','interval reference songs ear training']]},
+
+{id:'triads',level:'inter',icon:'🔺',title:'Triad Qualities, Inversions & Voicings',sum:'Major, minor, diminished, augmented, slash chords.',
+body:`<h3>The four triads</h3><table><tr><th>Quality</th><th>Formula</th><th>Semitones</th><th>On C</th><th>Hear</th></tr>
+<tr><td>Major</td><td>1 3 5</td><td>4 + 3</td><td>C E G</td><td>${pc('Play','C4 E4 G4')}</td></tr><tr><td>Minor</td><td>1 ♭3 5</td><td>3 + 4</td><td>C E♭ G</td><td>${pc('Play','C4 Eb4 G4')}</td></tr>
