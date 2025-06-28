@@ -176,3 +176,8 @@ yt:[['Intervals explained','music intervals explained major minor perfect'],['In
 {id:'triads',level:'inter',icon:'🔺',title:'Triad Qualities, Inversions & Voicings',sum:'Major, minor, diminished, augmented, slash chords.',
 body:`<h3>The four triads</h3><table><tr><th>Quality</th><th>Formula</th><th>Semitones</th><th>On C</th><th>Hear</th></tr>
 <tr><td>Major</td><td>1 3 5</td><td>4 + 3</td><td>C E G</td><td>${pc('Play','C4 E4 G4')}</td></tr><tr><td>Minor</td><td>1 ♭3 5</td><td>3 + 4</td><td>C E♭ G</td><td>${pc('Play','C4 Eb4 G4')}</td></tr>
+<tr><td>Diminished</td><td>1 ♭3 ♭5</td><td>3 + 3</td><td>C E♭ G♭</td><td>${pc('Play','C4 Eb4 Gb4')}</td></tr><tr><td>Augmented</td><td>1 3 ♯5</td><td>4 + 4</td><td>C E G♯</td><td>${pc('Play','C4 E4 G#4')}</td></tr></table>
+<h3>Inversions</h3><p>Same notes, different bass note:</p><ul><li><b>Root position</b> — root in the bass: ${pc('C E G','C4 E4 G4')}</li><li><b>1st inversion</b> — 3rd in the bass (C/E, figured "6"): ${pc('E G C','E4 G4 C5')}</li><li><b>2nd inversion</b> — 5th in the bass (C/G, figured "6/4"): ${pc('G C E','G3 C4 E4')}</li></ul>
+<p><b>Slash chords</b> like <code>C/E</code> mean "C chord with E in the bass".</p>
+<h3>Why inversions?</h3><p>They let chords connect smoothly with little hand movement — called good <b>voice leading</b>. Compare:</p><p>${pp('Jumping (root positions)','C4 E4 G4|F4 A4 C5|G4 B4 D5|C4 E4 G4',80)} ${pp('Smooth (inversions)','C4 E4 G4|C4 F4 A4|B3 D4 G4|C4 E4 G4',80)}</p>
+<h3>Close vs open voicing</h3><p><b>Close</b>: notes within an octave. <b>Open</b>: spread over more than an octave — fuller, more orchestral. ${pc('Close C','C4 E4 G4')} ${pc('Open C','C3 G3 E4 C5')}</p>`,
