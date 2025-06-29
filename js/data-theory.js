@@ -181,3 +181,11 @@ body:`<h3>The four triads</h3><table><tr><th>Quality</th><th>Formula</th><th>Sem
 <p><b>Slash chords</b> like <code>C/E</code> mean "C chord with E in the bass".</p>
 <h3>Why inversions?</h3><p>They let chords connect smoothly with little hand movement — called good <b>voice leading</b>. Compare:</p><p>${pp('Jumping (root positions)','C4 E4 G4|F4 A4 C5|G4 B4 D5|C4 E4 G4',80)} ${pp('Smooth (inversions)','C4 E4 G4|C4 F4 A4|B3 D4 G4|C4 E4 G4',80)}</p>
 <h3>Close vs open voicing</h3><p><b>Close</b>: notes within an octave. <b>Open</b>: spread over more than an octave — fuller, more orchestral. ${pc('Close C','C4 E4 G4')} ${pc('Open C','C3 G3 E4 C5')}</p>`,
+quiz:[{q:'A diminished triad is built from…',o:['Two major 3rds','Two minor 3rds','Major then minor 3rd'],a:1},{q:'C/E is which inversion?',o:['Root position','1st inversion','2nd inversion'],a:1},{q:'Why use inversions?',o:['Smoother voice leading','To make chords louder','They change the chord quality'],a:0}],
+yt:[['Chord inversions explained','chord inversions explained piano'],['Augmented and diminished chords','augmented diminished chords explained']]},
+
+{id:'diatonic',level:'inter',icon:'🔢',title:'Diatonic Chords & Roman Numerals',sum:'I ii iii IV V vi vii°, chord functions, minor keys.',
+body:`<p>Chords built only from the notes of a key are <b>diatonic</b>. We label them with Roman numerals so we can talk about any key at once: <b>UPPERCASE = major</b>, lowercase = minor, ° = diminished.</p>
+<h3>Major keys</h3><table><tr><th></th><th>I</th><th>ii</th><th>iii</th><th>IV</th><th>V</th><th>vi</th><th>vii°</th></tr>
+<tr><td>C</td><td>C</td><td>Dm</td><td>Em</td><td>F</td><td>G</td><td>Am</td><td>B°</td></tr><tr><td>G</td><td>G</td><td>Am</td><td>Bm</td><td>C</td><td>D</td><td>Em</td><td>F♯°</td></tr>
+<tr><td>D</td><td>D</td><td>Em</td><td>F♯m</td><td>G</td><td>A</td><td>Bm</td><td>C♯°</td></tr><tr><td>F</td><td>F</td><td>Gm</td><td>Am</td><td>B♭</td><td>C</td><td>Dm</td><td>E°</td></tr></table>
