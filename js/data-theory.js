@@ -193,3 +193,13 @@ body:`<p>Chords built only from the notes of a key are <b>diatonic</b>. We label
 <h3>Chord functions</h3><ul><li><b>Tonic</b> (home, rest): I, vi, (iii)</li><li><b>Pre-dominant / Subdominant</b> (moving away): IV, ii</li><li><b>Dominant</b> (tension, wants home): V, vii°</li></ul><p>Most music follows <b>Tonic → Pre-dominant → Dominant → Tonic</b>: ${pp('I – IV – V – I','C4 E4 G4|C4 F4 A4|B3 D4 G4|C4 E4 G4',80)} ${pp('I – ii – V – I','C4 E4 G4|D4 F4 A4|B3 D4 G4|C4 E4 G4',80)}</p>
 <div class="tip">💡 Session musicians in Nashville use numbers (1 4 5) instead of Roman numerals — the <b>Nashville Number System</b>. Same idea, easy to transpose on the fly.</div>`,
 quiz:[{q:'In G major, the V chord is…',o:['C','D','Em'],a:1},{q:'Which chord has DOMINANT function?',o:['IV','vi','V'],a:2},{q:'In a minor key the V chord is often made major by…',o:['Raising the 7th degree','Lowering the 3rd','Adding a 9th'],a:0}],
+yt:[['Roman numeral analysis','roman numeral analysis chords explained'],['Chord functions tonic subdominant dominant','tonic subdominant dominant function explained']]},
+
+{id:'progressions',level:'inter',icon:'🔁',title:'Common Chord Progressions',sum:'The progressions behind thousands of songs.',
+body:`<p>Learn these progressions and you'll recognise them everywhere. All shown in C major — use Roman numerals to move them to any key.</p>
+<table><tr><th>Name</th><th>Numerals</th><th>In C</th><th>Hear</th></tr>
+<tr><td>Classic cadence</td><td>I – IV – V – I</td><td>C F G C</td><td>${pp('Play','C4 E4 G4|C4 F4 A4|B3 D4 G4|C4 E4 G4')}</td></tr>
+<tr><td>Pop "Axis"</td><td>I – V – vi – IV</td><td>C G Am F</td><td>${pp('Play','C4 E4 G4|B3 D4 G4|C4 E4 A4|C4 F4 A4')}</td></tr>
+<tr><td>Sensitive / emotional</td><td>vi – IV – I – V</td><td>Am F C G</td><td>${pp('Play','C4 E4 A4|C4 F4 A4|C4 E4 G4|B3 D4 G4')}</td></tr>
+<tr><td>50s doo-wop</td><td>I – vi – IV – V</td><td>C Am F G</td><td>${pp('Play','C4 E4 G4|C4 E4 A4|C4 F4 A4|B3 D4 G4')}</td></tr>
+<tr><td>Jazz ii–V–I</td><td>ii7 – V7 – Imaj7</td><td>Dm7 G7 Cmaj7</td><td>${pp('Play','D4 F4 A4 C5|B3 D4 F4 G4|C4 E4 G4 B4')}</td></tr>
