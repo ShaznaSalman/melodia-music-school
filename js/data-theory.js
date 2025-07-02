@@ -203,3 +203,9 @@ body:`<p>Learn these progressions and you'll recognise them everywhere. All show
 <tr><td>Sensitive / emotional</td><td>vi – IV – I – V</td><td>Am F C G</td><td>${pp('Play','C4 E4 A4|C4 F4 A4|C4 E4 G4|B3 D4 G4')}</td></tr>
 <tr><td>50s doo-wop</td><td>I – vi – IV – V</td><td>C Am F G</td><td>${pp('Play','C4 E4 G4|C4 E4 A4|C4 F4 A4|B3 D4 G4')}</td></tr>
 <tr><td>Jazz ii–V–I</td><td>ii7 – V7 – Imaj7</td><td>Dm7 G7 Cmaj7</td><td>${pp('Play','D4 F4 A4 C5|B3 D4 F4 G4|C4 E4 G4 B4')}</td></tr>
+<tr><td>Pachelbel's Canon</td><td>I V vi iii IV I IV V</td><td>C G Am Em F C F G</td><td>${pp('Play','C4 E4 G4|B3 D4 G4|C4 E4 A4|B3 E4 G4|C4 F4 A4|C4 E4 G4|C4 F4 A4|B3 D4 G4',110)}</td></tr>
+<tr><td>Andalusian cadence</td><td>i – ♭VII – ♭VI – V</td><td>Am G F E</td><td>${pp('Play','C4 E4 A4|B3 D4 G4|A3 C4 F4|G#3 B3 E4')}</td></tr>
+<tr><td>Rock Mixolydian</td><td>I – ♭VII – IV – I</td><td>C B♭ F C</td><td>${pp('Play','C4 E4 G4|Bb3 D4 F4|C4 F4 A4|C4 E4 G4')}</td></tr></table>
+<h3>12-bar blues</h3><p>The foundation of blues, rock 'n' roll and jazz: <b>I I I I | IV IV I I | V IV I V</b> (often all dominant 7ths). ${pp('12-bar in C','C4 E4 G4 Bb4|C4 E4 G4 Bb4|C4 E4 G4 Bb4|C4 E4 G4 Bb4|C4 F4 A4 Eb4|C4 F4 A4 Eb4|C4 E4 G4 Bb4|C4 E4 G4 Bb4|B3 D4 F4 G4|C4 F4 A4 Eb4|C4 E4 G4 Bb4|B3 D4 F4 G4',150)}</p>
+<div class="tip">💡 Play these along with a beat in <a href="#/songs/playalong">Chord Play-Along</a>, and train recognising them in <a href="#/ear/progressions">Progression Ear Training</a>.</div>`,
+quiz:[{q:'The "Axis" pop progression is…',o:['I–IV–V–I','I–V–vi–IV','ii–V–I'],a:1},{q:'In the key of G, I–V–vi–IV is…',o:['G D Em C','G C D G','C G Am F'],a:0},{q:'The 12-bar blues starts with how many bars of I?',o:['2','4','8'],a:1}],
