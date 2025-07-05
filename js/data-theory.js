@@ -209,3 +209,12 @@ body:`<p>Learn these progressions and you'll recognise them everywhere. All show
 <h3>12-bar blues</h3><p>The foundation of blues, rock 'n' roll and jazz: <b>I I I I | IV IV I I | V IV I V</b> (often all dominant 7ths). ${pp('12-bar in C','C4 E4 G4 Bb4|C4 E4 G4 Bb4|C4 E4 G4 Bb4|C4 E4 G4 Bb4|C4 F4 A4 Eb4|C4 F4 A4 Eb4|C4 E4 G4 Bb4|C4 E4 G4 Bb4|B3 D4 F4 G4|C4 F4 A4 Eb4|C4 E4 G4 Bb4|B3 D4 F4 G4',150)}</p>
 <div class="tip">💡 Play these along with a beat in <a href="#/songs/playalong">Chord Play-Along</a>, and train recognising them in <a href="#/ear/progressions">Progression Ear Training</a>.</div>`,
 quiz:[{q:'The "Axis" pop progression is…',o:['I–IV–V–I','I–V–vi–IV','ii–V–I'],a:1},{q:'In the key of G, I–V–vi–IV is…',o:['G D Em C','G C D G','C G Am F'],a:0},{q:'The 12-bar blues starts with how many bars of I?',o:['2','4','8'],a:1}],
+yt:[['The 4 chord song progression','four chord progression songs I V vi IV'],['12 bar blues explained','12 bar blues explained beginners'],['Most common chord progressions','most common chord progressions music theory']]},
+
+{id:'sevenths',level:'inter',icon:'7️⃣',title:'Seventh Chords',sum:'maj7, dominant 7, m7, half-diminished and diminished 7.',
+body:`<p>Add one more 3rd on top of a triad and you get a <b>seventh chord</b> — richer and more colourful, essential for jazz, R&B, soul and neo-soul.</p>
+<table><tr><th>Type</th><th>Symbol</th><th>Formula</th><th>On C</th><th>Sound</th><th>Hear</th></tr>
+<tr><td>Major 7</td><td>Cmaj7</td><td>1 3 5 7</td><td>C E G B</td><td>Dreamy, warm</td><td>${pc('Play','C4 E4 G4 B4')}</td></tr>
+<tr><td>Dominant 7</td><td>C7</td><td>1 3 5 ♭7</td><td>C E G B♭</td><td>Bluesy, restless</td><td>${pc('Play','C4 E4 G4 Bb4')}</td></tr>
+<tr><td>Minor 7</td><td>Cm7</td><td>1 ♭3 5 ♭7</td><td>C E♭ G B♭</td><td>Mellow, soulful</td><td>${pc('Play','C4 Eb4 G4 Bb4')}</td></tr>
+<tr><td>Half-diminished</td><td>Cm7♭5 / Cø7</td><td>1 ♭3 ♭5 ♭7</td><td>C E♭ G♭ B♭</td><td>Dark, unresolved</td><td>${pc('Play','C4 Eb4 Gb4 Bb4')}</td></tr>
