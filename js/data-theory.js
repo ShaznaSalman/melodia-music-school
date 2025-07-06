@@ -218,3 +218,11 @@ body:`<p>Add one more 3rd on top of a triad and you get a <b>seventh chord</b> �
 <tr><td>Dominant 7</td><td>C7</td><td>1 3 5 ♭7</td><td>C E G B♭</td><td>Bluesy, restless</td><td>${pc('Play','C4 E4 G4 Bb4')}</td></tr>
 <tr><td>Minor 7</td><td>Cm7</td><td>1 ♭3 5 ♭7</td><td>C E♭ G B♭</td><td>Mellow, soulful</td><td>${pc('Play','C4 Eb4 G4 Bb4')}</td></tr>
 <tr><td>Half-diminished</td><td>Cm7♭5 / Cø7</td><td>1 ♭3 ♭5 ♭7</td><td>C E♭ G♭ B♭</td><td>Dark, unresolved</td><td>${pc('Play','C4 Eb4 Gb4 Bb4')}</td></tr>
+<tr><td>Diminished 7</td><td>C°7</td><td>1 ♭3 ♭5 𝄫7</td><td>C E♭ G♭ A</td><td>Dramatic, spooky</td><td>${pc('Play','C4 Eb4 Gb4 A4')}</td></tr></table>
+<h3>Diatonic sevenths in a major key</h3><p><b>Imaj7 – ii7 – iii7 – IVmaj7 – V7 – vi7 – viiø7</b>. In C: Cmaj7 Dm7 Em7 Fmaj7 G7 Am7 Bø7.</p>
+<h3>Why the dominant 7th pulls so hard</h3><p>G7 contains a <b>tritone</b> between B and F. B wants to rise to C, F wants to fall to E — together they resolve onto the C chord: ${pp('G7 → C','B3 D4 F4 G4|C4 E4 G4 C5',60)}</p>`,
+quiz:[{q:'Which chord has a ♭7 and a major 3rd?',o:['Cmaj7','C7','Cm7'],a:1},{q:'Diatonic V7 in C is…',o:['G7','Gmaj7','Gm7'],a:0},{q:'The tension in a dominant 7th comes from a…',o:['Perfect 5th','Tritone','Octave'],a:1}],
+yt:[['Seventh chords explained','seventh chords explained maj7 dominant minor 7'],['Half diminished chord explained','half diminished chord explained']]},
+
+{id:'rhythm2',level:'inter',icon:'🥁',title:'Compound Time, Syncopation, Triplets & Swing',sum:'Rhythm beyond the basics.',
+body:`<h3>Simple vs compound time</h3><p>In <b>simple</b> time (2/4, 3/4, 4/4) each beat splits into <b>two</b>. In <b>compound</b> time (6/8, 9/8, 12/8) each beat splits into <b>three</b> — a dotted quarter is the beat.</p><p>Count 6/8 as "<b>1</b>-la-li <b>2</b>-la-li": ${pr('6/8 feel','1 .5 .5 1 .5 .5 1 .5 .5 1 .5 .5',240)}</p>
