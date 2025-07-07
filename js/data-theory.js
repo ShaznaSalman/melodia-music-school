@@ -226,3 +226,9 @@ yt:[['Seventh chords explained','seventh chords explained maj7 dominant minor 7'
 
 {id:'rhythm2',level:'inter',icon:'🥁',title:'Compound Time, Syncopation, Triplets & Swing',sum:'Rhythm beyond the basics.',
 body:`<h3>Simple vs compound time</h3><p>In <b>simple</b> time (2/4, 3/4, 4/4) each beat splits into <b>two</b>. In <b>compound</b> time (6/8, 9/8, 12/8) each beat splits into <b>three</b> — a dotted quarter is the beat.</p><p>Count 6/8 as "<b>1</b>-la-li <b>2</b>-la-li": ${pr('6/8 feel','1 .5 .5 1 .5 .5 1 .5 .5 1 .5 .5',240)}</p>
+<h3>Triplets</h3><p>Three notes in the time of two: ${pr('Quarter-note pulse','1 1 1 1')} → ${pr('Eighth-note triplets','.333 .333 .334 .333 .333 .334 .333 .333 .334 .333 .333 .334')}</p>
+<h3>Syncopation</h3><p>Accenting the <b>off-beats</b> (the "&s") or weak beats — makes music groove and feel surprising. ${pr('On the beat','1 1 1 1')} vs ${pr('Syncopated','.5 1 1 1 .5',100)}</p>
+<h3>Ties across the beat</h3><p>Notes tied over the beat create anticipation — the classic pop rhythm "1 & (2) & (3) & 4 &": ${pr('Pop push','1.5 1.5 1',100)}</p>
+<h3>Swing</h3><p>In jazz and blues, pairs of eighth notes are played <b>long-short</b> (about 2:1, like triplets with the middle note tied). ${pr('Straight eighths','.5 .5 .5 .5 .5 .5 .5 .5')} vs ${pr('Swung eighths','.667 .333 .667 .333 .667 .333 .667 .333')}</p>
+<h3>Pickup / anacrusis</h3><p>Notes before the first full bar — "Happy Birthday" starts on a pickup ("Hap-py <b>birth</b>-day").</p>`,
+quiz:[{q:'In compound time each beat divides into…',o:['2','3','4'],a:1},{q:'Syncopation means…',o:['Accenting off-beats','Playing faster','Playing in 3/4'],a:0},{q:'Swing eighths are played…',o:['Equal length','Long-short','Short-long'],a:1}],
