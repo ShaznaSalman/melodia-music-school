@@ -244,3 +244,11 @@ quiz:[{q:'How many notes in a pentatonic scale?',o:['5','6','7'],a:0},{q:'The bl
 yt:[['Pentatonic scale explained','pentatonic scale explained'],['How to improvise for beginners','how to improvise music beginners'],['Blues scale lesson','blues scale lesson']]},
 
 {id:'cadences',level:'inter',icon:'🏁',title:'Cadences & Phrases',sum:'How musical sentences end — authentic, plagal, half, deceptive.',
+body:`<p>A <b>cadence</b> is the chord progression at the end of a phrase — musical punctuation.</p>
+<table><tr><th>Cadence</th><th>Chords</th><th>Feels like</th><th>Hear</th></tr>
+<tr><td>Perfect / Authentic</td><td>V → I</td><td>Full stop.</td><td>${pp('Play','B3 D4 F4 G4|C4 E4 G4 C5',60)}</td></tr>
+<tr><td>Plagal ("Amen")</td><td>IV → I</td><td>Gentle full stop.</td><td>${pp('Play','C4 F4 A4|C4 E4 G4',60)}</td></tr>
+<tr><td>Imperfect / Half</td><td>? → V</td><td>Comma — a question.</td><td>${pp('Play','C4 E4 G4|D4 F4 A4|B3 D4 G4',60)}</td></tr>
+<tr><td>Interrupted / Deceptive</td><td>V → vi</td><td>Surprise! Not home yet.</td><td>${pp('Play','B3 D4 F4 G4|C4 E4 A4',60)}</td></tr></table>
+<h3>Phrases & periods</h3><p>Music is built like language. A <b>phrase</b> is a musical sentence, often 4 bars. Two phrases often pair up as <b>question (antecedent)</b> ending on a half cadence and <b>answer (consequent)</b> ending on a perfect cadence — together called a <b>period</b>.</p>
+<p>${ps('Question (ends on V)','E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:.5 D4:2',150)} ${ps('Answer (ends on I)','E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:.5 C4:2',150)} — that's "Ode to Joy"!</p>`,
