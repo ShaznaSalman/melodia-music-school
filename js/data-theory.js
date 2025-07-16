@@ -252,3 +252,10 @@ body:`<p>A <b>cadence</b> is the chord progression at the end of a phrase — mu
 <tr><td>Interrupted / Deceptive</td><td>V → vi</td><td>Surprise! Not home yet.</td><td>${pp('Play','B3 D4 F4 G4|C4 E4 A4',60)}</td></tr></table>
 <h3>Phrases & periods</h3><p>Music is built like language. A <b>phrase</b> is a musical sentence, often 4 bars. Two phrases often pair up as <b>question (antecedent)</b> ending on a half cadence and <b>answer (consequent)</b> ending on a perfect cadence — together called a <b>period</b>.</p>
 <p>${ps('Question (ends on V)','E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:.5 D4:2',150)} ${ps('Answer (ends on I)','E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:.5 C4:2',150)} — that's "Ode to Joy"!</p>`,
+quiz:[{q:'V → I is a…',o:['Plagal cadence','Perfect/authentic cadence','Deceptive cadence'],a:1},{q:'A phrase ending on V feels like…',o:['A full stop','A question / comma','A surprise'],a:1},{q:'V → vi is called…',o:['Interrupted / deceptive','Plagal','Half'],a:0}],
+yt:[['Cadences explained','cadences explained perfect plagal imperfect interrupted'],['Musical phrases antecedent consequent','antecedent consequent phrase music']]},
+
+{id:'melody',level:'inter',icon:'✍️',title:'Writing Melodies',sum:'Motifs, contour, steps & leaps, and writing over chords.',
+body:`<h3>Start with a motif</h3><p>A <b>motif</b> is a short, memorable idea (2–5 notes). Great melodies repeat and develop motifs. ${ps('Motif','G4:.5 G4:.5 G4:.5 Eb4:2',100)} — four notes, a whole symphony!</p>
+<h3>Develop it</h3><ul><li><b>Repetition</b> — makes it memorable.</li><li><b>Sequence</b> — repeat it higher or lower: ${ps('Motif + sequence','C4:.5 D4:.5 E4:1 D4:.5 E4:.5 F4:1 E4:.5 F4:.5 G4:2')}</li><li><b>Variation</b> — change rhythm, add a note, invert the direction.</li></ul>
+<h3>Shape (contour)</h3><ul><li>Mostly <b>steps</b> with some <b>leaps</b> for interest.</li><li>After a big leap, move back by step in the <b>opposite direction</b>.</li><li>Have one <b>climax</b> (highest note) — usually around two-thirds through.</li><li>End on the <b>tonic</b> (or 3rd) for a finished feel.</li></ul>
