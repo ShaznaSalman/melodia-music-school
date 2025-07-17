@@ -259,3 +259,11 @@ yt:[['Cadences explained','cadences explained perfect plagal imperfect interrupt
 body:`<h3>Start with a motif</h3><p>A <b>motif</b> is a short, memorable idea (2–5 notes). Great melodies repeat and develop motifs. ${ps('Motif','G4:.5 G4:.5 G4:.5 Eb4:2',100)} — four notes, a whole symphony!</p>
 <h3>Develop it</h3><ul><li><b>Repetition</b> — makes it memorable.</li><li><b>Sequence</b> — repeat it higher or lower: ${ps('Motif + sequence','C4:.5 D4:.5 E4:1 D4:.5 E4:.5 F4:1 E4:.5 F4:.5 G4:2')}</li><li><b>Variation</b> — change rhythm, add a note, invert the direction.</li></ul>
 <h3>Shape (contour)</h3><ul><li>Mostly <b>steps</b> with some <b>leaps</b> for interest.</li><li>After a big leap, move back by step in the <b>opposite direction</b>.</li><li>Have one <b>climax</b> (highest note) — usually around two-thirds through.</li><li>End on the <b>tonic</b> (or 3rd) for a finished feel.</li></ul>
+<h3>Writing over chords</h3><p>Put <b>chord tones</b> on strong beats. Between them, use <b>passing tones</b> (step between two chord tones) and <b>neighbour tones</b> (step away and back).</p>
+<div class="tip">💡 Exercise: record a C–Am–F–G loop in Play-Along, then hum 10 different melodies over it. Keep the best one and play it on the piano.</div>`,
+quiz:[{q:'A motif is…',o:['A short, memorable musical idea','A type of chord','A tempo marking'],a:0},{q:'After a big leap, a melody usually…',o:['Leaps again the same way','Moves by step in the opposite direction','Stops'],a:1},{q:'On strong beats it is best to use…',o:['Chord tones','Random notes','Only rests'],a:0}],
+yt:[['How to write a melody','how to write a good melody music theory'],['Motif development','motif development composition']]},
+
+/* ======================= ADVANCED ======================= */
+{id:'modes',level:'adv',icon:'🌈',title:'The Modes',sum:'Ionian to Locrian — seven moods from one scale.',
+body:`<p>Play the C major scale starting on each of its notes and you get the seven <b>modes</b>. Each has its own mood thanks to a <b>characteristic note</b>.</p>
