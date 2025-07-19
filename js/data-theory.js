@@ -267,3 +267,10 @@ yt:[['How to write a melody','how to write a good melody music theory'],['Motif 
 /* ======================= ADVANCED ======================= */
 {id:'modes',level:'adv',icon:'🌈',title:'The Modes',sum:'Ionian to Locrian — seven moods from one scale.',
 body:`<p>Play the C major scale starting on each of its notes and you get the seven <b>modes</b>. Each has its own mood thanks to a <b>characteristic note</b>.</p>
+<table><tr><th>Mode</th><th>White keys</th><th>Formula (vs major)</th><th>Character</th><th>Hear (from C)</th></tr>
+<tr><td>Ionian</td><td>C–C</td><td>1 2 3 4 5 6 7</td><td>Major, bright</td><td>${ps('Play','C4:.5 D4:.5 E4:.5 F4:.5 G4:.5 A4:.5 B4:.5 C5:1')}</td></tr>
+<tr><td>Dorian</td><td>D–D</td><td>1 2 ♭3 4 5 <b>6</b> ♭7</td><td>Minor but hopeful, funky</td><td>${ps('Play','C4:.5 D4:.5 Eb4:.5 F4:.5 G4:.5 A4:.5 Bb4:.5 C5:1')}</td></tr>
+<tr><td>Phrygian</td><td>E–E</td><td>1 <b>♭2</b> ♭3 4 5 ♭6 ♭7</td><td>Spanish, dark, metal</td><td>${ps('Play','C4:.5 Db4:.5 Eb4:.5 F4:.5 G4:.5 Ab4:.5 Bb4:.5 C5:1')}</td></tr>
+<tr><td>Lydian</td><td>F–F</td><td>1 2 3 <b>♯4</b> 5 6 7</td><td>Dreamy, magical, film</td><td>${ps('Play','C4:.5 D4:.5 E4:.5 F#4:.5 G4:.5 A4:.5 B4:.5 C5:1')}</td></tr>
+<tr><td>Mixolydian</td><td>G–G</td><td>1 2 3 4 5 6 <b>♭7</b></td><td>Rock, blues, celebratory</td><td>${ps('Play','C4:.5 D4:.5 E4:.5 F4:.5 G4:.5 A4:.5 Bb4:.5 C5:1')}</td></tr>
+<tr><td>Aeolian</td><td>A–A</td><td>1 2 ♭3 4 5 ♭6 ♭7</td><td>Natural minor, sad</td><td>${ps('Play','C4:.5 D4:.5 Eb4:.5 F4:.5 G4:.5 Ab4:.5 Bb4:.5 C5:1')}</td></tr>
