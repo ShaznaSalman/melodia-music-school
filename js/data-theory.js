@@ -274,3 +274,10 @@ body:`<p>Play the C major scale starting on each of its notes and you get the se
 <tr><td>Lydian</td><td>F–F</td><td>1 2 3 <b>♯4</b> 5 6 7</td><td>Dreamy, magical, film</td><td>${ps('Play','C4:.5 D4:.5 E4:.5 F#4:.5 G4:.5 A4:.5 B4:.5 C5:1')}</td></tr>
 <tr><td>Mixolydian</td><td>G–G</td><td>1 2 3 4 5 6 <b>♭7</b></td><td>Rock, blues, celebratory</td><td>${ps('Play','C4:.5 D4:.5 E4:.5 F4:.5 G4:.5 A4:.5 Bb4:.5 C5:1')}</td></tr>
 <tr><td>Aeolian</td><td>A–A</td><td>1 2 ♭3 4 5 ♭6 ♭7</td><td>Natural minor, sad</td><td>${ps('Play','C4:.5 D4:.5 Eb4:.5 F4:.5 G4:.5 Ab4:.5 Bb4:.5 C5:1')}</td></tr>
+<tr><td>Locrian</td><td>B–B</td><td>1 ♭2 ♭3 4 <b>♭5</b> ♭6 ♭7</td><td>Unstable, rare</td><td>${ps('Play','C4:.5 Db4:.5 Eb4:.5 F4:.5 Gb4:.5 Ab4:.5 Bb4:.5 C5:1')}</td></tr></table>
+<h3>Two ways to think</h3><ul><li><b>Relative</b>: D Dorian = C major's notes from D. Good for finding notes.</li><li><b>Parallel</b>: compare each mode to C major/minor (as above). Better for hearing the flavour.</li></ul>
+<h3>Modal vamps — hear the mood over a chord loop</h3><p>${pp('Dorian i–IV (Dm–G)','D4 F4 A4|D4 G4 B4|D4 F4 A4|D4 G4 B4',90)} ${pp('Mixolydian I–♭VII (C–B♭)','C4 E4 G4|Bb3 D4 F4|C4 E4 G4|Bb3 D4 F4',90)} ${pp('Lydian I–II (C–D)','C4 E4 G4|D4 F#4 A4|C4 E4 G4|D4 F#4 A4',90)} ${pp('Phrygian i–♭II (Em–F)','E4 G4 B4|F4 A4 C5|E4 G4 B4|F4 A4 C5',90)}</p>`,
+quiz:[{q:'Which mode has a raised (♯) 4th?',o:['Mixolydian','Lydian','Dorian'],a:1},{q:'Dorian is like natural minor but with a…',o:['Raised 6th','Flat 2nd','Raised 7th'],a:0},{q:'Mixolydian differs from major by its…',o:['♭3','♭7','♯4'],a:1}],
+yt:[['Modes explained','music modes explained'],['Modes and their sound','modes mood characteristic note explained']]},
+
+{id:'secondary',level:'adv',icon:'🎯',title:'Secondary Dominants & Tonicization',sum:'V of V, V of vi and borrowed leading tones.',
