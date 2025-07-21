@@ -281,3 +281,13 @@ quiz:[{q:'Which mode has a raised (♯) 4th?',o:['Mixolydian','Lydian','Dorian']
 yt:[['Modes explained','music modes explained'],['Modes and their sound','modes mood characteristic note explained']]},
 
 {id:'secondary',level:'adv',icon:'🎯',title:'Secondary Dominants & Tonicization',sum:'V of V, V of vi and borrowed leading tones.',
+body:`<p>Any major or minor diatonic chord can be preceded by its <b>own dominant</b>. That chord is a <b>secondary dominant</b>, written <b>V/x</b> ("five of x").</p>
+<table><tr><th>Target</th><th>Secondary dominant in C</th><th>Hear</th></tr>
+<tr><td>ii (Dm)</td><td>V/ii = A7</td><td>${pp('A7 → Dm','C#4 E4 G4 A4|D4 F4 A4',70)}</td></tr>
+<tr><td>iii (Em)</td><td>V/iii = B7</td><td>${pp('B7 → Em','B3 D#4 F#4 A4|B3 E4 G4',70)}</td></tr>
+<tr><td>IV (F)</td><td>V/IV = C7</td><td>${pp('C7 → F','C4 E4 G4 Bb4|C4 F4 A4',70)}</td></tr>
+<tr><td>V (G)</td><td>V/V = D7</td><td>${pp('D7 → G','C4 D4 F#4 A4|B3 D4 G4',70)}</td></tr>
+<tr><td>vi (Am)</td><td>V/vi = E7</td><td>${pp('E7 → Am','B3 D4 E4 G#4|C4 E4 A4',70)}</td></tr></table>
+<p>Spot them by the <b>accidental</b>: a non-diatonic note that's a leading tone to the next chord (F♯ in D7 leads to G).</p>
+<p>In context: ${pp('C – A7 – Dm – G7 – C','C4 E4 G4|C#4 E4 G4 A4|D4 F4 A4|B3 D4 F4 G4|C4 E4 G4',80)} ${pp('C – E7 – Am – D7 – G7 – C','C4 E4 G4|B3 D4 E4 G#4|C4 E4 A4|C4 D4 F#4 A4|B3 D4 F4 G4|C4 E4 G4',80)}</p>
+<h3>Secondary leading-tone chords</h3><p>vii°/x works the same way: F♯°7 → G (vii°7/V). ${pp('F♯°7 → G','C4 Eb4 F#4 A4|B3 D4 G4',70)}</p>
