@@ -291,3 +291,10 @@ body:`<p>Any major or minor diatonic chord can be preceded by its <b>own dominan
 <p>Spot them by the <b>accidental</b>: a non-diatonic note that's a leading tone to the next chord (F♯ in D7 leads to G).</p>
 <p>In context: ${pp('C – A7 – Dm – G7 – C','C4 E4 G4|C#4 E4 G4 A4|D4 F4 A4|B3 D4 F4 G4|C4 E4 G4',80)} ${pp('C – E7 – Am – D7 – G7 – C','C4 E4 G4|B3 D4 E4 G#4|C4 E4 A4|C4 D4 F#4 A4|B3 D4 F4 G4|C4 E4 G4',80)}</p>
 <h3>Secondary leading-tone chords</h3><p>vii°/x works the same way: F♯°7 → G (vii°7/V). ${pp('F♯°7 → G','C4 Eb4 F#4 A4|B3 D4 G4',70)}</p>
+<h3>Tonicization vs modulation</h3><p>Briefly pointing to a new chord as if it were home = <b>tonicization</b>. Staying in the new key with a cadence = <b>modulation</b>.</p>`,
+quiz:[{q:'In C major, V/V is…',o:['G7','D7','A7'],a:1},{q:'Secondary dominants are usually recognised by…',o:['An accidental that leads to the next chord','Being minor','Having no 3rd'],a:0},{q:'E7 in C major usually resolves to…',o:['Am','F','G'],a:0}],
+yt:[['Secondary dominants explained','secondary dominants explained'],['Tonicization vs modulation','tonicization vs modulation']]},
+
+{id:'modulation',level:'adv',icon:'🔀',title:'Modulation: Changing Key',sum:'Pivot chords, direct modulation and closely-related keys.',
+body:`<h3>Closely related keys</h3><p>Keys that differ by at most one accidental: the <b>relative</b>, the <b>dominant</b>, the <b>subdominant</b> and their relatives. From C: Am, G, Em, F, Dm.</p>
+<h3>1. Pivot-chord modulation</h3><p>Find a chord that belongs to <b>both</b> keys and use it as a bridge. Am is vi in C and ii in G: ${pp('C – F – Am(pivot) – D7 – G','C4 E4 G4|C4 F4 A4|C4 E4 A4|C4 D4 F#4 A4|B3 D4 G4',70)}</p>
