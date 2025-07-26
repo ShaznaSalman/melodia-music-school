@@ -306,3 +306,12 @@ quiz:[{q:'A pivot chord belongs to…',o:['Only the old key','Both keys','Neithe
 yt:[['How to modulate','how to modulate key change music theory'],['Pivot chord modulation','pivot chord modulation explained']]},
 
 {id:'borrowed',level:'adv',icon:'🎭',title:'Modal Interchange (Borrowed Chords)',sum:'iv, ♭VI, ♭VII, ♭III and the Picardy third.',
+body:`<p>Borrow chords from the <b>parallel minor</b> (or other modes) while staying in a major key. It adds emotion and colour.</p>
+<table><tr><th>Borrowed</th><th>In C</th><th>Feeling</th><th>Hear</th></tr>
+<tr><td>iv (minor four)</td><td>Fm</td><td>Bittersweet, nostalgic</td><td>${pp('C – F – Fm – C','C4 E4 G4|C4 F4 A4|C4 F4 Ab4|C4 E4 G4',60)}</td></tr>
+<tr><td>♭VII</td><td>B♭</td><td>Rock, anthemic</td><td>${pp('C – B♭ – F – C','C4 E4 G4|Bb3 D4 F4|C4 F4 A4|C4 E4 G4',80)}</td></tr>
+<tr><td>♭VI</td><td>A♭</td><td>Epic, cinematic</td><td>${pp('C – A♭ – B♭ – C','C4 E4 G4|C4 Eb4 Ab4|D4 F4 Bb4|C4 E4 G4',70)}</td></tr>
+<tr><td>♭III</td><td>E♭</td><td>Bold, bluesy</td><td>${pp('C – E♭ – F – C','C4 E4 G4|Eb4 G4 Bb4|C4 F4 A4|C4 E4 G4',80)}</td></tr>
+<tr><td>ii°/iiø7</td><td>Dm7♭5</td><td>Dark pre-dominant</td><td>${pp('C – Dø7 – G7 – C','C4 E4 G4|D4 F4 Ab4 C5|B3 D4 F4 G4|C4 E4 G4',70)}</td></tr></table>
+<p>The <b>♭VI – ♭VII – I</b> cadence is often heard as a heroic, victorious ending in games and film.</p>
+<h3>Picardy third</h3><p>The reverse: a piece in a <b>minor</b> key ends on a <b>major</b> tonic chord — a ray of light. ${pp('Am – Dm – E – A','C4 E4 A4|D4 F4 A4|B3 E4 G#4|C#4 E4 A4',60)}</p>`,
