@@ -298,3 +298,11 @@ yt:[['Secondary dominants explained','secondary dominants explained'],['Toniciza
 {id:'modulation',level:'adv',icon:'🔀',title:'Modulation: Changing Key',sum:'Pivot chords, direct modulation and closely-related keys.',
 body:`<h3>Closely related keys</h3><p>Keys that differ by at most one accidental: the <b>relative</b>, the <b>dominant</b>, the <b>subdominant</b> and their relatives. From C: Am, G, Em, F, Dm.</p>
 <h3>1. Pivot-chord modulation</h3><p>Find a chord that belongs to <b>both</b> keys and use it as a bridge. Am is vi in C and ii in G: ${pp('C – F – Am(pivot) – D7 – G','C4 E4 G4|C4 F4 A4|C4 E4 A4|C4 D4 F#4 A4|B3 D4 G4',70)}</p>
+<h3>2. Dominant (V7) of the new key</h3><p>Jump straight to the new key's V7, then resolve: ${pp('C – A7 – D','C4 E4 G4|C#4 E4 G4 A4|D4 F#4 A4',70)}</p>
+<h3>3. Direct / "truck driver" modulation</h3><p>Shift everything up a semitone or tone for the last chorus — instant energy boost common in pop ballads. ${pp('C chorus → D♭','C4 E4 G4|C4 F4 A4|B3 D4 G4|C4 E4 G4|Db4 F4 Ab4|Db4 Gb4 Bb4|C4 Eb4 Ab4|Db4 F4 Ab4',100)}</p>
+<h3>4. Common-tone modulation</h3><p>Hold one note while the harmony shifts around it — e.g. E held: C major → E major (C → E). ${pp('C → E (common tone E)','C4 E4 G4|B3 E4 G#4',60)}</p>
+<h3>5. Parallel shift</h3><p>Switch between major and minor on the same tonic (C → Cm) — dramatic mood change.</p>`,
+quiz:[{q:'A pivot chord belongs to…',o:['Only the old key','Both keys','Neither key'],a:1},{q:'Which key is closely related to C major?',o:['E major','G major','B♭ major'],a:1},{q:'A "truck driver" modulation usually moves…',o:['Up a semitone or tone','Down a 5th','To the relative minor'],a:0}],
+yt:[['How to modulate','how to modulate key change music theory'],['Pivot chord modulation','pivot chord modulation explained']]},
+
+{id:'borrowed',level:'adv',icon:'🎭',title:'Modal Interchange (Borrowed Chords)',sum:'iv, ♭VI, ♭VII, ♭III and the Picardy third.',
