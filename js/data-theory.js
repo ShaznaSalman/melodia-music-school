@@ -322,3 +322,9 @@ yt:[['Modal interchange explained','modal interchange borrowed chords explained'
 body:`<p>Keep stacking 3rds beyond the 7th: <b>9th</b> (=2nd), <b>11th</b> (=4th), <b>13th</b> (=6th).</p>
 <p>${pc('Cmaj9','C3 E4 G4 B4 D5')} ${pc('C9','C3 E4 Bb4 D5')} ${pc('Cm9','C3 Eb4 Bb4 D5')} ${pc('C13','C3 E4 Bb4 D5 A5')} ${pc('Cmaj7♯11','C3 E4 B4 D5 F#5')} ${pc('Cadd9','C4 E4 G4 D5')}</p>
 <h3>What to leave out</h3><ul><li>The <b>5th</b> is usually omitted (it adds little colour).</li><li>On major chords the natural 11 clashes with the 3rd → use <b>♯11</b> instead.</li><li>"add9" = triad + 9 (no 7th). "9" = 7th chord + 9.</li><li>Keep the <b>3rd and 7th</b> — they define the chord quality.</li></ul>
+<h3>Altered dominants</h3><p>Dominant chords love tension: <b>♭9, ♯9, ♯11 (♭5), ♭13 (♯5)</b>. "G7alt" means any of these. ${pp('G7♭9 → C','G3 B3 F4 Ab4|C4 E4 G4 C5',60)} ${pc('E7♯9 "Hendrix chord"','E3 G#3 D4 G4')}</p>
+<h3>Pro voicings</h3><ul><li><b>Shell</b> (1-3-7): ${pc('G7 shell','G3 B3 F4')}</li><li><b>Rootless</b> (3-7-9-13, bass player covers the root): ${pc('G13 rootless','F4 B4 E5 A5')}</li><li><b>Quartal</b> (stacked 4ths — modern, open): ${pc('"So What" chord','E3 A3 D4 G4 B4')}</li><li><b>Slash / upper-structure</b>: e.g. D/C = Cmaj9♯11 sound. ${pc('D/C','C3 D4 F#4 A4')}</li></ul>`,
+quiz:[{q:'A 9th is the same pitch class as the…',o:['2nd','4th','6th'],a:0},{q:'Which note is usually omitted in extended chords?',o:['3rd','5th','7th'],a:1},{q:'"Cadd9" contains…',o:['C E G B♭ D','C E G D','C E♭ G D'],a:1}],
+yt:[['Extended chords explained','extended chords 9th 11th 13th explained'],['Rootless voicings piano','rootless voicings jazz piano'],['Altered dominant chords','altered dominant chords explained']]},
+
+{id:'jazz',level:'adv',icon:'🎷',title:'Jazz Harmony: ii–V–I, Tritone Subs & Chord Scales',sum:'The language of jazz in one lesson.',
