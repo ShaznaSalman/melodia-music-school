@@ -315,3 +315,10 @@ body:`<p>Borrow chords from the <b>parallel minor</b> (or other modes) while sta
 <tr><td>ii°/iiø7</td><td>Dm7♭5</td><td>Dark pre-dominant</td><td>${pp('C – Dø7 – G7 – C','C4 E4 G4|D4 F4 Ab4 C5|B3 D4 F4 G4|C4 E4 G4',70)}</td></tr></table>
 <p>The <b>♭VI – ♭VII – I</b> cadence is often heard as a heroic, victorious ending in games and film.</p>
 <h3>Picardy third</h3><p>The reverse: a piece in a <b>minor</b> key ends on a <b>major</b> tonic chord — a ray of light. ${pp('Am – Dm – E – A','C4 E4 A4|D4 F4 A4|B3 E4 G#4|C#4 E4 A4',60)}</p>`,
+quiz:[{q:'Modal interchange borrows chords from…',o:['The parallel key/mode','The relative key only','A random key'],a:0},{q:'In C major, the borrowed iv chord is…',o:['F','Fm','F7'],a:1},{q:'A Picardy third is…',o:['A minor piece ending on a major chord','A chord with three roots','A major piece ending in minor'],a:0}],
+yt:[['Modal interchange explained','modal interchange borrowed chords explained'],['Minor iv chord','minor four chord iv explained']]},
+
+{id:'extended',level:'adv',icon:'✨',title:'Extended, Altered & Slash Chords',sum:'9ths, 11ths, 13ths, altered dominants and pro voicings.',
+body:`<p>Keep stacking 3rds beyond the 7th: <b>9th</b> (=2nd), <b>11th</b> (=4th), <b>13th</b> (=6th).</p>
+<p>${pc('Cmaj9','C3 E4 G4 B4 D5')} ${pc('C9','C3 E4 Bb4 D5')} ${pc('Cm9','C3 Eb4 Bb4 D5')} ${pc('C13','C3 E4 Bb4 D5 A5')} ${pc('Cmaj7♯11','C3 E4 B4 D5 F#5')} ${pc('Cadd9','C4 E4 G4 D5')}</p>
+<h3>What to leave out</h3><ul><li>The <b>5th</b> is usually omitted (it adds little colour).</li><li>On major chords the natural 11 clashes with the 3rd → use <b>♯11</b> instead.</li><li>"add9" = triad + 9 (no 7th). "9" = 7th chord + 9.</li><li>Keep the <b>3rd and 7th</b> — they define the chord quality.</li></ul>
