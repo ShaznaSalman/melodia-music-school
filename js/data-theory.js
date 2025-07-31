@@ -328,3 +328,8 @@ quiz:[{q:'A 9th is the same pitch class as the…',o:['2nd','4th','6th'],a:0},{q
 yt:[['Extended chords explained','extended chords 9th 11th 13th explained'],['Rootless voicings piano','rootless voicings jazz piano'],['Altered dominant chords','altered dominant chords explained']]},
 
 {id:'jazz',level:'adv',icon:'🎷',title:'Jazz Harmony: ii–V–I, Tritone Subs & Chord Scales',sum:'The language of jazz in one lesson.',
+body:`<h3>The ii–V–I</h3><p>The most important progression in jazz. Major: ${pp('Dm7 – G7 – Cmaj7','D4 F4 A4 C5|B3 D4 F4 G4|B3 E4 G4 C5',70)} Minor: ${pp('Dø7 – G7♭9 – Cm(maj7)','D4 F4 Ab4 C5|B3 D4 F4 Ab4|B3 Eb4 G4 C5',70)}</p>
+<h3>Guide tones</h3><p>The 3rds and 7ths move by step between chords: F (7th of Dm7) → F stays (7th of G7)… B (3rd of G7) → C… This smooth inner line is what makes jazz sound "jazzy". ${pp('Guide tones only','F4 C5|F4 B4|E4 B4',70)}</p>
+<h3>Tritone substitution</h3><p>Replace a dominant chord with the dominant a <b>tritone</b> away: G7 → D♭7. They share the same tritone (B/C♭ and F), and the bass now moves chromatically down: ${pp('Dm7 – D♭7 – Cmaj7','D3 F4 A4 C5|Db3 F4 B4 Eb5|C3 E4 B4 D5',70)}</p>
+<h3>Turnarounds</h3><p>A progression leading back to the start: <b>I – vi – ii – V</b> ${pp('Cmaj7 – A7 – Dm7 – G7','C3 E4 G4 B4|A2 G4 C#5 E5|D3 F4 A4 C5|G2 F4 B4 D5',100)} or <b>iii – VI – ii – V</b>.</p>
+<h3>Chord-scale theory</h3><table><tr><th>Chord</th><th>Scale to play</th></tr><tr><td>m7 (ii)</td><td>Dorian</td></tr><tr><td>7 (V)</td><td>Mixolydian, or altered scale / half-whole diminished for tension</td></tr><tr><td>maj7 (I)</td><td>Ionian or Lydian</td></tr><tr><td>m7♭5</td><td>Locrian (♮2)</td></tr></table>
