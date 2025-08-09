@@ -344,3 +344,9 @@ body:`<p>Four-part harmony writes each chord for four voices: <b>Soprano, Alto, 
 <p>Well-led I – IV – V7 – I: ${pp('SATB in C','C3 G3 E4 C5|F2 A3 F4 C5|G2 B3 F4 D5|C3 G3 E4 C5',60)}</p>
 <h3>Types of motion</h3><ul><li><b>Parallel</b> — same direction, same interval.</li><li><b>Similar</b> — same direction, different interval.</li><li><b>Contrary</b> — opposite directions (strongest independence).</li><li><b>Oblique</b> — one voice stays, the other moves.</li></ul>`,
 quiz:[{q:'Which should you avoid between two voices?',o:['Contrary motion','Parallel 5ths and octaves','Common tones'],a:1},{q:'The leading tone should resolve…',o:['Up to the tonic','Down a step','Stay still'],a:0},{q:'In root position, which note is usually doubled?',o:['The 3rd','The root','The leading tone'],a:1}],
+yt:[['Voice leading rules','voice leading rules four part harmony'],['SATB writing','satb part writing tutorial']]},
+
+{id:'counterpoint',level:'adv',icon:'🧵',title:'Counterpoint Basics',sum:'Combining independent melodies — species counterpoint.',
+body:`<p><b>Counterpoint</b> is the art of combining melodies that are independent yet sound good together — the technique of Bach and Palestrina, still used in film scores and arranging.</p>
+<h3>The five species (Fux, 1725)</h3><ol><li><b>First species</b>: note against note.</li><li><b>Second</b>: two notes against one.</li><li><b>Third</b>: four notes against one.</li><li><b>Fourth</b>: syncopations and suspensions.</li><li><b>Fifth (florid)</b>: a free mix of all.</li></ol>
+<h3>First-species rules</h3><ul><li>Use only <b>consonances</b>: unison, 3rds, 5ths, 6ths, octaves.</li><li>Begin and end on a <b>perfect</b> consonance (unison, 5th or octave).</li><li>No parallel 5ths or octaves; approach perfect intervals by contrary or oblique motion.</li><li>Prefer imperfect consonances (3rds, 6ths) in the middle.</li><li>Mostly stepwise, one climax.</li></ul>
