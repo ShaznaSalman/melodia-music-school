@@ -367,3 +367,11 @@ yt:[['Musical form explained','musical form binary ternary rondo explained'],['S
 body:`<h3>Odd (asymmetric) meters</h3><p>Group beats in 2s and 3s: <b>5/4 = 3+2</b>, <b>7/8 = 2+2+3</b> (or 3+2+2). Count with syllables: "<b>1</b>-2 <b>1</b>-2 <b>1</b>-2-3".</p><p>${pd('5/4 groove','k+h h h s+h h h k+h h s+h h',220)} ${pd('7/8 groove (2+2+3)','k+h h s+h h k+h h h',260)}</p>
 <h3>Polyrhythms</h3><p>Two different divisions at once. <b>3:2</b> — three evenly spaced notes against two: say "<i>not dif-fi-cult</i>". <b>4:3</b> — "<i>pass the god-dam but-ter</i>" (a classic drummer's phrase). ${pr('3 over 2 pulse','.667 .667 .666',60)}</p>
 <h3>Hemiola</h3><p>Two bars of 3/4 felt as three bars of 2/4: <b>1</b> 2 3 <b>1</b> 2 3 → <b>1</b> 2 <b>1</b> 2 <b>1</b> 2. Common at cadences in Baroque music and in Latin styles.</p>
+<h3>Rhythmic displacement</h3><p>Shift a pattern by an eighth or sixteenth so it starts in a surprising place — a favourite tool of funk and progressive music.</p>
+<h3>Metric modulation</h3><p>Use a note value in the old tempo as the beat in the new one (e.g. triplet eighth = new eighth) for seamless tempo changes.</p>
+<div class="tip">💡 Practise polyrhythms by tapping one rhythm with each hand against the <a href="#/tools/metronome">metronome</a> at a slow tempo.</div>`,
+quiz:[{q:'7/8 is commonly grouped as…',o:['4+3 quarter notes','2+2+3 eighth notes','7 equal quarter notes'],a:1},{q:'A 3:2 polyrhythm is…',o:['Three notes evenly against two','Three bars then two bars','A tempo change'],a:0},{q:'Hemiola makes 3/4 feel like…',o:['2/4 (two-beat groups)','4/4','6/8 only'],a:0}],
+yt:[['Odd time signatures explained','odd time signatures 5/4 7/8 explained'],['Polyrhythms explained','polyrhythms explained 3 against 2']]},
+
+{id:'arranging',level:'adv',icon:'🎺',title:'Arranging & Transposing Instruments',sum:'Concert pitch, B♭/E♭/F instruments, ranges and texture.',
+body:`<h3>Concert pitch vs written pitch</h3><p>Some instruments read notes that sound different from what's written — they're <b>transposing instruments</b>.</p>
