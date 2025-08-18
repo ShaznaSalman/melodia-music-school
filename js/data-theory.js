@@ -375,3 +375,11 @@ yt:[['Odd time signatures explained','odd time signatures 5/4 7/8 explained'],['
 
 {id:'arranging',level:'adv',icon:'🎺',title:'Arranging & Transposing Instruments',sum:'Concert pitch, B♭/E♭/F instruments, ranges and texture.',
 body:`<h3>Concert pitch vs written pitch</h3><p>Some instruments read notes that sound different from what's written — they're <b>transposing instruments</b>.</p>
+<table><tr><th>Instrument</th><th>Key</th><th>Written C sounds as</th><th>So write…</th></tr>
+<tr><td>Trumpet, clarinet, soprano sax</td><td>B♭</td><td>B♭ (major 2nd lower)</td><td>a major 2nd higher</td></tr>
+<tr><td>Tenor sax</td><td>B♭</td><td>B♭ an octave + M2 lower</td><td>a major 9th higher</td></tr>
+<tr><td>Alto sax</td><td>E♭</td><td>E♭ (major 6th lower)</td><td>a major 6th higher</td></tr>
+<tr><td>French horn</td><td>F</td><td>F (perfect 5th lower)</td><td>a perfect 5th higher</td></tr>
+<tr><td>Guitar, bass guitar</td><td>C</td><td>an octave lower</td><td>an octave higher</td></tr></table>
+<h3>Texture: the layers of an arrangement</h3><ol><li><b>Melody</b> — the star. Keep it clear.</li><li><b>Counter-melody</b> — an answering line in the gaps.</li><li><b>Harmony / pads</b> — sustained chords.</li><li><b>Bass</b> — roots and movement.</li><li><b>Rhythm</b> — drums, strummed or comped parts.</li></ol>
+<h3>Arranging tips</h3><ul><li>Space chords <b>wide in the bass</b>, <b>close in the treble</b> (like the harmonic series) — low close chords sound muddy.</li><li>Avoid stacking instruments in the same register — give each a frequency "home".</li><li>Build interest by adding/removing layers across sections.</li><li>Double the melody in octaves for power; in 3rds/6ths for sweetness.</li><li>Write within each instrument's comfortable range, and leave wind players room to breathe.</li></ul>`,
