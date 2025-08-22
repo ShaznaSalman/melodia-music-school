@@ -394,3 +394,5 @@ body:`<h3>A = 440 Hz</h3><p>Modern standard pitch sets <b>A4 = 440 Hz</b>. Some 
 <h3>Just intonation</h3><p>Intervals use simple whole-number frequency ratios: octave 2:1, 5th 3:2, 4th 4:3, major 3rd 5:4. Purer chords, but only in one key. Choirs, string quartets and barbershop singers naturally drift towards just intonation.</p>
 <h3>Other systems</h3><ul><li><b>Pythagorean</b> — built from pure 5ths; great melodically, harsh 3rds.</li><li><b>Meantone & well-temperaments</b> — historical compromises (Bach's "Well-Tempered Clavier").</li><li><b>Microtonal</b> — systems with more than 12 notes per octave, e.g. Arabic maqam quarter-tones, Indian shruti.</li></ul>`,
 quiz:[{q:'How many cents in a semitone?',o:['10','100','1200'],a:1},{q:'A perfect 5th in just intonation has the ratio…',o:['2:1','3:2','5:4'],a:1},{q:'Beats between two notes mean they are…',o:['Perfectly in tune','Slightly out of tune','An octave apart'],a:1}],
+yt:[['Equal temperament explained','equal temperament vs just intonation explained'],['Why pianos are out of tune','why is the piano out of tune equal temperament']]}
+];
