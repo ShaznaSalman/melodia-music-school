@@ -17,3 +17,11 @@ const STRUM_PATTERNS=[['All down-strums','D-D-D-D-'],['Straight eighths','DUDUDU
 const RUDIMENTS=[['Single stroke roll','R L R L R L R L','Alternate hands evenly. The foundation of everything.'],['Double stroke roll','R R L L R R L L','Two strokes per hand — use a controlled rebound.'],
   ['Single paradiddle','R L R R L R L L','Great for moving around the kit and building grooves.'],['Flam','lR rL lR rL','A quiet grace note just before the main stroke.'],
   ['Drag (ruff)','llR rrL llR rrL','Two quick grace notes before the main stroke.'],['Five-stroke roll','R R L L R  L L R R L','Two doubles then an accent.'],['Double paradiddle','R L R L R R L R L R L L','Great for 6/8 and triplet feels.']];
+const VOICE_TYPES=[['Soprano','C4 – A5','Highest female voice'],['Mezzo-soprano','A3 – F5','Middle female voice'],['Alto / Contralto','F3 – D5','Lowest female voice'],['Countertenor','G3 – D5','Male voice in alto range'],['Tenor','C3 – A4','Highest common male voice'],['Baritone','A2 – F4','Most common male voice'],['Bass','E2 – E4','Lowest male voice']];
+
+const INSTRUMENTS=[
+{id:'piano',name:'Piano & Keyboard',icon:'🎹',sound:'piano',color:'#8b5cf6',family:'Keyboard',
+ desc:'The best instrument for learning theory — every note laid out in front of you. Covers melody, harmony and bass at once.',
+ tuning:{strings:[['A4 (440 Hz)',69],['Middle C',60],['C major chord',null]],
+  html:`<p>Acoustic pianos are tuned by a <b>professional piano technician</b> — don't try it yourself; it needs special tools and can damage pins or strings.</p>
+  <ul><li>Tune an acoustic piano <b>1–2 times a year</b>, and after moving it.</li><li>Keep it away from radiators, windows and air-conditioners. Aim for <b>40–50% humidity</b>; big humidity swings are the #1 cause of tuning drift.</li><li>Each middle/high note has <b>2–3 strings</b> ("unisons"). A "honky-tonk" wobbly sound means unisons are out.</li><li>Digital pianos and keyboards <b>never need tuning</b>. Some let you change master tuning (e.g. to A=442) to match other instruments.</li><li>When playing with others, they tune <b>to the piano</b> — it can't adjust.</li></ul>`},
