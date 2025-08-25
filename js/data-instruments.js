@@ -25,3 +25,10 @@ const INSTRUMENTS=[
  tuning:{strings:[['A4 (440 Hz)',69],['Middle C',60],['C major chord',null]],
   html:`<p>Acoustic pianos are tuned by a <b>professional piano technician</b> — don't try it yourself; it needs special tools and can damage pins or strings.</p>
   <ul><li>Tune an acoustic piano <b>1–2 times a year</b>, and after moving it.</li><li>Keep it away from radiators, windows and air-conditioners. Aim for <b>40–50% humidity</b>; big humidity swings are the #1 cause of tuning drift.</li><li>Each middle/high note has <b>2–3 strings</b> ("unisons"). A "honky-tonk" wobbly sound means unisons are out.</li><li>Digital pianos and keyboards <b>never need tuning</b>. Some let you change master tuning (e.g. to A=442) to match other instruments.</li><li>When playing with others, they tune <b>to the piano</b> — it can't adjust.</li></ul>`},
+ levels:{
+  basic:[{t:'Posture & hand position',d:'Sit at the front half of the bench, elbows level with the keys, feet flat. Curve your fingers as if holding a ball. Fingers are numbered 1 (thumb) to 5 (pinky) on both hands.'},
+   {t:'Find the notes',d:'Learn all C, F and G keys using the black-key groups. Play every C on the piano from bottom to top, then every F.'},
+   {t:'Five-finger position',d:'Right hand thumb on Middle C, fingers 1-2-3-4-5 on C D E F G. Play up and down slowly. Then left hand pinky on C3 (5-4-3-2-1).'},
+   {t:'Your first melodies',d:'"Mary Had a Little Lamb" and "Ode to Joy" fit in five-finger position. Use Songs → Melody Practice and follow the gold keys.'},
+   {t:'First chords (left hand)',d:'Play C (C-E-G), F (C-F-A) and G (B-D-G) with the left hand using fingers 5-3-1. These inversions keep your hand still.'},
+   {t:'Hands together',d:'Hold a left-hand chord while the right hand plays a melody. Start with one chord per bar, very slowly.'}],
