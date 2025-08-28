@@ -46,3 +46,9 @@ const INSTRUMENTS=[
  tips:['Practise hands separately first, then together slowly.','Relax your wrists — tension is the enemy of speed.','Use the same fingering every time; write it in the music.','Listen to recordings of pieces you learn.','A weighted 88-key keyboard is ideal for learning; 61 keys is a minimum.'],
  mistakes:['Flat, collapsed fingers','Looking at hands constantly — learn to feel the black-key groups','Holding the sustain pedal down the whole time','Speeding up on easy parts and slowing on hard ones'],
  routine:[[5,'Five-finger warm-up & scales'],[5,'Arpeggios / chord inversions'],[15,'Current piece — hardest section first'],[5,'Sight-reading'],[5,'Play for fun / improvise']],
+ yt:[['Piano for absolute beginners','piano lesson absolute beginners first lesson'],['Proper piano hand position','piano hand position posture beginners'],['How to use the sustain pedal','how to use sustain pedal piano legato pedaling'],['Piano scales fingering','piano scale fingering explained'],['Playing from lead sheets','how to play piano from lead sheet chords']],
+ songs:[['Heart and Soul','basic'],['Chopsticks','basic'],['Ode to Joy','basic'],['Imagine – John Lennon','basic'],['Let It Be – The Beatles','basic'],['Prelude in C – J.S. Bach','inter'],['Für Elise – Beethoven','inter'],['River Flows in You – Yiruma','inter'],['Gymnopédie No.1 – Satie','inter'],['Moonlight Sonata 1st mvt – Beethoven','inter'],['Comptine d’un autre été – Yann Tiersen','inter'],['Someone Like You – Adele','inter'],['Clair de Lune – Debussy','adv'],['Maple Leaf Rag – Scott Joplin','adv'],['Nocturne Op.9 No.2 – Chopin','adv'],['Rhapsody in Blue (solo) – Gershwin','adv']]},
+
+{id:'guitar',name:'Guitar',icon:'🎸',sound:'guitar',color:'#f59e0b',family:'Strings (plucked)',
+ desc:'Acoustic or electric — the most popular instrument for songwriting, accompaniment and solos.',
+ strings:[40,45,50,55,59,64],chords:'guitar',
