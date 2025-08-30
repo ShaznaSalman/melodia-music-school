@@ -52,3 +52,9 @@ const INSTRUMENTS=[
 {id:'guitar',name:'Guitar',icon:'🎸',sound:'guitar',color:'#f59e0b',family:'Strings (plucked)',
  desc:'Acoustic or electric — the most popular instrument for songwriting, accompaniment and solos.',
  strings:[40,45,50,55,59,64],chords:'guitar',
+ tuning:{strings:[['6 · Low E (E2)',40],['5 · A (A2)',45],['4 · D (D3)',50],['3 · G (G3)',55],['2 · B (B3)',59],['1 · High E (E4)',64]],
+  alts:[['Drop D','D2 A2 D3 G3 B3 E4'],['Half-step down (E♭)','Eb2 Ab2 Db3 Gb3 Bb3 Eb4'],['Open G','D2 G2 D3 G3 B3 D4'],['Open D','D2 A2 D3 F#3 A3 D4'],['DADGAD','D2 A2 D3 G3 A3 D4']],
+  html:`<p>Standard tuning, thickest to thinnest: <b>E A D G B E</b> — "<i>Eddie Ate Dynamite, Good Bye Eddie</i>".</p>
+  <h3>Method 1 — use a tuner</h3><p>Open the <a href="#/tools/tuner">Tuner</a> (microphone), pluck one string, and turn the peg until the needle is centred and green. Clip-on tuners work great in noisy rooms.</p>
+  <h3>Method 2 — relative "5th fret" tuning</h3><ol><li>Tune the low E to a reference (button below).</li><li>Press the low E at the <b>5th fret</b> → that's A. Tune the open A string to match.</li><li>A string 5th fret → tune open D.</li><li>D string 5th fret → tune open G.</li><li>G string <b>4th fret</b> → tune open B (the odd one!).</li><li>B string 5th fret → tune open high E.</li></ol>
+  <h3>Method 3 — harmonics</h3><p>Lightly touch (don't press) right above the 5th-fret wire on one string and the 7th-fret wire on the next. The two chiming notes should match — listen for the "wah-wah" beats to slow down and disappear.</p>
