@@ -82,3 +82,10 @@ const INSTRUMENTS=[
  routine:[[5,'Tune up & finger stretches'],[5,'One-minute chord-change drills'],[5,'Strumming / picking patterns with metronome'],[10,'Song practice'],[5,'Scales / improvise over a backing track']],
  yt:[['Guitar lesson 1 — absolute beginners','beginner guitar lesson 1 first chords'],['How to tune a guitar','how to tune a guitar standard tuning'],['Strumming patterns for beginners','guitar strumming patterns beginners'],['How to play barre chords','how to play barre chords guitar'],['Minor pentatonic scale guitar','minor pentatonic scale guitar lesson'],['CAGED system explained','caged system guitar explained']],
  songs:[['A Horse with No Name – America','basic'],['Knockin’ on Heaven’s Door – Bob Dylan','basic'],['Stand By Me – Ben E. King','basic'],['Riptide – Vance Joy','basic'],['Smoke on the Water riff – Deep Purple','basic'],['Seven Nation Army riff – The White Stripes','basic'],['Wonderwall – Oasis','inter'],['Wish You Were Here – Pink Floyd','inter'],['Blackbird – The Beatles','inter'],['Romanza (Spanish Romance)','inter'],['Sweet Home Chicago (12-bar blues)','inter'],['Stairway to Heaven intro – Led Zeppelin','inter'],['Little Wing – Jimi Hendrix','adv'],['Hotel California solo – Eagles','adv'],['Classical Gas – Mason Williams','adv'],['Asturias – Albéniz','adv']]},
+
+{id:'bass',name:'Bass Guitar',icon:'🎸',sound:'bass',color:'#ef4444',family:'Strings (plucked)',
+ desc:'The bridge between rhythm and harmony — lock in with the drums and outline the chords.',
+ strings:[28,33,38,43],
+ tuning:{strings:[['4 · E (E1)',28],['3 · A (A1)',33],['2 · D (D2)',38],['1 · G (G2)',43]],alts:[['Drop D','D1 A1 D2 G2'],['5-string (low B)','B0 E1 A1 D2 G2'],['Half-step down','Eb1 Ab1 Db2 Gb2']],
+  html:`<p>Standard 4-string bass is tuned <b>E A D G</b> — the same as the lowest four guitar strings, but one octave lower.</p>
+  <ul><li>Use the <a href="#/tools/tuner">Tuner</a>. Pluck firmly but let the note ring — the low E (41 Hz) takes a moment for tuners to read. Tuning with the 12th-fret harmonic (one octave up) is often easier to detect.</li>
