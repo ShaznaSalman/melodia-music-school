@@ -89,3 +89,11 @@ const INSTRUMENTS=[
  tuning:{strings:[['4 · E (E1)',28],['3 · A (A1)',33],['2 · D (D2)',38],['1 · G (G2)',43]],alts:[['Drop D','D1 A1 D2 G2'],['5-string (low B)','B0 E1 A1 D2 G2'],['Half-step down','Eb1 Ab1 Db2 Gb2']],
   html:`<p>Standard 4-string bass is tuned <b>E A D G</b> — the same as the lowest four guitar strings, but one octave lower.</p>
   <ul><li>Use the <a href="#/tools/tuner">Tuner</a>. Pluck firmly but let the note ring — the low E (41 Hz) takes a moment for tuners to read. Tuning with the 12th-fret harmonic (one octave up) is often easier to detect.</li>
+  <li><b>Relative tuning:</b> 5th fret of E = open A; 5th of A = open D; 5th of D = open G.</li><li><b>Harmonics:</b> 5th-fret harmonic of one string = 7th-fret harmonic of the next.</li><li>Tune <b>up</b> to the pitch; bass strings are heavy and settle slowly, so recheck after a minute.</li><li>Bass strings last longer than guitar strings but get dull — many players like that "vintage thump" though!</li></ul>`},
+ levels:{
+  basic:[{t:'Plucking technique',d:'Alternate index and middle fingers ("walking" fingers). Rest your thumb on the pickup or the E string. Pluck through the string so it rests on the next one.'},
+   {t:'Fretting & one-finger-per-fret',d:'Assign one finger per fret across 4 frets. Keep fingers close to the strings.'},
+   {t:'Root notes',d:'Play just the root of each chord in time with the drums — 8th notes on the root is the backbone of rock and pop.'},
+   {t:'Lock in with the kick drum',d:'Use the drum machine: play a note every time the kick drum plays. Bass + kick = the groove.'},
+   {t:'Muting',d:'Lift your fretting finger slightly to stop a note; use your plucking hand to rest on strings you aren’t playing.'}],
+  inter:[{t:'Root–5th–octave patterns',d:'Root, 5th (2 frets up, one string over), octave (2 frets up, two strings over). Works for almost any major or minor chord.'},
