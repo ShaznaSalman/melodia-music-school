@@ -110,3 +110,11 @@ const INSTRUMENTS=[
  routine:[[5,'Finger warm-up — chromatic one-finger-per-fret'],[5,'Scales & arpeggios'],[10,'Groove with drum machine'],[10,'Songs'],[5,'Walking bass or slap practice']],
  yt:[['Bass lesson for beginners','bass guitar lesson for beginners first lesson'],['How to tune a bass','how to tune bass guitar'],['Root fifth octave bass','root fifth octave bass lines'],['Walking bass lines','walking bass line lesson'],['Slap bass for beginners','slap bass beginners lesson']],
  songs:[['Seven Nation Army – The White Stripes','basic'],['Another One Bites the Dust – Queen','basic'],['Stand By Me – Ben E. King','basic'],['Come Together – The Beatles','basic'],['Billie Jean – Michael Jackson','inter'],['Feel Good Inc. – Gorillaz','inter'],['Money – Pink Floyd (7/4)','inter'],['Under Pressure – Queen & David Bowie','inter'],['Hysteria – Muse','adv'],['Higher Ground – Red Hot Chili Peppers','adv'],['Teen Town – Weather Report','adv']]},
+
+{id:'ukulele',name:'Ukulele',icon:'🪕',sound:'guitar',color:'#10b981',family:'Strings (plucked)',
+ desc:'Small, cheerful and the fastest way to start playing songs with chords — 4 nylon strings.',
+ strings:[67,60,64,69],chords:'ukulele',
+ tuning:{strings:[['4 · G (G4)',67],['3 · C (C4)',60],['2 · E (E4)',64],['1 · A (A4)',69]],alts:[['Low-G tuning','G3 C4 E4 A4'],['Baritone (DGBE)','D3 G3 B3 E4'],['D tuning (old style)','A4 D4 F#4 B4']],
+  html:`<p>Standard tuning is <b>G C E A</b> — "<i>My Dog Has Fleas</i>" (sing it on G-C-E-A). The G string is <b>higher</b> than the C next to it — called <b>re-entrant</b> tuning; it gives the uke its bright, sparkly sound.</p>
+  <ul><li>Use the <a href="#/tools/tuner">Tuner</a> or a clip-on tuner.</li><li><b>Relative:</b> C string 4th fret = open E; E string 5th fret = open A; E string 3rd fret = open G (exactly the same pitch in standard re-entrant tuning).</li>
+  <li>New nylon strings stretch for <b>1–2 weeks</b> — expect to retune constantly at first. Gently stretching them speeds this up.</li><li>Tune up to the note, not down.</li><li>Cheap ukes often have poor intonation; a setup or better strings (e.g. fluorocarbon) helps a lot.</li></ul>`},
