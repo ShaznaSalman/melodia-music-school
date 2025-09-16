@@ -118,3 +118,14 @@ const INSTRUMENTS=[
   html:`<p>Standard tuning is <b>G C E A</b> — "<i>My Dog Has Fleas</i>" (sing it on G-C-E-A). The G string is <b>higher</b> than the C next to it — called <b>re-entrant</b> tuning; it gives the uke its bright, sparkly sound.</p>
   <ul><li>Use the <a href="#/tools/tuner">Tuner</a> or a clip-on tuner.</li><li><b>Relative:</b> C string 4th fret = open E; E string 5th fret = open A; E string 3rd fret = open G (exactly the same pitch in standard re-entrant tuning).</li>
   <li>New nylon strings stretch for <b>1–2 weeks</b> — expect to retune constantly at first. Gently stretching them speeds this up.</li><li>Tune up to the note, not down.</li><li>Cheap ukes often have poor intonation; a setup or better strings (e.g. fluorocarbon) helps a lot.</li></ul>`},
+ levels:{
+  basic:[{t:'Holding the uke',d:'Cradle it against your chest with your strumming forearm; the left hand supports the neck lightly. Strum with your index finger nail (down) and pad (up) over where the neck meets the body.'},
+   {t:'First chords: C, Am, F, G',d:'C is one finger! Then Am (one finger), F (two), G (three). With these four chords you can play hundreds of songs.'},
+   {t:'Down-up strumming',d:'Steady D-D-D-D first, then the "island strum" D-DU-UDU.'},
+   {t:'Chord changes',d:'Practise C → Am → F → G in a loop, 4 strums each, then 2 strums each.'},
+   {t:'First songs',d:'"Riptide" (Am G C), "I’m Yours" (C G Am F), "Somewhere Over the Rainbow".'}],
+  inter:[{t:'More chords',d:'D, Em, Bb, E7, and 7th chords. Learn the moveable barre shapes (Bb shape).'},
+   {t:'Fingerpicking',d:'Thumb on G and C strings, index on E, middle on A. Try arpeggio patterns T-I-M-I.'},
+   {t:'Chunking (percussive strum)',d:'Mute the strings with the strumming hand’s palm right after a strum for a "chuck" sound — adds groove.'},
+   {t:'Melody & tabs',d:'Read uke tablature: 4 lines = strings, numbers = frets.'}],
+  adv:[{t:'Chord melody',d:'Arrange songs so the melody sits on top of each chord shape — solo uke arrangements.'},
