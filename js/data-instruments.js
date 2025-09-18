@@ -136,3 +136,11 @@ const INSTRUMENTS=[
  routine:[[3,'Tune & warm up fingers'],[7,'Chord change drills'],[10,'Strumming patterns + songs'],[5,'Fingerpicking']],
  yt:[['Ukulele first lesson','ukulele first lesson beginners'],['How to tune a ukulele','how to tune a ukulele gcea'],['Ukulele strumming patterns','ukulele strumming patterns beginners'],['Ukulele fingerpicking','ukulele fingerpicking beginners']],
  songs:[['Riptide – Vance Joy','basic'],['I’m Yours – Jason Mraz','basic'],['Count On Me – Bruno Mars','basic'],['Somewhere Over the Rainbow – Israel Kamakawiwo’ole','basic'],['Can’t Help Falling in Love – Elvis Presley','basic'],['Hey Soul Sister – Train','inter'],['Ho Hey – The Lumineers','inter'],['Let It Be (chord melody)','inter'],['While My Guitar Gently Weeps – Jake Shimabukuro','adv']]},
+
+{id:'violin',name:'Violin',icon:'🎻',sound:'violin',color:'#ec4899',family:'Strings (bowed)',
+ desc:'Expressive and singing — no frets, so your ear guides your fingers. The same skills apply to viola and cello.',
+ strings:[55,62,69,76],fretless:true,
+ tuning:{strings:[['G (G3)',55],['D (D4)',62],['A (A4)',69],['E (E5)',76]],alts:[['Viola (C G D A)','C3 G3 D4 A4'],['Cello (C G D A)','C2 G2 D3 A3'],['Fiddle "cross" tuning AEAE','A3 E4 A4 E5']],
+  html:`<p>The violin's strings are tuned in <b>perfect 5ths</b>: <b>G D A E</b> (lowest to highest). Viola is C G D A; cello is C G D A an octave below viola.</p>
+  <ol><li><b>Tune the A first</b> to a reference (button below, or the oboe in an orchestra).</li><li>Tune D, then G, then E, each by playing it <b>together with the A</b> (double-stop) and listening for a pure, ringing perfect 5th — no "wah-wah" beats.</li></ol>
+  <ul><li><b>Fine tuners</b> (small screws on the tailpiece) for small adjustments.</li><li><b>Pegs</b> for big ones: turn while <b>pushing the peg in</b> towards the scroll so it doesn't slip. Go slowly — strings snap!</li><li>Check the <b>bridge</b> after tuning: it should stand straight. Tuning pulls it forward; gently ease it back upright.</li><li>Use the <a href="#/tools/tuner">Tuner</a> while learning, but train your ear with double-stops.</li></ul>`},
