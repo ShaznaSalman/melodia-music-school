@@ -144,3 +144,10 @@ const INSTRUMENTS=[
   html:`<p>The violin's strings are tuned in <b>perfect 5ths</b>: <b>G D A E</b> (lowest to highest). Viola is C G D A; cello is C G D A an octave below viola.</p>
   <ol><li><b>Tune the A first</b> to a reference (button below, or the oboe in an orchestra).</li><li>Tune D, then G, then E, each by playing it <b>together with the A</b> (double-stop) and listening for a pure, ringing perfect 5th — no "wah-wah" beats.</li></ol>
   <ul><li><b>Fine tuners</b> (small screws on the tailpiece) for small adjustments.</li><li><b>Pegs</b> for big ones: turn while <b>pushing the peg in</b> towards the scroll so it doesn't slip. Go slowly — strings snap!</li><li>Check the <b>bridge</b> after tuning: it should stand straight. Tuning pulls it forward; gently ease it back upright.</li><li>Use the <a href="#/tools/tuner">Tuner</a> while learning, but train your ear with double-stops.</li></ul>`},
+ levels:{
+  basic:[{t:'Holding violin & bow',d:'Violin rests on your left collarbone, jaw on the chin rest, scroll pointing slightly left. Bow hold: bent thumb opposite middle finger, pinky curved on top of the stick.'},
+   {t:'Open strings & straight bowing',d:'Bow halfway between the bridge and fingerboard, parallel to the bridge. Long, even whole bows on each open string — use a mirror.'},
+   {t:'First finger patterns',d:'On the A string: 1st finger = B, 2nd = C♯ (high 2), 3rd = D. Use finger tapes at first. Play the D major scale on D and A strings.'},
+   {t:'Simple tunes',d:'"Twinkle Twinkle" (Suzuki Book 1), "Ode to Joy", "Mary Had a Little Lamb" in D major.'},
+   {t:'Rhythm bowing',d:'Short détaché strokes in the middle of the bow; rhythms like "Pepperoni Pizza".'}],
+  inter:[{t:'Shifting to 3rd position',d:'Slide the whole hand lightly; arrive with the guide finger. Practise slow glissandos to train distances.'},
