@@ -160,3 +160,11 @@ const INSTRUMENTS=[
    {t:'Concert repertoire',d:'Bach Partitas, Mozart concertos, Bruch, Mendelssohn; fiddle styles (Irish, bluegrass) or modern electric violin.'}]},
  tips:['Practise with a drone to train intonation.','Rosin the bow lightly a few times a week.','Loosen the bow hair after every session.','Short daily practice is crucial — muscle memory for pitch takes repetition.','Record yourself — intonation errors are easier to hear on playback.'],
  mistakes:['Tight bow hold and raised shoulders','Bowing crooked (not parallel to the bridge)','Collapsing the left wrist against the neck','Squeezing the violin with the jaw'],
+ routine:[[5,'Open-string long bows'],[5,'Scales with drone'],[5,'Technique (vibrato, shifting, bow strokes)'],[12,'Repertoire'],[3,'Play something you love']],
+ yt:[['Violin first lesson','violin first lesson absolute beginner'],['How to tune a violin','how to tune a violin pegs fine tuners'],['Violin bow hold','violin bow hold tutorial'],['Violin vibrato lesson','violin vibrato lesson'],['Violin intonation tips','violin intonation drone practice']],
+ songs:[['Twinkle Twinkle Variations (Suzuki)','basic'],['Ode to Joy','basic'],['Minuet in G – Bach/Petzold','basic'],['Ashokan Farewell – Jay Ungar','inter'],['Canon in D – Pachelbel','inter'],['Crystallize – Lindsey Stirling','inter'],['Méditation from Thaïs – Massenet','adv'],['Czardas – Monti','adv'],['The Devil Went Down to Georgia (fiddle)','adv']]},
+
+{id:'drums',name:'Drums & Percussion',icon:'🥁',sound:'piano',color:'#06b6d4',family:'Percussion',
+ desc:'The heartbeat of the band — timing, groove and dynamics. Learn on a kit, practice pad, or even pillows!',
+ drums:true,
+ tuning:{strings:[['Floor tom (≈G2)',43],['Low rack tom (≈C3)',48],['High rack tom (≈E3)',52],['Snare (≈A3)',57]],
