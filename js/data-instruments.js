@@ -171,3 +171,14 @@ const INSTRUMENTS=[
   html:`<p>Drums are tuned by adjusting <b>tension rods</b> around each head. A well-tuned kit sounds musical and much more professional.</p>
   <ol><li><b>Finger-tight first:</b> tighten each rod by hand until it just touches the hoop.</li><li><b>Star pattern:</b> tighten in a criss-cross pattern (like wheel nuts), half or quarter turns at a time, so the head stays even.</li><li><b>Even the pitch:</b> tap lightly about 2–3 cm in front of each rod; adjust each rod until every spot sounds the same pitch.</li><li><b>Seat the head:</b> press firmly on the centre of a new head, then re-tune.</li><li><b>Resonant (bottom) head</b>: same pitch or slightly higher than the batter (top) head for longer sustain; lower for a pitch "drop".</li></ol>
   <h3>Typical settings</h3><ul><li><b>Kick:</b> low, just past wrinkle-free; a pillow inside controls boom.</li><li><b>Snare:</b> medium-high and crisp; adjust the snare wires (strainer) until tight but not choked.</li><li><b>Toms:</b> tune them in intervals — e.g. a 4th or 3rd apart (try the reference notes below).</li><li><b>Jazz:</b> tune higher and more open. <b>Rock:</b> lower and punchier.</li><li>Use gel pads or O-rings to control overtones instead of over-tightening.</li></ul>`},
+ levels:{
+  basic:[{t:'Grip & stroke',d:'Matched grip: hold sticks a third of the way up, fulcrum between thumb and index finger. Let the stick rebound — don’t bury it into the head.'},
+   {t:'Counting & the metronome',d:'Count "1 & 2 & 3 & 4 &" out loud. Play quarter notes then eighth notes on a pad with the metronome.'},
+   {t:'Your first rock beat',d:'Hi-hat 8th notes, kick on 1 and 3, snare on 2 and 4. Build it limb by limb; use the Drum Machine preset "Basic rock".'},
+   {t:'Rudiments',d:'Single stroke roll, double stroke roll and paradiddle — see the rudiments list below.'},
+   {t:'Simple fills',d:'4 sixteenth notes on the snare, then on the toms, then end with a crash on beat 1.'}],
+  inter:[{t:'Kick variations & syncopation',d:'Add kick drums on the "&" of beats; 16th-note hi-hats.'},
+   {t:'Dynamics & ghost notes',d:'Very quiet snare notes between backbeats — the secret to funk grooves.'},
+   {t:'Shuffle & swing',d:'Triplet-based grooves: blues shuffle, jazz ride pattern "ding, ding-a-ding".'},
+   {t:'Reading drum notation',d:'Each line/space = a drum; x-noteheads = cymbals.'},
+   {t:'Playing with songs',d:'Play along to recordings; learn song structures and fills that set up sections.'}],
