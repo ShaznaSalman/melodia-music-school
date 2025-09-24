@@ -190,3 +190,11 @@ const INSTRUMENTS=[
  mistakes:['Gripping too tight','Rushing fills','Hitting cymbals too hard (they crack)','Ignoring the hi-hat foot'],
  routine:[[5,'Rudiments on a pad'],[5,'Groove with metronome'],[10,'Songs / play-along'],[5,'Fills & transitions'],[5,'Independence or reading']],
  yt:[['Drum lesson 1 — beginners','first drum lesson beginners rock beat'],['How to tune drums','how to tune drums beginners'],['Drum rudiments for beginners','essential drum rudiments beginners'],['Ghost notes drums','ghost notes drum lesson'],['Shuffle beat lesson','shuffle drum beat lesson']],
+ songs:[['We Will Rock You – Queen','basic'],['Back in Black – AC/DC','basic'],['Seven Nation Army – The White Stripes','basic'],['Billie Jean – Michael Jackson','basic'],['Smells Like Teen Spirit – Nirvana','inter'],['Come Together – The Beatles','inter'],['When the Levee Breaks – Led Zeppelin','inter'],['Rosanna (half-time shuffle) – Toto','adv'],['Tom Sawyer – Rush','adv'],['Take Five (5/4) – Dave Brubeck','adv']]},
+
+{id:'voice',name:'Singing & Voice',icon:'🎤',sound:'piano',color:'#a855f7',family:'Voice',
+ desc:'The instrument you always carry. Breath support, pitch accuracy and healthy technique.',
+ voice:true,
+ tuning:{strings:[['C4 reference',60],['A3 reference',57],['G3 reference',55]],
+  html:`<p>For singers, "tuning" means <b>pitch accuracy</b> — hearing a note and matching it exactly. Almost everyone can learn to sing in tune; it's a skill, not a gift.</p>
+  <ul><li>Use <b>Pitch Match</b> (below) — it listens through your microphone and shows if you're sharp or flat.</li><li>Play a note, <b>hum it first</b>, then sing on "ah". Humming helps you feel the pitch.</li><li>Singing <b>flat</b> is usually from low energy or poor breath support — lift the soft palate and support the breath.</li><li>Singing <b>sharp</b> often comes from tension — relax the jaw and neck.</li><li>Practise with a <b>drone</b>: hold the tonic on the piano and sing scales over it.</li><li>Record yourself and compare to the reference.</li></ul>`},
