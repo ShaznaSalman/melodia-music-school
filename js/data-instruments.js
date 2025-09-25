@@ -198,3 +198,11 @@ const INSTRUMENTS=[
  tuning:{strings:[['C4 reference',60],['A3 reference',57],['G3 reference',55]],
   html:`<p>For singers, "tuning" means <b>pitch accuracy</b> — hearing a note and matching it exactly. Almost everyone can learn to sing in tune; it's a skill, not a gift.</p>
   <ul><li>Use <b>Pitch Match</b> (below) — it listens through your microphone and shows if you're sharp or flat.</li><li>Play a note, <b>hum it first</b>, then sing on "ah". Humming helps you feel the pitch.</li><li>Singing <b>flat</b> is usually from low energy or poor breath support — lift the soft palate and support the breath.</li><li>Singing <b>sharp</b> often comes from tension — relax the jaw and neck.</li><li>Practise with a <b>drone</b>: hold the tonic on the piano and sing scales over it.</li><li>Record yourself and compare to the reference.</li></ul>`},
+ levels:{
+  basic:[{t:'Posture',d:'Stand tall, feet hip-width, knees soft, shoulders relaxed and down, head balanced (not pushed forward).'},
+   {t:'Breathing',d:'Breathe low into your belly and ribs (diaphragmatic breathing) — shoulders don’t rise. Exercise: inhale 4 counts, hiss out "sss" for 8, then 12, then 16 counts.'},
+   {t:'Warm-ups',d:'Lip trills (brrr), humming, sirens (slide low → high → low). Use the warm-up player below.'},
+   {t:'Pitch matching',d:'Match single notes with the Pitch Match tool. Then 3-note patterns.'},
+   {t:'Find your range',d:'Sing down to your lowest comfortable note and up to your highest. Compare with the voice-type table.'}],
+  inter:[{t:'Registers & the "break"',d:'Chest voice (low), head voice (high), and mix in between. Smooth the break with sirens and "ng" slides.'},
+   {t:'Vowels & resonance',d:'Pure, tall vowels (ah, eh, ee, oh, oo). Lift the soft palate as if starting a yawn.'},
