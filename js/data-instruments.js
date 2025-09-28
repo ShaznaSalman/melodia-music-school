@@ -215,3 +215,11 @@ const INSTRUMENTS=[
    {t:'Performance',d:'Mic technique, storytelling, stage presence and managing nerves.'}]},
  tips:['Hydrate — drink water through the day (it takes hours to reach your vocal folds).','Warm up every time; cool down with gentle humming.','Rest your voice if it feels hoarse; never sing through pain.','Avoid shouting and whispering — both strain the voice.','Sleep matters for your voice.'],
  mistakes:['Breathing high into the shoulders','Pushing louder to reach high notes','Singing without warming up','Tense jaw, tongue or neck'],
+ routine:[[5,'Breathing exercises'],[5,'Warm-ups: lip trills, sirens, 5-note scales'],[5,'Pitch matching / ear training'],[12,'Song practice'],[3,'Cool-down humming']],
+ yt:[['Singing lessons for beginners','singing lesson for beginners breathing posture'],['Vocal warm up routine','10 minute vocal warm up'],['How to sing in tune','how to sing in tune pitch'],['Mixed voice exercises','mixed voice singing exercises'],['Find your vocal range','how to find your vocal range']],
+ songs:[['Happy Birthday','basic'],['Amazing Grace','basic'],['Let It Be – The Beatles','basic'],['Stand By Me – Ben E. King','basic'],['Hallelujah – Leonard Cohen','inter'],['Perfect – Ed Sheeran','inter'],['Someone Like You – Adele','inter'],['Hello – Adele','adv'],['Bohemian Rhapsody – Queen','adv'],['Shallow – Lady Gaga & Bradley Cooper','adv']]},
+
+{id:'flute',name:'Flute & Wind',icon:'🪈',sound:'flute',color:'#22d3ee',family:'Woodwind',
+ desc:'Bright, agile and lyrical. Breath control and embouchure are the keys — the same principles help with recorder, clarinet and sax.',
+ tuning:{strings:[['A4 (440)',69],['B♭4 (band tuning)',70],['F4',65]],
+  html:`<p>A flute is tuned by moving the <b>headjoint</b>:</p><ul><li><b>Pull it out</b> slightly → pitch goes <b>flatter</b> (lower).</li><li><b>Push it in</b> → pitch goes <b>sharper</b> (higher).</li></ul>
