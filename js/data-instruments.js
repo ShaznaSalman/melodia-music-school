@@ -223,3 +223,9 @@ const INSTRUMENTS=[
  desc:'Bright, agile and lyrical. Breath control and embouchure are the keys — the same principles help with recorder, clarinet and sax.',
  tuning:{strings:[['A4 (440)',69],['B♭4 (band tuning)',70],['F4',65]],
   html:`<p>A flute is tuned by moving the <b>headjoint</b>:</p><ul><li><b>Pull it out</b> slightly → pitch goes <b>flatter</b> (lower).</li><li><b>Push it in</b> → pitch goes <b>sharper</b> (higher).</li></ul>
+  <ol><li><b>Warm up first</b> (2–3 minutes). Wind instruments go sharper as they warm up.</li><li>Play a steady, medium-loud <b>A4</b> (orchestra) or <b>B♭4</b> (band) into the <a href="#/tools/tuner">Tuner</a>.</li><li>Adjust the headjoint a few millimetres at a time.</li><li>Check a low note and a high note too.</li></ol>
+  <ul><li>Your <b>embouchure</b> changes pitch: rolling the flute in or blowing more downward makes it flatter; rolling out makes it sharper.</li><li>Playing <b>loud</b> tends to go sharp; <b>soft</b> tends to go flat — compensate with air direction.</li><li>Cold rooms make wind instruments flat.</li><li>Clarinet/sax: tune by moving the barrel / mouthpiece.</li></ul>`},
+ levels:{
+  basic:[{t:'Headjoint only',d:'Start with just the headjoint. Cover the hole halfway with your lower lip, make a small "pooh" opening, and blow across like on a bottle.'},
+   {t:'Assembly & holding',d:'Twist (don’t push) joints together. Flute rests on the base of the left index finger, right thumb under, chin rest against the chin.'},
+   {t:'First notes: B, A, G',d:'Left hand only. Then add C and D. Play long tones — 4 slow beats each.'},
