@@ -240,3 +240,7 @@ const INSTRUMENTS=[
    {t:'Repertoire',d:'Bach sonatas, Mozart concertos, Debussy "Syrinx", Poulenc sonata.'}]},
  tips:['Long tones every day are the secret to a beautiful sound.','Swab the flute after playing.','Relax shoulders and keep fingers close to the keys.','Practise breathing exercises away from the instrument too.'],
  mistakes:['Blowing too hard','Lip opening too big (airy tone)','Tense throat','Not warming up before tuning'],
+ routine:[[5,'Long tones'],[5,'Scales & articulation'],[5,'Technical study'],[12,'Repertoire'],[3,'Free play']],
+ yt:[['Flute first lesson','flute first lesson beginners embouchure'],['How to tune a flute','how to tune a flute headjoint'],['Flute long tones','flute long tone exercises'],['Flute fingering chart beginners','flute fingering chart beginners notes']],
+ songs:[['Ode to Joy','basic'],['Amazing Grace','basic'],['Greensleeves','basic'],['Danny Boy','inter'],['Hedwig’s Theme','inter'],['My Heart Will Go On','inter'],['Syrinx – Debussy','adv'],['Badinerie – J.S. Bach','adv'],['Concertino – Chaminade','adv']]}
+];
