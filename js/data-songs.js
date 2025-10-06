@@ -22,3 +22,11 @@ const MELODIES=[
  {name:'Minuet in G',lvl:'inter',tempo:120,info:'Christian Petzold (Bach Notebook)',n:'D5 G4:.5 A4:.5 B4:.5 C5:.5 D5 G4 G4 E5 C5:.5 D5:.5 E5:.5 F#5:.5 G5 G4 G4 C5 D5:.5 C5:.5 B4:.5 A4:.5 B4 C5:.5 B4:.5 A4:.5 G4:.5 F#4 G4:.5 A4:.5 B4:.5 G4:.5 A4:3'},
  {name:'Canon in D (theme)',lvl:'inter',tempo:90,info:'Johann Pachelbel',n:'F#5:2 E5:2 D5:2 C#5:2 B4:2 A4:2 B4:2 C#5:2 D5:2 C#5:2 B4:2 A4:2 G4:2 F#4:2 G4:2 E4:2'},
  {name:'Morning Mood',lvl:'inter',tempo:110,info:'Edvard Grieg, Peer Gynt (simplified, in C)',n:'G4 E4 D4 C4 D4 E4 G4 E4 D4 C4 D4:.5 E4:.5 D4:.5 E4:.5 G4 E4 G4 A4 E4 A4 G4 E4 D4 C4:3'},
+ {name:'Swan Lake (theme)',lvl:'adv',tempo:90,info:'Tchaikovsky · B minor',n:'F#5:3 B4:.5 C#5:.5 D5:.5 E5:.5 F#5:1.5 D5:.5 F#5:1.5 D5:.5 F#5:1.5 B4:.5 D5:.5 B4:.5 G4:.5 D5:.5 B4:3'},
+ {name:'Für Elise (opening)',lvl:'adv',tempo:100,info:'Beethoven · both hands’ notes in one line',n:'E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1 r:.5 C4:.5 E4:.5 A4:.5 B4:1 r:.5 E4:.5 G#4:.5 B4:.5 C5:1 r:.5 E4:.5 E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1 r:.5 C4:.5 E4:.5 A4:.5 B4:1 r:.5 E4:.5 C5:.5 B4:.5 A4:2'},
+ {name:'In the Hall of the Mountain King',lvl:'adv',tempo:120,info:'Grieg · chromatic',n:'A4:.5 B4:.5 C5:.5 D5:.5 E5:.5 C5:.5 E5:1 D#5:.5 B4:.5 D#5:1 D5:.5 A#4:.5 D5:1 A4:.5 B4:.5 C5:.5 D5:.5 E5:.5 C5:.5 E5:.5 A5:.5 G5:.5 E5:.5 C5:.5 E5:.5 G5:2'},
+ {name:'Chromatic Scale (full)',lvl:'adv',tempo:110,info:'Finger technique',n:'C4:.5 C#4:.5 D4:.5 D#4:.5 E4:.5 F4:.5 F#4:.5 G4:.5 G#4:.5 A4:.5 A#4:.5 B4:.5 C5:.5 C#5:.5 D5:.5 D#5:.5 E5:.5 F5:.5 F#5:.5 G5:.5 G#5:.5 A5:.5 A#5:.5 B5:.5 C6:2'}
+];
+
+const PLAYALONGS=[
+ {name:'Pop "Axis" — I V vi IV',key:'C',bpm:90,beats:4,bars:['C','G','Am','F','C','G','Am','F'],note:'Used in hundreds of hit songs. Great first strumming practice.'},
