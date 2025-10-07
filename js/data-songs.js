@@ -30,3 +30,10 @@ const MELODIES=[
 
 const PLAYALONGS=[
  {name:'Pop "Axis" — I V vi IV',key:'C',bpm:90,beats:4,bars:['C','G','Am','F','C','G','Am','F'],note:'Used in hundreds of hit songs. Great first strumming practice.'},
+ {name:'Emotional — vi IV I V',key:'C',bpm:80,beats:4,bars:['Am','F','C','G','Am','F','C','G'],note:'The same chords as the Axis, starting on Am.'},
+ {name:'50s Doo-wop — I vi IV V',key:'C',bpm:100,beats:4,bars:['C','Am','F','G','C','Am','F','G']},
+ {name:'Folk in G',key:'G',bpm:100,beats:4,bars:['G','C','G','D','G','C','D','G'],note:'Classic campfire progression with three easy chords.'},
+ {name:'Amazing Grace (trad.)',key:'G',bpm:100,beats:3,bars:['G','G','C','G','G','G','D','D','G','G','C','G','G','D','G','G'],note:'3/4 waltz time — strum D-DUDU.'},
+ {name:'House of the Rising Sun (trad.)',key:'Am',bpm:110,beats:3,bars:['Am','C','D','F','Am','C','E','E','Am','C','D','F','Am','E','Am','E'],note:'Traditional folk song. Try fingerpicking arpeggios.'},
+ {name:'12-bar Blues in A',key:'A',bpm:110,beats:4,bars:['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'],note:'Improvise over it with the A minor pentatonic or A blues scale.'},
+ {name:'Canon progression in D',key:'D',bpm:80,beats:4,bars:['D','A','Bm','F#m','G','D','G','A'],note:'Pachelbel’s Canon — and countless pop songs since.'},
