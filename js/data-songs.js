@@ -37,3 +37,17 @@ const PLAYALONGS=[
  {name:'House of the Rising Sun (trad.)',key:'Am',bpm:110,beats:3,bars:['Am','C','D','F','Am','C','E','E','Am','C','D','F','Am','E','Am','E'],note:'Traditional folk song. Try fingerpicking arpeggios.'},
  {name:'12-bar Blues in A',key:'A',bpm:110,beats:4,bars:['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'],note:'Improvise over it with the A minor pentatonic or A blues scale.'},
  {name:'Canon progression in D',key:'D',bpm:80,beats:4,bars:['D','A','Bm','F#m','G','D','G','A'],note:'Pachelbel’s Canon — and countless pop songs since.'},
+ {name:'Andalusian cadence',key:'Am',bpm:100,beats:4,bars:['Am','G','F','E','Am','G','F','E'],note:'Flamenco & rock flavour. Solo with A harmonic minor or Phrygian dominant on E.'},
+ {name:'Rock I–♭VII–IV',key:'A',bpm:120,beats:4,bars:['A','G','D','A','A','G','D','A'],note:'Mixolydian rock sound.'},
+ {name:'Jazz ii–V–I in C',key:'C',bpm:110,beats:4,bars:['Dm7','G7','Cmaj7','Cmaj7','Dm7','G7','Cmaj7','Am7'],note:'Target the 3rds and 7ths (guide tones).'},
+ {name:'Dorian vamp (A Dorian)',key:'Am',bpm:95,beats:4,bars:['Am7','D','Am7','D','Am7','D','Am7','D'],note:'Funky minor groove — solo with A Dorian.'},
+ {name:'Ukulele classic C–Am–F–G',key:'C',bpm:110,beats:4,bars:['C','Am','F','G','C','Am','F','G'],note:'Island strum: D-DU-UDU.'}
+];
+
+/* chord-name → piano voicing (root in bass + close voicing) */
+function chordToMidis(name){
+  const m=/^([A-G][b#]?)(.*)$/.exec(name);if(!m)return[];const root=toMidi(m[1]+'4')%12,q=CHORDS[m[2]]?m[2]:'';
+  const r4=60+root-(root>=6?12:0);return[36+root+12-12+(root<4?12:0),...CHORDS[q].iv.filter(i=>i<12).map(i=>r4+i)];
+}
+function chordVoicing(name,inst){
+  if((inst==='guitar')&&GUITAR_CHORDS[name])return chordMidis(GUITAR_CHORDS[name],[40,45,50,55,59,64]);
