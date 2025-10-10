@@ -51,3 +51,6 @@ function chordToMidis(name){
 }
 function chordVoicing(name,inst){
   if((inst==='guitar')&&GUITAR_CHORDS[name])return chordMidis(GUITAR_CHORDS[name],[40,45,50,55,59,64]);
+  if(inst==='ukulele'&&UKE_CHORDS[name])return chordMidis(UKE_CHORDS[name],[67,60,64,69]);
+  return chordToMidis(name);
+}
