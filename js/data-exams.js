@@ -9,3 +9,11 @@ LESSONS.push(
 {id:'g5-review',level:'pro',icon:'🎓',title:'Grade 5 Survival Guide',sum:'Everything Grades 1–5 test, on one page — the gateway to the advanced grades.',
 body:`<p>Grade 5 theory is the gateway exam: many boards require it before Grades 6–8 practical exams. It contains everything from Grades 1–4 plus a few new topics. Here is the whole syllabus in one place.</p>
 <h3>Keys, scales & clefs</h3><ul><li>All major and minor keys up to <b>7 sharps or flats</b>, in <b>treble, bass, alto and tenor</b> clefs.</li><li>Harmonic and melodic minor scales (melodic: raise 6 and 7 going up, lower them coming down).</li><li>Chromatic scales: no letter name used more than twice in a row, and none skipped.</li></ul>
+<p>${ps('Melodic minor (A)','A3:.5 B3:.5 C4:.5 D4:.5 E4:.5 F#4:.5 G#4:.5 A4:1 G4:.5 F4:.5 E4:.5 D4:.5 C4:.5 B3:.5 A3:1',140)} ${ps('Chromatic scale','C4:.25 C#4:.25 D4:.25 D#4:.25 E4:.25 F4:.25 F#4:.25 G4:.25 G#4:.25 A4:.25 A#4:.25 B4:.25 C5:1',120)}</p>
+<h3>Intervals — including compound</h3><p>Any two notes: name the <b>number</b> (count letter names) then the <b>quality</b> (perfect / major / minor / augmented / diminished). Beyond an octave they are <b>compound</b>: a major 10th = a compound major 3rd.</p>
+<p>${pc('Major 10th (compound major 3rd)','C4 E5')} ${pc('Augmented 4th','F4 B4')} ${pc('Diminished 5th','B3 F4')}</p>
+<h3>Chords & cadences</h3><p>Chords I, II, IV and V in <b>root position (a)</b>, <b>first inversion (b)</b> and <b>second inversion (c)</b>. Cadences:</p>
+<table><tr><th>Cadence</th><th>Chords</th><th>Hear it</th></tr>
+<tr><td>Perfect</td><td>V – I</td><td>${pp('Play','G2 B3 D4 G4|C3 C4 E4 G4',80)}</td></tr>
+<tr><td>Imperfect</td><td>any – V</td><td>${pp('Play','C3 C4 E4 G4|G2 B3 D4 G4',80)}</td></tr>
+<tr><td>Plagal</td><td>IV – I</td><td>${pp('Play','F2 C4 F4 A4|C3 C4 E4 G4',80)}</td></tr>
