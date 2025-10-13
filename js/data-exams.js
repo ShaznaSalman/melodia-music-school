@@ -17,3 +17,9 @@ body:`<p>Grade 5 theory is the gateway exam: many boards require it before Grade
 <tr><td>Perfect</td><td>V – I</td><td>${pp('Play','G2 B3 D4 G4|C3 C4 E4 G4',80)}</td></tr>
 <tr><td>Imperfect</td><td>any – V</td><td>${pp('Play','C3 C4 E4 G4|G2 B3 D4 G4',80)}</td></tr>
 <tr><td>Plagal</td><td>IV – I</td><td>${pp('Play','F2 C4 F4 A4|C3 C4 E4 G4',80)}</td></tr>
+<tr><td>Interrupted</td><td>V – VI</td><td>${pp('Play','G2 B3 D4 G4|A2 C4 E4 A4',80)}</td></tr></table>
+<h3>Transposition</h3><ul><li>Up or down an octave, or into another clef at the same pitch.</li><li>For transposing instruments: <b>B♭ clarinet & trumpet</b> are written a major 2nd higher than they sound, <b>A clarinet</b> a minor 3rd higher, <b>horn in F</b> a perfect 5th higher, <b>E♭ alto sax</b> a major 6th higher.</li><li>Always change the key signature too.</li></ul>
+<h3>Rhythm</h3><p>Irregular time signatures (5/4, 7/8, 5/8), duplets, triplets and quintuplets, double-dotted notes, and grouping notes and rests correctly so the beats are visible.</p>
+<h3>Terms, signs & instruments</h3><p>Italian, French and German performance directions, ornaments (trill, turn, mordents, acciaccatura, appoggiatura), the orchestral families, clefs and ranges, and the difference between <b>open score</b> (one stave per part) and <b>short score</b> (SATB on two staves).</p>
+<div class="tip">💡 Graded theory exams are usually marked out of 100: <b>66 to pass, 80 for merit, 90 for distinction</b>. Practise with the papers in <a href="#/exams">🎓 Exams</a>.</div>`,
+quiz:[{q:'A major 10th is the same as…',o:['a compound major 3rd','a compound minor 3rd','a major 6th'],a:0},
