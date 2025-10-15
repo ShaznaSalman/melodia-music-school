@@ -23,3 +23,13 @@ body:`<p>Grade 5 theory is the gateway exam: many boards require it before Grade
 <h3>Terms, signs & instruments</h3><p>Italian, French and German performance directions, ornaments (trill, turn, mordents, acciaccatura, appoggiatura), the orchestral families, clefs and ranges, and the difference between <b>open score</b> (one stave per part) and <b>short score</b> (SATB on two staves).</p>
 <div class="tip">💡 Graded theory exams are usually marked out of 100: <b>66 to pass, 80 for merit, 90 for distinction</b>. Practise with the papers in <a href="#/exams">🎓 Exams</a>.</div>`,
 quiz:[{q:'A major 10th is the same as…',o:['a compound major 3rd','a compound minor 3rd','a major 6th'],a:0},
+ {q:'A B♭ clarinet plays a written D. Which note sounds?',o:['C','E','B♭'],a:0,ex:'B♭ instruments sound a major 2nd lower than written.'},
+ {q:'Which cadence is V – VI?',o:['Perfect','Plagal','Interrupted'],a:2},
+ {q:'In which clef is middle C on the 4th line up?',o:['Alto','Tenor','Bass'],a:1}],
+yt:[['Grade 5 theory complete revision','grade 5 music theory complete revision'],['Alto and tenor clef explained','alto and tenor clef explained']]},
+
+{id:'g-satb',level:'pro',icon:'🎼',title:'Four-Part Writing: Ranges, Spacing & Doubling',sum:'How SATB harmony is laid out on two staves — the foundation of Grades 6–8.',
+body:`<p>From Grade 6 you write harmony in four parts: <b>Soprano, Alto, Tenor, Bass</b>. In short score, soprano (stems up) and alto (stems down) share the treble stave; tenor (up) and bass (down) share the bass stave.</p>
+<h3>1. Ranges</h3><table><tr><th>Voice</th><th>Comfortable range</th><th>Hear it</th></tr>
+<tr><td>Soprano</td><td>C4 – G5 (A5 at most)</td><td>${ps('Play','C4:.5 E4:.5 G4:.5 C5:.5 E5:.5 G5:1',150)}</td></tr>
+<tr><td>Alto</td><td>G3 – C5 (D5 at most)</td><td>${ps('Play','G3:.5 C4:.5 E4:.5 G4:.5 C5:1',150)}</td></tr>
