@@ -33,3 +33,9 @@ body:`<p>From Grade 6 you write harmony in four parts: <b>Soprano, Alto, Tenor, 
 <h3>1. Ranges</h3><table><tr><th>Voice</th><th>Comfortable range</th><th>Hear it</th></tr>
 <tr><td>Soprano</td><td>C4 – G5 (A5 at most)</td><td>${ps('Play','C4:.5 E4:.5 G4:.5 C5:.5 E5:.5 G5:1',150)}</td></tr>
 <tr><td>Alto</td><td>G3 – C5 (D5 at most)</td><td>${ps('Play','G3:.5 C4:.5 E4:.5 G4:.5 C5:1',150)}</td></tr>
+<tr><td>Tenor</td><td>C3 – G4</td><td>${ps('Play','C3:.5 E3:.5 G3:.5 C4:.5 E4:.5 G4:1',150)}</td></tr>
+<tr><td>Bass</td><td>E2 – C4</td><td>${ps('Play','E2:.5 G2:.5 C3:.5 E3:.5 G3:.5 C4:1',150)}</td></tr></table>
+<h3>2. Spacing & order</h3><ul><li>No more than an <b>octave</b> between soprano–alto and alto–tenor. Tenor–bass may be wider.</li><li>Keep the voices in order — the alto never goes above the soprano, the tenor never above the alto (<b>crossing</b>).</li></ul>
+<p>${pc('Good spacing','C3 G3 E4 C5')} ${pc('Gap too wide between alto and tenor','C3 E3 G4 C5')}</p>
+<h3>3. Doubling (four voices, three notes)</h3><ul><li><b>Root position</b>: double the root (best) or the 5th. Avoid doubling the 3rd of a major chord.</li><li><b>Never double the leading note</b> — it wants to rise to the tonic, and two voices rising together make octaves.</li><li><b>First inversion</b>: double any note except the leading note; doubling the soprano note often works.</li><li><b>Second inversion</b>: double the bass (the 5th).</li><li>You may leave out the 5th (triple the root) — never leave out the 3rd.</li></ul>
+<h3>4. A working method</h3><ol><li>Write the bass, then the soprano.</li><li>Fill alto and tenor with the nearest chord notes.</li><li>Keep common notes in the same voice, and move the other voices by step where you can.</li><li>Check every chord vertically (notes, doubling, spacing) and every voice horizontally (leaps, parallels).</li></ol>
