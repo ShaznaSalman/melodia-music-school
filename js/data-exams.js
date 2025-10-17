@@ -39,3 +39,12 @@ body:`<p>From Grade 6 you write harmony in four parts: <b>Soprano, Alto, Tenor, 
 <p>${pc('Good spacing','C3 G3 E4 C5')} ${pc('Gap too wide between alto and tenor','C3 E3 G4 C5')}</p>
 <h3>3. Doubling (four voices, three notes)</h3><ul><li><b>Root position</b>: double the root (best) or the 5th. Avoid doubling the 3rd of a major chord.</li><li><b>Never double the leading note</b> — it wants to rise to the tonic, and two voices rising together make octaves.</li><li><b>First inversion</b>: double any note except the leading note; doubling the soprano note often works.</li><li><b>Second inversion</b>: double the bass (the 5th).</li><li>You may leave out the 5th (triple the root) — never leave out the 3rd.</li></ul>
 <h3>4. A working method</h3><ol><li>Write the bass, then the soprano.</li><li>Fill alto and tenor with the nearest chord notes.</li><li>Keep common notes in the same voice, and move the other voices by step where you can.</li><li>Check every chord vertically (notes, doubling, spacing) and every voice horizontally (leaps, parallels).</li></ol>
+<div class="tip">💡 Try it in the <a href="#/exams/harmony">Harmony Workshop</a> — it checks your parts as you go.</div>`,
+quiz:[{q:'The alto and tenor should be no more than ___ apart.',o:['an octave','a 5th','two octaves'],a:0},
+ {q:'In a root-position major chord, the best note to double is usually…',o:['the root','the 3rd','the leading note'],a:0},
+ {q:'Which note must never be doubled?',o:['The leading note','The root of chord I','The 5th'],a:0}],
+yt:[['SATB part writing basics','SATB four part harmony basics'],['Doubling rules in four-part harmony','doubling rules four part harmony']]},
+
+{id:'g-errors',level:'pro',icon:'🚫',title:'Part-Writing Errors Examiners Look For',sum:'Consecutive 5ths and octaves, hidden octaves, augmented 2nds, unresolved notes.',
+body:`<p>Most marks lost in harmony come from a handful of classic errors. Learn to spot them in your own work.</p>
+<h3>Consecutive (parallel) 5ths and octaves</h3><p>Two voices a perfect 5th (or octave) apart that both move to another perfect 5th (or octave). The voices lose independence and the sound becomes hollow.</p>
