@@ -48,3 +48,8 @@ yt:[['SATB part writing basics','SATB four part harmony basics'],['Doubling rule
 {id:'g-errors',level:'pro',icon:'🚫',title:'Part-Writing Errors Examiners Look For',sum:'Consecutive 5ths and octaves, hidden octaves, augmented 2nds, unresolved notes.',
 body:`<p>Most marks lost in harmony come from a handful of classic errors. Learn to spot them in your own work.</p>
 <h3>Consecutive (parallel) 5ths and octaves</h3><p>Two voices a perfect 5th (or octave) apart that both move to another perfect 5th (or octave). The voices lose independence and the sound becomes hollow.</p>
+<p>${pp('Consecutive 5ths & octaves (all voices move up together)','C3 G3 E4 C5|D3 A3 F4 D5',70)} ${pp('Fixed: contrary motion','C3 G3 E4 C5|D3 F3 F4 A4',70)}</p>
+<h3>Hidden (exposed) octaves and 5ths</h3><p>Soprano and bass move in the <b>same direction</b> onto an octave or 5th, with the soprano <b>leaping</b>. Allowed if the soprano moves by step.</p>
+<h3>The augmented 2nd</h3><p>In minor keys, the 6th to raised 7th (e.g. A♭ to B♮ in C minor) is an augmented 2nd — awkward to sing. Avoid it in any voice.</p><p>${ps('Augmented 2nd (avoid)','Ab4 B4:2',90)}</p>
+<h3>Notes that must resolve</h3><ul><li><b>Leading note</b> in the soprano rises to the tonic at a cadence.</li><li>The <b>7th of a seventh chord</b> falls by step.</li><li>A <b>diminished 5th</b> between two voices usually closes inward.</li></ul>
+<h3>Other things to check</h3><ul><li>Overlapping: a voice moving beyond where the neighbouring voice just was.</li><li>Large leaps (over an octave, or augmented intervals) in any voice.</li><li>Unisons and octaves between the same two voices in consecutive chords.</li></ul>`,
