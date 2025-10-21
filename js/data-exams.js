@@ -62,3 +62,13 @@ yt:[['Parallel fifths and octaves','parallel fifths and octaves explained'],['Hi
 body:`<p>Inversions make the bass line smoother and give music forward motion. Second-inversion chords are special: they are only used in a few set patterns.</p>
 <h3>First inversion (b)</h3><p>Very flexible. IIb – V – I is the classic cadence approach: ${pp('IIb – V – I','F3 A3 D4 F4|G2 B3 D4 G4|C3 C4 E4 G4',80)}</p>
 <h3>Cadential 6/4: Ic – V</h3><p>Ic on a <b>strong beat</b>, moving to V on the weaker beat — the two notes above the bass fall by step (6→5 and 4→3).</p><p>${pp('Ic – V – I','G2 G3 C4 E4|G2 G3 B3 D4|C3 G3 C4 E4',80)}</p>
+<h3>Passing 6/4</h3><p>The bass moves by step through the 6/4 on a weak beat: I – Vc – Ib. ${pp('I – Vc – Ib','C3 G3 E4 C5|D3 G3 D4 B4|E3 G3 C4 C5',80)}</p>
+<h3>Auxiliary (pedal) 6/4</h3><p>The bass stays still while the upper parts move: I – IVc – I. ${pp('I – IVc – I','C3 G3 E4 C5|C3 A3 F4 C5|C3 G3 E4 C5',80)}</p>
+<div class="tip">💡 Rule of thumb: if a second inversion isn't cadential, passing or auxiliary, it's probably wrong. Always double the bass of a 6/4.</div>`,
+quiz:[{q:'In a cadential 6/4 (Ic – V), the Ic falls on…',o:['a strong beat','a weak beat','any beat'],a:0},
+ {q:'In a second-inversion chord, which note is doubled?',o:['The bass (the 5th)','The 3rd','The root'],a:0},
+ {q:'I – Vc – Ib is an example of…',o:['a passing 6/4','a cadential 6/4','an auxiliary 6/4'],a:0}],
+yt:[['Cadential six-four','cadential 6/4 chord explained'],['Passing and pedal six-four chords','passing six four pedal six four']]},
+
+{id:'g-figured',level:'pro',icon:'🔢',title:'Figured Bass: Reading & Realising',sum:'The Baroque shorthand: what 6, 6/4, 7, 6/5, 4/3 and 4/2 mean — and how to fill in the parts.',
+body:`<p>A figured bass is a bass line with numbers underneath. The numbers are <b>intervals above the bass</b>, and tell you which chord to play. Grades 6–8 ask you to realise (write out) the upper parts.</p>
