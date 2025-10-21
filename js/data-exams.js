@@ -53,3 +53,12 @@ body:`<p>Most marks lost in harmony come from a handful of classic errors. Learn
 <h3>The augmented 2nd</h3><p>In minor keys, the 6th to raised 7th (e.g. A♭ to B♮ in C minor) is an augmented 2nd — awkward to sing. Avoid it in any voice.</p><p>${ps('Augmented 2nd (avoid)','Ab4 B4:2',90)}</p>
 <h3>Notes that must resolve</h3><ul><li><b>Leading note</b> in the soprano rises to the tonic at a cadence.</li><li>The <b>7th of a seventh chord</b> falls by step.</li><li>A <b>diminished 5th</b> between two voices usually closes inward.</li></ul>
 <h3>Other things to check</h3><ul><li>Overlapping: a voice moving beyond where the neighbouring voice just was.</li><li>Large leaps (over an octave, or augmented intervals) in any voice.</li><li>Unisons and octaves between the same two voices in consecutive chords.</li></ul>`,
+quiz:[{q:'Consecutive 5ths happen when…',o:['two voices a perfect 5th apart both move to another perfect 5th','any voice leaps a 5th','the bass moves by a 5th'],a:0},
+ {q:'In C minor, A♭ to B♮ in one voice is…',o:['an augmented 2nd — avoid it','a minor 3rd — fine','a perfect 4th'],a:0},
+ {q:'The 7th of a V7 chord should normally…',o:['fall by step','rise by step','leap down an octave'],a:0}],
+yt:[['Parallel fifths and octaves','parallel fifths and octaves explained'],['Hidden octaves explained','hidden octaves direct fifths explained']]},
+
+{id:'g-sixfour',level:'pro',icon:'🔄',title:'Inversions, 6/4 Chords & Approaching Cadences',sum:'Using b and c positions well: cadential, passing and auxiliary 6/4s.',
+body:`<p>Inversions make the bass line smoother and give music forward motion. Second-inversion chords are special: they are only used in a few set patterns.</p>
+<h3>First inversion (b)</h3><p>Very flexible. IIb – V – I is the classic cadence approach: ${pp('IIb – V – I','F3 A3 D4 F4|G2 B3 D4 G4|C3 C4 E4 G4',80)}</p>
+<h3>Cadential 6/4: Ic – V</h3><p>Ic on a <b>strong beat</b>, moving to V on the weaker beat — the two notes above the bass fall by step (6→5 and 4→3).</p><p>${pp('Ic – V – I','G2 G3 C4 E4|G2 G3 B3 D4|C3 G3 C4 E4',80)}</p>
