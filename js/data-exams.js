@@ -72,3 +72,8 @@ yt:[['Cadential six-four','cadential 6/4 chord explained'],['Passing and pedal s
 
 {id:'g-figured',level:'pro',icon:'🔢',title:'Figured Bass: Reading & Realising',sum:'The Baroque shorthand: what 6, 6/4, 7, 6/5, 4/3 and 4/2 mean — and how to fill in the parts.',
 body:`<p>A figured bass is a bass line with numbers underneath. The numbers are <b>intervals above the bass</b>, and tell you which chord to play. Grades 6–8 ask you to realise (write out) the upper parts.</p>
+<h3>The figures</h3><table><tr><th>Figure</th><th>Full figure</th><th>Meaning</th></tr>
+<tr><td>(none)</td><td>5/3</td><td>Root position triad</td></tr><tr><td>6</td><td>6/3</td><td>First inversion</td></tr><tr><td>6/4</td><td>6/4</td><td>Second inversion</td></tr>
+<tr><td>7</td><td>7/5/3</td><td>Root-position 7th chord</td></tr><tr><td>6/5</td><td>6/5/3</td><td>7th chord, first inversion</td></tr><tr><td>4/3</td><td>6/4/3</td><td>7th chord, second inversion</td></tr><tr><td>4/2 or 2</td><td>6/4/2</td><td>7th chord, third inversion (7th in the bass)</td></tr></table>
+<h3>Accidentals in figures</h3><ul><li>An accidental <b>on its own</b> applies to the <b>3rd above the bass</b> — e.g. ♯ under E in A minor means G♯ (the raised leading note in chord V).</li><li>An accidental next to a number applies to that interval: ♯6, ♭7. A slash through a number (6̸) or a + also means raised.</li><li>A dash (–) means hold the previous chord's notes over a moving bass.</li></ul>
+<h3>Realising step by step</h3><ol><li>Work out each chord from the bass + figure (in the key).</li><li>Write a singable soprano that makes good cadences.</li><li>Fill alto and tenor, then check doubling and parallels.</li></ol>
