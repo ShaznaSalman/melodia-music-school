@@ -77,3 +77,12 @@ body:`<p>A figured bass is a bass line with numbers underneath. The numbers are 
 <tr><td>7</td><td>7/5/3</td><td>Root-position 7th chord</td></tr><tr><td>6/5</td><td>6/5/3</td><td>7th chord, first inversion</td></tr><tr><td>4/3</td><td>6/4/3</td><td>7th chord, second inversion</td></tr><tr><td>4/2 or 2</td><td>6/4/2</td><td>7th chord, third inversion (7th in the bass)</td></tr></table>
 <h3>Accidentals in figures</h3><ul><li>An accidental <b>on its own</b> applies to the <b>3rd above the bass</b> — e.g. ♯ under E in A minor means G♯ (the raised leading note in chord V).</li><li>An accidental next to a number applies to that interval: ♯6, ♭7. A slash through a number (6̸) or a + also means raised.</li><li>A dash (–) means hold the previous chord's notes over a moving bass.</li></ul>
 <h3>Realising step by step</h3><ol><li>Work out each chord from the bass + figure (in the key).</li><li>Write a singable soprano that makes good cadences.</li><li>Fill alto and tenor, then check doubling and parallels.</li></ol>
+<p>${pp('Bass C – A(6) – G – C realised','C3 G3 E4 C5|A2 C4 F4 C5|G2 B3 D4 B4|C3 C4 E4 C5',80)} ${pp('With a 7: G7 → C','G2 F3 D4 B4|C3 E3 C4 C5',80)}</p>`,
+quiz:[{q:'A bass note with no figure means…',o:['a root-position triad (5/3)','a first inversion','a 7th chord'],a:0},
+ {q:'6/4 under a bass note means…',o:['second inversion','first inversion','root position with an added 6th'],a:0},
+ {q:'A sharp sign on its own under a bass note means…',o:['raise the 3rd above the bass','raise the bass note','raise the 6th'],a:0},
+ {q:'4/2 means…',o:['a 7th chord in third inversion (7th in the bass)','a second-inversion triad','a 7th chord in first inversion'],a:0}],
+yt:[['Figured bass explained','figured bass explained'],['How to realise a figured bass','how to realize figured bass']]},
+
+{id:'g-nct',level:'pro',icon:'✨',title:'Non-Chord Notes & Suspensions',sum:'Passing, auxiliary, appoggiatura, échappée, anticipation, pedal — and the 4–3, 7–6, 9–8 suspensions.',
+body:`<p>Melodies contain notes that are <b>not</b> part of the chord underneath. Naming them is a staple of analysis questions, and using them makes your harmony flow.</p>
