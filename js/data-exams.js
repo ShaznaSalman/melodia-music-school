@@ -89,3 +89,13 @@ body:`<p>Melodies contain notes that are <b>not</b> part of the chord underneath
 <h3>Passing & auxiliary notes</h3><ul><li><b>Passing note</b>: fills the gap between two chord notes by step, in the same direction (C–D–E over C major). Accented if on the beat.</li><li><b>Auxiliary (neighbour) note</b>: steps away and back to the same note (E–F–E).</li></ul><p>${ps('Passing note','E4 F4 G4:2',100)} ${ps('Auxiliary note','E4 F4 E4:2',100)}</p>
 <h3>Leaning & escaping notes</h3><ul><li><b>Appoggiatura</b>: leapt to on a strong beat, resolves by step (usually down) — expressive, "leaning".</li><li><b>Échappée (escape note)</b>: steps away, then leaps the other way to a chord note.</li><li><b>Anticipation</b>: arrives early — a note of the next chord sounded before the chord changes.</li><li><b>Pedal</b>: a held (usually bass) note while harmonies change above it.</li></ul><p>${ps('Appoggiatura','C4 F4 E4:2',90)} ${ps('Échappée','E4 F4 C4:2',90)}</p>
 <h3>Suspensions</h3><p>Three stages: <b>preparation</b> (a consonant chord note), <b>suspension</b> (the same note held into the next chord, where it clashes, on a strong beat) and <b>resolution</b> (falls by step). Named by intervals above the bass: <b>4–3, 7–6, 9–8</b> — and the bass suspension <b>2–3</b>.</p>
+<p>${pp('4–3 suspension over V','C3 G3 E4 C5|G2 G3 D4 C5|G2 G3 D4 B4',60)}</p>
+<div class="tip">💡 Chains of 7–6 suspensions over a falling bass are a hallmark of Baroque music.</div>`,
+quiz:[{q:'A note that moves by step between two different chord notes in the same direction is…',o:['a passing note','an auxiliary note','an échappée'],a:0},
+ {q:'The three stages of a suspension are…',o:['preparation, suspension, resolution','approach, leap, return','root, third, fifth'],a:0},
+ {q:'An appoggiatura is usually…',o:['accented, approached by leap and resolved by step','unaccented and approached by step','held over from the previous chord'],a:0}],
+yt:[['Non-chord tones explained','non chord tones explained'],['Suspensions 4-3 7-6 9-8','suspensions 4-3 7-6 9-8 harmony']]},
+
+{id:'g-chromatic',level:'pro',icon:'🌈',title:'Chromatic Chords: Neapolitan, Augmented 6ths & Diminished 7ths',sum:'The colourful chords of Grades 7–8 and how they resolve.',
+body:`<p>Chromatic chords borrow notes from outside the key for colour and drama. All of these usually lead to <b>V</b> (often via Ic).</p>
+<h3>The Neapolitan 6th (♭IIb)</h3><p>A major chord on the flattened 2nd degree, usually in first inversion. In C: D♭–F–A♭ with F in the bass.</p><p>${pp('N6 – V – I in C minor','F3 Ab3 Db4 F4|G2 G3 B3 D4|C3 G3 C4 Eb4',70)}</p>
