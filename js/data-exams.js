@@ -99,3 +99,10 @@ yt:[['Non-chord tones explained','non chord tones explained'],['Suspensions 4-3 
 {id:'g-chromatic',level:'pro',icon:'🌈',title:'Chromatic Chords: Neapolitan, Augmented 6ths & Diminished 7ths',sum:'The colourful chords of Grades 7–8 and how they resolve.',
 body:`<p>Chromatic chords borrow notes from outside the key for colour and drama. All of these usually lead to <b>V</b> (often via Ic).</p>
 <h3>The Neapolitan 6th (♭IIb)</h3><p>A major chord on the flattened 2nd degree, usually in first inversion. In C: D♭–F–A♭ with F in the bass.</p><p>${pp('N6 – V – I in C minor','F3 Ab3 Db4 F4|G2 G3 B3 D4|C3 G3 C4 Eb4',70)}</p>
+<h3>Augmented 6th chords</h3><p>Built on the flattened 6th (♭6) in the bass, with the sharpened 4th (♯4) above — an augmented 6th that opens outwards to the octave on the dominant.</p>
+<table><tr><th>Type</th><th>Notes (in C)</th><th>Hear it</th></tr>
+<tr><td>Italian</td><td>A♭ – C – F♯</td><td>${pp('Play','Ab2 C4 F#4 C5|G2 B3 G4 D5',70)}</td></tr>
+<tr><td>French</td><td>A♭ – C – D – F♯</td><td>${pp('Play','Ab2 C4 D4 F#4|G2 B3 D4 G4',70)}</td></tr>
+<tr><td>German</td><td>A♭ – C – E♭ – F♯</td><td>${pp('Play','Ab2 C4 Eb4 F#4|G2 C4 E4 G4|G2 B3 D4 G4',70)}</td></tr></table>
+<p>The German 6th contains a perfect 5th above the bass, so it usually resolves to <b>Ic</b> first, to avoid consecutive 5ths.</p>
+<h3>Diminished 7th</h3><p>Stacked minor 3rds on the leading note (vii°7): B–D–F–A♭ in C. Because it divides the octave equally, there are only <b>three</b> different diminished 7ths — each can resolve into four keys. Composers use them as pivots for sudden modulations.</p><p>${pp('vii°7 – I (C minor)','B2 F3 Ab3 D4|C3 Eb3 G3 C4',70)}</p>
