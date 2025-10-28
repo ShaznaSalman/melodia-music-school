@@ -106,3 +106,12 @@ body:`<p>Chromatic chords borrow notes from outside the key for colour and drama
 <tr><td>German</td><td>A♭ – C – E♭ – F♯</td><td>${pp('Play','Ab2 C4 Eb4 F#4|G2 C4 E4 G4|G2 B3 D4 G4',70)}</td></tr></table>
 <p>The German 6th contains a perfect 5th above the bass, so it usually resolves to <b>Ic</b> first, to avoid consecutive 5ths.</p>
 <h3>Diminished 7th</h3><p>Stacked minor 3rds on the leading note (vii°7): B–D–F–A♭ in C. Because it divides the octave equally, there are only <b>three</b> different diminished 7ths — each can resolve into four keys. Composers use them as pivots for sudden modulations.</p><p>${pp('vii°7 – I (C minor)','B2 F3 Ab3 D4|C3 Eb3 G3 C4',70)}</p>
+<h3>Secondary dominants</h3><p>The dominant of a chord other than I, e.g. V7 of V (D–F♯–A–C in C major) → G. See the lesson on secondary dominants for more.</p>`,
+quiz:[{q:'The Neapolitan 6th in C is built on…',o:['D♭ (♭II), in first inversion','D (ii), in root position','A♭ (♭VI)'],a:0},
+ {q:'Which augmented 6th chord contains a perfect 5th above the bass?',o:['German','Italian','French'],a:0,ex:'A♭–E♭ — so it often resolves via Ic.'},
+ {q:'How many different diminished 7th chords are there (counting enharmonic spellings as one)?',o:['3','4','12'],a:0}],
+yt:[['Neapolitan sixth chord','neapolitan sixth chord explained'],['Augmented sixth chords','augmented sixth chords italian french german']]},
+
+{id:'g-modulate',level:'pro',icon:'🧭',title:'Spotting Modulations in a Score',sum:'Related keys, tell-tale accidentals, pivot chords and how to answer analysis questions.',
+body:`<p>Analysis questions often ask "to which key has the music modulated in bars x–y?". Use three clues: <b>accidentals</b>, <b>cadences</b> and <b>related keys</b>.</p>
+<h3>Related keys</h3><p>A piece usually moves to a key next door on the circle of fifths: the <b>dominant</b>, <b>subdominant</b>, <b>relative minor/major</b>, or the relatives of the dominant and subdominant. From C major: G major, F major, A minor, E minor and D minor.</p>
