@@ -115,3 +115,10 @@ yt:[['Neapolitan sixth chord','neapolitan sixth chord explained'],['Augmented si
 {id:'g-modulate',level:'pro',icon:'🧭',title:'Spotting Modulations in a Score',sum:'Related keys, tell-tale accidentals, pivot chords and how to answer analysis questions.',
 body:`<p>Analysis questions often ask "to which key has the music modulated in bars x–y?". Use three clues: <b>accidentals</b>, <b>cadences</b> and <b>related keys</b>.</p>
 <h3>Related keys</h3><p>A piece usually moves to a key next door on the circle of fifths: the <b>dominant</b>, <b>subdominant</b>, <b>relative minor/major</b>, or the relatives of the dominant and subdominant. From C major: G major, F major, A minor, E minor and D minor.</p>
+<h3>Tell-tale accidentals</h3><table><tr><th>New accidental (from C major)</th><th>Likely new key</th></tr>
+<tr><td>F♯ (raised 4th)</td><td>G major — the dominant</td></tr><tr><td>B♭ (lowered 7th)</td><td>F major — the subdominant</td></tr>
+<tr><td>G♯ (raised 5th)</td><td>A minor — its leading note</td></tr><tr><td>D♯ (raised 2nd)</td><td>E minor — its leading note</td></tr><tr><td>C♯ (raised tonic)</td><td>D minor — its leading note</td></tr></table>
+<h3>Confirm with a cadence</h3><p>A modulation is only real when a cadence confirms it — usually V(7)–I in the new key.</p><p>${pp('C major → G major via pivot (Am = ii of G)','C3 G3 E4 C5|A2 A3 E4 C5|D3 A3 F#4 C5|G2 B3 D4 B4',80)}</p>
+<h3>Pivot chords</h3><p>A chord that belongs to both keys (A minor is vi in C and ii in G) smooths the change. In analysis, label it with both Roman numerals.</p>`,
+quiz:[{q:'In C major, F♯ keeps appearing and leads to a G major chord. The music has modulated to…',o:['G major (the dominant)','F major','E minor'],a:0},
+ {q:'The relative minor of E♭ major is…',o:['C minor','G minor','E♭ minor'],a:0},
