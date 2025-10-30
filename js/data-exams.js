@@ -122,3 +122,11 @@ body:`<p>Analysis questions often ask "to which key has the music modulated in b
 <h3>Pivot chords</h3><p>A chord that belongs to both keys (A minor is vi in C and ii in G) smooths the change. In analysis, label it with both Roman numerals.</p>`,
 quiz:[{q:'In C major, F♯ keeps appearing and leads to a G major chord. The music has modulated to…',o:['G major (the dominant)','F major','E minor'],a:0},
  {q:'The relative minor of E♭ major is…',o:['C minor','G minor','E♭ minor'],a:0},
+ {q:'A pivot chord is…',o:['a chord that belongs to both the old key and the new key','the first chord of a piece','any chromatic chord'],a:0}],
+yt:[['How to identify modulations','how to identify modulation in music'],['Pivot chord modulation','pivot chord modulation explained']]},
+
+{id:'g-melody',level:'pro',icon:'✍️',title:'Composing a Melody for an Instrument',sum:'Phrases, motifs, cadence points, climax, range and performance directions — what earns the marks.',
+body:`<p>Composition questions ask you to write a melody (often 8 bars) for a named instrument, sometimes continuing a given opening. Examiners reward <b>shape, logic and style</b>, not clever tricks.</p>
+<h3>Structure: question and answer</h3><p>Two 4-bar phrases. The first (<b>antecedent</b>) ends on an "open" note — 2, 5 or 7 of the scale (an imperfect-cadence feel). The second (<b>consequent</b>) ends on the tonic with a long note on a strong beat.</p>
+<p>${ps('8-bar example','C4 E4 G4 E4 F4:.5 E4:.5 D4 B3 C4 E4 G4 C5 B4:2 G4:2 A4 F4 G4 E4 F4:.5 E4:.5 D4 F4 E4 D4 C4 B3 C4:4',140)}</p>
+<h3>Motif and development</h3><ul><li>Re-use the rhythm of bar 1 later — it gives unity.</li><li>Develop it: <b>sequence</b> (repeat higher or lower), <b>inversion</b>, change the intervals while keeping the rhythm.</li><li>Balance repetition with something new (often in bars 5–6).</li></ul>
