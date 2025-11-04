@@ -135,3 +135,10 @@ body:`<p>Composition questions ask you to write a melody (often 8 bars) for a na
 <h3>Performance directions</h3><p>Always add a <b>tempo</b> (e.g. Andante), <b>dynamics</b>, <b>phrase marks</b> and some articulation (bowing for strings, breath marks for wind). They are part of the mark.</p>
 <p><a class="btn primary" href="#/exams/compose">✍️ Open the Melody Workshop</a></p>`,
 quiz:[{q:'In an 8-bar melody, the first phrase usually ends with an open cadence point at…',o:['bar 4','bar 1','bar 7'],a:0},
+ {q:'After a large leap the melody should usually…',o:['move by step in the opposite direction','leap again in the same direction','repeat the same note'],a:0},
+ {q:'What should you add to a composition for the exam?',o:['Tempo, dynamics and phrasing marks','Chord symbols only','Fingering numbers'],a:0}],
+yt:[['How to compose a melody (theory exam)','how to compose a melody grade 5 6 music theory'],['Melody writing tips','melody writing tips classical']]},
+
+{id:'g-baroque',level:'pro',icon:'🏛️',title:'Baroque Two-Part Writing & Chorale Style',sum:'Grade 7–8 style: two-part counterpoint, walking basses, sequences and Bach-style chorales.',
+body:`<p>Grades 7 and 8 ask you to complete passages in a historical style — typically a Baroque two-part texture (melody + bass) or a Bach-style chorale.</p>
+<h3>Two-part counterpoint</h3><ul><li>Favour <b>3rds, 6ths and 10ths</b> between the parts; use perfect intervals mainly at the start and at cadences.</li><li>Prefer <b>contrary motion</b>; never consecutive perfect 5ths or octaves.</li><li>Treat dissonance carefully: as passing notes, or as prepared <b>suspensions</b>.</li><li>Let the parts take turns being active (when one moves in quavers, the other holds).</li></ul>
