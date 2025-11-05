@@ -142,3 +142,10 @@ yt:[['How to compose a melody (theory exam)','how to compose a melody grade 5 6 
 {id:'g-baroque',level:'pro',icon:'🏛️',title:'Baroque Two-Part Writing & Chorale Style',sum:'Grade 7–8 style: two-part counterpoint, walking basses, sequences and Bach-style chorales.',
 body:`<p>Grades 7 and 8 ask you to complete passages in a historical style — typically a Baroque two-part texture (melody + bass) or a Bach-style chorale.</p>
 <h3>Two-part counterpoint</h3><ul><li>Favour <b>3rds, 6ths and 10ths</b> between the parts; use perfect intervals mainly at the start and at cadences.</li><li>Prefer <b>contrary motion</b>; never consecutive perfect 5ths or octaves.</li><li>Treat dissonance carefully: as passing notes, or as prepared <b>suspensions</b>.</li><li>Let the parts take turns being active (when one moves in quavers, the other holds).</li></ul>
+<p>${pp('Two-part in 3rds and 6ths','C3 E4|D3 F4|E3 G4|F3 A4|G3 B4|C3 C5',90)}</p>
+<h3>Baroque fingerprints</h3><ul><li><b>Sequences</b> — a pattern repeated step by step (often round the circle of fifths).</li><li><b>Walking bass</b> in steady quavers or crotchets.</li><li><b>Chains of suspensions</b> (7–6, 4–3) over a falling bass.</li><li>Cadences decorated with a trill and a 4–3 suspension.</li></ul>
+<p>${pp('Circle-of-fifths sequence','C3 E4 G4|F2 A3 F4|B2 D4 F4|E2 G#3 E4|A2 C4 E4|D3 F4 A4|G2 B3 D4|C3 C4 E4',100)}</p>
+<h3>Chorale harmonisation (Bach style)</h3><ul><li>One chord per crotchet beat; a pause (fermata) marks each phrase end with a cadence.</li><li>Quaver passing notes in the inner parts keep the texture moving.</li><li>Cadences: V(7)–I, with the 7th falling and the leading note rising.</li></ul>`,
+quiz:[{q:'In two-part writing, the most useful intervals between the parts are…',o:['3rds, 6ths and 10ths','4ths and 5ths','2nds and 7ths'],a:0},
+ {q:'A chain of 7–6 suspensions over a falling bass is typical of…',o:['Baroque style','minimalism','jazz'],a:0},
+ {q:'A walking bass mostly moves in…',o:['steady quavers or crotchets','long held notes','rests'],a:0}],
