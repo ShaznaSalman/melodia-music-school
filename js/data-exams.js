@@ -149,3 +149,9 @@ body:`<p>Grades 7 and 8 ask you to complete passages in a historical style — t
 quiz:[{q:'In two-part writing, the most useful intervals between the parts are…',o:['3rds, 6ths and 10ths','4ths and 5ths','2nds and 7ths'],a:0},
  {q:'A chain of 7–6 suspensions over a falling bass is typical of…',o:['Baroque style','minimalism','jazz'],a:0},
  {q:'A walking bass mostly moves in…',o:['steady quavers or crotchets','long held notes','rests'],a:0}],
+yt:[['Baroque two-part counterpoint','baroque two part counterpoint writing'],['Bach chorale harmonisation','how to harmonize a bach chorale']]},
+
+{id:'g-analysis',level:'pro',icon:'🔍',title:'Score Analysis: The Exam Checklist',sum:'Score order, transposing instruments, clefs, texture, style periods — answering analysis questions.',
+body:`<p>Every Grade 5–8 paper includes questions on a printed extract. Work through this checklist and few questions will surprise you.</p>
+<h3>1. Orchestral score order (top to bottom)</h3><p><b>Woodwind</b> (flute, oboe, clarinet, bassoon) → <b>Brass</b> (horn, trumpet, trombone, tuba) → <b>Percussion</b> (timpani…) → <b>Harp / piano</b> → <b>Strings</b> (violin I, violin II, viola, cello, double bass).</p>
+<h3>2. Transposing instruments</h3><table><tr><th>Instrument</th><th>Sounds…</th></tr><tr><td>Clarinet / trumpet in B♭</td><td>a major 2nd lower than written</td></tr><tr><td>Clarinet in A</td><td>a minor 3rd lower</td></tr><tr><td>Horn in F, cor anglais</td><td>a perfect 5th lower</td></tr><tr><td>Piccolo</td><td>an octave higher</td></tr><tr><td>Double bass, guitar</td><td>an octave lower</td></tr></table>
