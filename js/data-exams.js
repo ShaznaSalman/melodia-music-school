@@ -161,3 +161,13 @@ body:`<p>Every Grade 5–8 paper includes questions on a printed extract. Work t
 quiz:[{q:'In a standard orchestral score, which family is printed at the top?',o:['Woodwind','Strings','Brass'],a:0},
  {q:'A horn in F sounds…',o:['a perfect 5th lower than written','a major 2nd lower than written','exactly as written'],a:0},
  {q:'Which instrument normally reads the alto clef?',o:['Viola','Cello','Oboe'],a:0}],
+yt:[['How to analyse a score','how to analyse a music score'],['Orchestral score order','orchestral score order instruments']]},
+
+{id:'g-ornaments',level:'pro',icon:'🎀',title:'Ornaments, Terms & Signs (Grades 4–8)',sum:'Trills, turns, mordents, acciaccaturas and appoggiaturas — and the Italian, French and German words you must know.',
+body:`<p>Ornaments decorate a note. Exams ask you to name them and sometimes write them out.</p>
+<h3>The main ornaments</h3><table><tr><th>Ornament</th><th>How it's played</th><th>Hear it (on D)</th></tr>
+<tr><td>Trill (tr)</td><td>Rapid alternation with the note above</td><td>${ps('Play','E5:.25 D5:.25 E5:.25 D5:.25 E5:.25 D5:.25 E5:.25 D5:.25 C5:2',100)}</td></tr>
+<tr><td>Upper mordent</td><td>Main note – note above – main note, quickly</td><td>${ps('Play','D5:.25 E5:.25 D5:1.5',90)}</td></tr>
+<tr><td>Lower mordent</td><td>Main note – note below – main note</td><td>${ps('Play','D5:.25 C5:.25 D5:1.5',90)}</td></tr>
+<tr><td>Turn</td><td>Note above – main – note below – main</td><td>${ps('Play','E5:.25 D5:.25 C#5:.25 D5:1.25',90)}</td></tr>
+<tr><td>Acciaccatura</td><td>A crushed grace note, as quick as possible</td><td>${ps('Play','C#5:.12 D5:1.88',90)}</td></tr>
