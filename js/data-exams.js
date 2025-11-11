@@ -171,3 +171,11 @@ body:`<p>Ornaments decorate a note. Exams ask you to name them and sometimes wri
 <tr><td>Lower mordent</td><td>Main note – note below – main note</td><td>${ps('Play','D5:.25 C5:.25 D5:1.5',90)}</td></tr>
 <tr><td>Turn</td><td>Note above – main – note below – main</td><td>${ps('Play','E5:.25 D5:.25 C#5:.25 D5:1.25',90)}</td></tr>
 <tr><td>Acciaccatura</td><td>A crushed grace note, as quick as possible</td><td>${ps('Play','C#5:.12 D5:1.88',90)}</td></tr>
+<tr><td>Appoggiatura</td><td>A leaning note taking (usually) half the main note's value</td><td>${ps('Play','E5:1 D5:1',90)}</td></tr></table>
+<h3>French & German terms (Grade 5+)</h3><table><tr><th>French</th><th>German</th><th>Meaning</th></tr>
+<tr><td>lent</td><td>langsam</td><td>slow</td></tr><tr><td>vite</td><td>schnell</td><td>fast</td></tr><tr><td>doux</td><td>süß</td><td>sweet, soft</td></tr>
+<tr><td>très</td><td>sehr</td><td>very</td></tr><tr><td>avec</td><td>mit</td><td>with</td></tr><tr><td>sans</td><td>ohne</td><td>without</td></tr><tr><td>un peu</td><td>etwas</td><td>a little</td></tr>
+<tr><td>en dehors</td><td>hervortretend</td><td>bring out (the melody)</td></tr><tr><td>cédez</td><td>zurückhaltend</td><td>hold back</td></tr></table>
+<p>The full list of Italian terms for each grade is on the grade pages in <a href="#/exams">🎓 Exams</a>.</p>`,
+quiz:[{q:'A trill alternates…',o:['the written note with the note above','the written note with the note below','two notes an octave apart'],a:0},
+ {q:'An acciaccatura is…',o:['a very quick crushed note before the main note','a leaning note taking half the value','a long held note'],a:0},
