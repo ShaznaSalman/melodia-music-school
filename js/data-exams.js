@@ -179,3 +179,13 @@ body:`<p>Ornaments decorate a note. Exams ask you to name them and sometimes wri
 <p>The full list of Italian terms for each grade is on the grade pages in <a href="#/exams">🎓 Exams</a>.</p>`,
 quiz:[{q:'A trill alternates…',o:['the written note with the note above','the written note with the note below','two notes an octave apart'],a:0},
  {q:'An acciaccatura is…',o:['a very quick crushed note before the main note','a leaning note taking half the value','a long held note'],a:0},
+ {q:'The German word "langsam" means…',o:['slow','loud','with'],a:0}],
+yt:[['Musical ornaments explained','musical ornaments trill mordent turn explained'],['Acciaccatura vs appoggiatura','acciaccatura vs appoggiatura']]}
+);
+
+/* ---------- glossary: [term, meaning, grade] ---------- */
+const TERMS=[
+ ['allegro','fast, lively',1],['andante','at a walking pace',1],['adagio','slow',1],['lento','slow',1],['moderato','at a moderate speed',1],['allegretto','fairly quick (slower than allegro)',1],
+ ['piano (p)','soft',1],['forte (f)','loud',1],['mezzo piano (mp)','moderately soft',1],['mezzo forte (mf)','moderately loud',1],['pianissimo (pp)','very soft',1],['fortissimo (ff)','very loud',1],
+ ['crescendo (cresc.)','gradually getting louder',1],['diminuendo (dim.)','gradually getting softer',1],['decrescendo','gradually getting softer',1],['ritardando (rit.)','gradually getting slower',1],['rallentando (rall.)','gradually getting slower',1],
+ ['accelerando (accel.)','gradually getting faster',1],['a tempo','back to the original speed',1],['legato','smoothly',1],['staccato','short, detached',1],['da capo (D.C.)','repeat from the beginning',1],['fine','the end',1],['cantabile','in a singing style',1],
