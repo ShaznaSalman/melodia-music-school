@@ -198,3 +198,17 @@ const TERMS=[
  ['affettuoso','tenderly',5],['alla marcia','in the style of a march',5],['ad libitum (ad lib.)','at choice, freely',5],['attacca','go straight on to the next section',5],['calando','getting softer and slower',5],['niente','nothing',5],['perdendosi','dying away',5],['stringendo','pressing on, getting faster',5],
  ['lent (Fr.)','slow',5],['vite (Fr.)','fast',5],['doux (Fr.)','sweet, soft',5],['très (Fr.)','very',5],['langsam (Ger.)','slow',5],['schnell (Ger.)','fast',5],['mit (Ger.)','with',5],['ohne (Ger.)','without',5],['etwas (Ger.)','somewhat, a little',5],['sehr (Ger.)','very',5],
  ['à la corde (Fr.)','bowing on the string',6],['sul ponticello','bow near the bridge',6],['sul tasto','bow over the fingerboard',6],['col legno','play with the wood of the bow',6],['divisi (div.)','divided — split between players',6],['con sordino','with mute',6],['senza sordino','without mute',6],
+ ['quasi','almost, as if',6],['l\'istesso tempo','at the same speed',6],['tempo giusto','in strict time',6],['bewegt (Ger.)','with movement',7],['ruhig (Ger.)','calm',7],['zart (Ger.)','tender, delicate',7],['cédez (Fr.)','hold back, slow down',7],['retenu (Fr.)','held back',7],
+ ['en dehors (Fr.)','bring out (prominently)',8],['innig (Ger.)','heartfelt, intimate',8],['lebhaft (Ger.)','lively',8],['mässig (Ger.)','at a moderate speed',8],['sehnsuchtsvoll (Ger.)','longingly',8]
+];
+
+/* ---------- question banks (multiple choice facts) ---------- */
+const FACTS={
+ instruments:[
+  {q:'Which of these is a transposing instrument?',o:['Clarinet in B♭','Violin','Flute','Oboe'],a:0},
+  {q:'Which instrument normally reads the alto clef?',o:['Viola','Cello','Double bass','Trumpet'],a:0},
+  {q:'Which instrument belongs to the woodwind family?',o:['Bassoon','Trombone','Timpani','Harp'],a:0},
+  {q:'Which brass instrument uses a slide to change pitch?',o:['Trombone','Horn','Trumpet','Tuba'],a:0},
+  {q:'Which of these is a double-reed instrument?',o:['Oboe','Clarinet','Flute','Saxophone'],a:0},
+  {q:'Which instrument can play “pizzicato”?',o:['Cello','Oboe','Trumpet','Piccolo'],a:0},
+  {q:'Which instrument sounds an octave higher than written?',o:['Piccolo','Double bass','Bassoon','Viola'],a:0},
