@@ -223,3 +223,12 @@ const FACTS={
   {q:'An ornament played as: main note, note above, main note (quickly) is…',o:['an upper mordent','a lower mordent','a turn','a trill'],a:0},
   {q:'An ornament played as: note above, main note, note below, main note is…',o:['a turn','an upper mordent','an acciaccatura','an appoggiatura'],a:0},
   {q:'A rapid alternation between the written note and the note above is…',o:['a trill','a turn','a mordent','an arpeggio'],a:0},
+  {q:'A very short “crushed” grace note before the main note is…',o:['an acciaccatura','an appoggiatura','a trill','a turn'],a:0},
+  {q:'A “leaning” grace note that takes part of the main note’s value is…',o:['an appoggiatura','an acciaccatura','a mordent','a trill'],a:0},
+  {q:'A wavy vertical line before a chord means…',o:['spread (arpeggiate) the chord','play it twice','play it staccato','trill the top note'],a:0}],
+ analysis:[
+  {q:'Music with one melody and chordal accompaniment has a texture that is…',o:['homophonic','monophonic','polyphonic','heterophonic'],a:0},
+  {q:'Several independent melodic lines at once is called…',o:['polyphony (counterpoint)','homophony','monophony','unison'],a:0},
+  {q:'A musical pattern repeated at a higher or lower pitch is…',o:['a sequence','a pedal','an ostinato','an inversion'],a:0},
+  {q:'A short pattern repeated persistently throughout a passage is…',o:['an ostinato','a cadenza','a coda','a sequence'],a:0},
+  {q:'A held or repeated bass note under changing harmonies is…',o:['a pedal','a drone of the treble','a suspension','an anticipation'],a:0},
