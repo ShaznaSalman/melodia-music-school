@@ -243,3 +243,10 @@ const FACTS={
   {q:'A free, virtuosic solo passage near the end of a concerto movement is a…',o:['cadenza','coda','codetta','ritornello'],a:0},
   {q:'Placing accents on weak beats or off-beats is…',o:['syncopation','rubato','hemiola','augmentation'],a:0},
   {q:'Two bars of 3/4 felt as one bar of 3/2 is called…',o:['a hemiola','a pedal','a sequence','an anacrusis'],a:0}]
+};
+
+/* ---------- what each grade covers (summary in our own words) ---------- */
+const GRADE_INFO={
+ 1:{t:'First steps',c:'#3ee69a',pts:['Note values from semibreve to semiquaver, dots and ties','2/4, 3/4 and 4/4 time; adding bar-lines and rests','Treble and bass clef note names (with one ledger line)','C, G, D and F major: scales, key signatures, degrees','Intervals by number above the tonic','Tonic triads; basic Italian terms and signs'],lessons:['staff','note-values','time-sig','accidentals','major-scale','dynamics']},
+ 2:{t:'Building blocks',c:'#4ade80',pts:['2/2, 3/2, 4/2 and 3/8 time; triplets','Two ledger lines','Major keys up to 3 sharps/flats; A, E and D minor (harmonic & melodic)','Intervals by number in major keys','Tonic triads in root position','More Italian terms'],lessons:['minor-scales','circle','chords-intro','rhythm2']},
+ 3:{t:'Into compound time',c:'#22d3ee',pts:['Compound time: 6/8, 9/8, 12/8; demisemiquavers','Major and minor keys up to 4 sharps/flats','Technical names of scale degrees','Intervals with quality (major, minor, perfect) above the tonic','Transposition by an octave','Grouping notes and rests correctly'],lessons:['intervals','rhythm2','triads','circle']},
