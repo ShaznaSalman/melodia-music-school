@@ -18,3 +18,10 @@ function drillNotes(el){
     <div id="dStaff"></div><div class="feedback" id="dFb">Which note is this?</div>
     <div class="grid-btns" id="dBtns">${'CDEFGAB'.split('').map(n=>`<button class="btn" data-n="${n}">${n}</button>`).join('')}</div>
     <div class="stat"><div><b id="dS">0</b>Correct</div><div><b id="dT">0</b>Attempts</div><div><b id="dSt">0</b>Streak</div><div><b>${store.best.notes||0}</b>Best streak</div></div>
+  </div><div class="card grow"><h3>Memory tricks</h3><p class="hint" style="font-size:.95rem">
+    <b>Treble lines</b>: E G B D F — Every Good Boy Does Fine<br><b>Treble spaces</b>: F A C E<br><br><b>Bass lines</b>: G B D F A — Good Boys Do Fine Always<br><b>Bass spaces</b>: A C E G — All Cows Eat Grass<br><br>Landmarks: Middle C (ledger line), Treble G (2nd line), Bass F (4th line).</p></div></div>`;
+  const nextQ=()=>{let t;do{t=pick(POOLS[s.pool])}while(t===s.target);s.target=t;s.locked=false;
+    $('#dStaff').innerHTML=staffSVG([t],t<60||(s.pool==='bass'&&t===60)?'bass':'treble',{noStem:false});$('#dFb').textContent='Which note is this?';$('#dFb').className='feedback';$$('#dBtns .btn').forEach(b=>b.className='btn')};
+  const answer=(pcv,m,b)=>{if(s.locked)return;const strict=$('#dStrict').checked&&m!=null,ok=strict?m===s.target:pcv===s.target%12;s.total++;
+    if(ok){s.score++;s.streak++;s.locked=true;if(s.streak>(store.best.notes||0)){store.best.notes=s.streak;persist()}b?.classList.add('right');playNote(s.target,1,0,{hl:true});
+      $('#dFb').textContent='✅ '+midiName(s.target);$('#dFb').className='feedback good';addXP(s.streak%10===0?10:2,s.streak%10===0?`🔥 ${s.streak} in a row!`:'');later(nextQ,900)}
