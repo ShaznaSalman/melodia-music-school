@@ -25,3 +25,16 @@ function drillNotes(el){
   const answer=(pcv,m,b)=>{if(s.locked)return;const strict=$('#dStrict').checked&&m!=null,ok=strict?m===s.target:pcv===s.target%12;s.total++;
     if(ok){s.score++;s.streak++;s.locked=true;if(s.streak>(store.best.notes||0)){store.best.notes=s.streak;persist()}b?.classList.add('right');playNote(s.target,1,0,{hl:true});
       $('#dFb').textContent='✅ '+midiName(s.target);$('#dFb').className='feedback good';addXP(s.streak%10===0?10:2,s.streak%10===0?`🔥 ${s.streak} in a row!`:'');later(nextQ,900)}
+    else{s.streak=0;b?.classList.add('wrong');if(m!=null)markWrong(m);$('#dFb').textContent='❌ Try again';$('#dFb').className='feedback bad'}
+    $('#dS').textContent=s.score;$('#dT').textContent=s.total;$('#dSt').textContent=s.streak};
+  $$('#dBtns .btn').forEach(b=>b.onclick=()=>answer(toMidi(b.dataset.n+'4')%12,null,b));
+  noteHandler=m=>answer(m%12,m);
+  $('#dPool').onchange=e=>{s.pool=e.target.value;nextQ()};$('#dHear').onclick=()=>playNote(s.target);$('#dSkip').onclick=()=>{s.streak=0;nextQ()};
+  nextQ();
+}
+/* ----- Key signature drill ----- */
+function keySigSVG(n,sharp){
+  const base=110,sp=12,pos=sharp?[77,72,79,74,69,76,71]:[71,76,69,74,67,72,65];
+  let s='';for(let i=0;i<5;i++)s+=`<line x1="14" x2="300" y1="${base-i*sp}" y2="${base-i*sp}" stroke="#2e2a4f" stroke-width="1.6"/>`;
+  s+=`<text x="18" y="${base+12}" font-size="90" fill="#2e2a4f" font-family="serif">𝄞</text>`;
+  for(let i=0;i<n;i++){const m=pos[i],d=(Math.floor(m/12)-1)*7+LETTER[m%12],y=base-(d-30)*sp/2;s+=`<text x="${90+i*18}" y="${y+(sharp?8:4)}" font-size="${sharp?28:30}" fill="#1e1b4b" font-family="serif">${sharp?'♯':'♭'}</text>`}
