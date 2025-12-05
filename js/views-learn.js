@@ -38,3 +38,14 @@ function keySigSVG(n,sharp){
   let s='';for(let i=0;i<5;i++)s+=`<line x1="14" x2="300" y1="${base-i*sp}" y2="${base-i*sp}" stroke="#2e2a4f" stroke-width="1.6"/>`;
   s+=`<text x="18" y="${base+12}" font-size="90" fill="#2e2a4f" font-family="serif">𝄞</text>`;
   for(let i=0;i<n;i++){const m=pos[i],d=(Math.floor(m/12)-1)*7+LETTER[m%12],y=base-(d-30)*sp/2;s+=`<text x="${90+i*18}" y="${y+(sharp?8:4)}" font-size="${sharp?28:30}" fill="#1e1b4b" font-family="serif">${sharp?'♯':'♭'}</text>`}
+  return`<svg class="staff" viewBox="0 0 320 170" style="max-width:380px">${s}</svg>`;
+}
+function drillKeys(el){
+  setCrumbs([['Theory','theory'],['Key Signature Drill','']]);
+  const MAJ={s:['C','G','D','A','E','B','F♯','C♯'],f:['C','F','B♭','E♭','A♭','D♭','G♭','C♭']},MIN={s:['A','E','B','F♯','C♯','G♯','D♯','A♯'],f:['A','D','G','C','F','B♭','E♭','A♭']};
+  const s={score:0,total:0,cur:null,locked:false};
+  el.innerHTML=`<h1>♯♭ Key Signature Drill</h1><p class="sub">Look at the key signature and choose the key. Tip: sharps → one semitone above the last sharp; flats → the second-to-last flat.</p>
+  <div class="card"><div class="row c"><label class="tog">Level <select id="kLv"><option value="3">Easy (0–3)</option><option value="5">Medium (0–5)</option><option value="7" selected>Hard (all)</option></select></label>
+  <label class="tog">Ask for <select id="kMode"><option value="maj">Major key</option><option value="min">Relative minor key</option><option value="mix">Mixed</option></select></label></div>
+  <div id="kStaff" style="margin:14px 0"></div><h3 id="kQ"></h3><div class="grid-btns" id="kBtns"></div><div class="feedback" id="kFb"></div>
+  <div class="stat"><div><b id="kS">0</b>Correct</div><div><b id="kT">0</b>Attempts</div></div></div>`;
