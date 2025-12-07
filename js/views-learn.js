@@ -49,3 +49,11 @@ function drillKeys(el){
   <label class="tog">Ask for <select id="kMode"><option value="maj">Major key</option><option value="min">Relative minor key</option><option value="mix">Mixed</option></select></label></div>
   <div id="kStaff" style="margin:14px 0"></div><h3 id="kQ"></h3><div class="grid-btns" id="kBtns"></div><div class="feedback" id="kFb"></div>
   <div class="stat"><div><b id="kS">0</b>Correct</div><div><b id="kT">0</b>Attempts</div></div></div>`;
+  const nextQ=()=>{const n=rand(0,+$('#kLv').value),sh=n===0||Math.random()<.5,k=sh?'s':'f',mode=$('#kMode').value==='mix'?pick(['maj','min']):$('#kMode').value;
+    const ans=(mode==='maj'?MAJ:MIN)[k][n]+(mode==='maj'?' major':' minor');s.cur=ans;s.locked=false;
+    $('#kStaff').innerHTML=keySigSVG(n,sh);$('#kQ').textContent=`Which ${mode==='maj'?'MAJOR':'MINOR'} key has this signature?`;
+    const pool=[...new Set([...(mode==='maj'?MAJ:MIN).s,...(mode==='maj'?MAJ:MIN).f])].map(x=>x+(mode==='maj'?' major':' minor')).filter(x=>x!==ans);
+    const opts=shuffle([ans,...shuffle(pool).slice(0,5)]);
+    $('#kBtns').innerHTML=opts.map(o=>`<button class="btn">${o}</button>`).join('');$('#kFb').textContent='';
+    $$('#kBtns .btn').forEach(b=>b.onclick=()=>{if(s.locked)return;s.total++;if(b.textContent===ans){s.score++;s.locked=true;b.classList.add('right');$('#kFb').textContent='✅ Correct!';$('#kFb').className='feedback good';addXP(3);later(nextQ,1000)}else{b.classList.add('wrong');$('#kFb').textContent='❌ Not quite';$('#kFb').className='feedback bad'}
+      $('#kS').textContent=s.score;$('#kT').textContent=s.total})};
