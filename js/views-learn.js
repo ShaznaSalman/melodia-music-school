@@ -57,3 +57,15 @@ function drillKeys(el){
     $('#kBtns').innerHTML=opts.map(o=>`<button class="btn">${o}</button>`).join('');$('#kFb').textContent='';
     $$('#kBtns .btn').forEach(b=>b.onclick=()=>{if(s.locked)return;s.total++;if(b.textContent===ans){s.score++;s.locked=true;b.classList.add('right');$('#kFb').textContent='✅ Correct!';$('#kFb').className='feedback good';addXP(3);later(nextQ,1000)}else{b.classList.add('wrong');$('#kFb').textContent='❌ Not quite';$('#kFb').className='feedback bad'}
       $('#kS').textContent=s.score;$('#kT').textContent=s.total})};
+  $('#kLv').onchange=$('#kMode').onchange=nextQ;nextQ();
+}
+
+/* ======================= INSTRUMENTS ======================= */
+function instProgress(i){const all=['basic','inter','adv'].flatMap(k=>i.levels[k].map((_,n)=>k+n));const d=store.inst[i.id]||{};return[all.filter(k=>d[k]).length,all.length]}
+function instTuning(T,I){
+  const snd=I.sound==='piano'?'piano':I.sound;
+  T.innerHTML=`<div class="row"><div class="card grow"><h3>🔊 Reference notes</h3><p class="hint">Click to hear each target pitch. Tick “Loop” to repeat it while you tune by ear.</p>
+    <div class="strbtns" style="justify-content:flex-start">${I.tuning.strings.map(([l,m],i)=>`<button class="btn" data-ref="${i}">${l}</button>`).join('')}</div>
+    <label class="tog" style="margin-top:12px"><input type="checkbox" id="refLoop"> Loop reference note</label>
+    ${I.tuning.alts?`<h3 style="margin-top:20px">Alternate tunings</h3><div class="chips">${I.tuning.alts.map(([n,s])=>`<button class="play" data-arp="${s}" data-inst="${snd}">${n}: ${s.replace(/\d/g,'')}</button>`).join('')}</div>`:''}
+    <div class="row" style="margin-top:20px"><a class="btn primary" href="#/tools/tuner/${I.id}">🎙️ Open microphone tuner for ${I.name}</a></div></div>
