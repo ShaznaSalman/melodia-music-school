@@ -69,3 +69,13 @@ function instTuning(T,I){
     <label class="tog" style="margin-top:12px"><input type="checkbox" id="refLoop"> Loop reference note</label>
     ${I.tuning.alts?`<h3 style="margin-top:20px">Alternate tunings</h3><div class="chips">${I.tuning.alts.map(([n,s])=>`<button class="play" data-arp="${s}" data-inst="${snd}">${n}: ${s.replace(/\d/g,'')}</button>`).join('')}</div>`:''}
     <div class="row" style="margin-top:20px"><a class="btn primary" href="#/tools/tuner/${I.id}">🎙️ Open microphone tuner for ${I.name}</a></div></div>
+   <div class="card grow lbody"><h3 style="margin-top:0">How to tune</h3>${I.tuning.html}</div></div>`;
+  let loopT=null;onLeave(()=>clearInterval(loopT));
+  $$('[data-ref]',T).forEach(b=>b.onclick=()=>{clearInterval(loopT);stopSound();const[l,m]=I.tuning.strings[+b.dataset.ref];
+    const play=()=>m==null?playChord([60,64,67],2.5):playNote(m,2.6,0,{inst:snd,vol:.35});play();if($('#refLoop').checked)loopT=setInterval(play,2800)});
+  $('#refLoop').onchange=e=>{if(!e.target.checked){clearInterval(loopT);}};
+}
+function instSongs(T,I){
+  T.innerHTML=`<p class="sub">Songs worth learning on ${I.name}, from easy to challenging. Each link searches YouTube for a tutorial.</p>
+   ${['basic','inter','adv'].map(k=>{const ss=I.songs.filter(s=>s[1]===k);return ss.length?`<h3 style="margin-top:16px">${lvBadge(k)} ${LEVELS[k].n}</h3><div class="grid sm">${ss.map(([n])=>`<a class="yt" href="${ytUrl(n+' '+(I.id==='voice'?'singing lesson':I.name+' tutorial'))}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>`:''}).join('')}
+   <div class="card" style="margin-top:22px"><h3>Practise inside Melodia</h3><div class="row"><a class="btn" href="#/songs/melody">🎹 Melody practice</a><a class="btn" href="#/songs/playalong">🎸 Chord play-along</a><a class="btn" href="#/songs/library">📚 Full song library</a></div></div>`}
