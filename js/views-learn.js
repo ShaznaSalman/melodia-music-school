@@ -79,3 +79,14 @@ function instSongs(T,I){
   T.innerHTML=`<p class="sub">Songs worth learning on ${I.name}, from easy to challenging. Each link searches YouTube for a tutorial.</p>
    ${['basic','inter','adv'].map(k=>{const ss=I.songs.filter(s=>s[1]===k);return ss.length?`<h3 style="margin-top:16px">${lvBadge(k)} ${LEVELS[k].n}</h3><div class="grid sm">${ss.map(([n])=>`<a class="yt" href="${ytUrl(n+' '+(I.id==='voice'?'singing lesson':I.name+' tutorial'))}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>`:''}).join('')}
    <div class="card" style="margin-top:22px"><h3>Practise inside Melodia</h3><div class="row"><a class="btn" href="#/songs/melody">🎹 Melody practice</a><a class="btn" href="#/songs/playalong">🎸 Chord play-along</a><a class="btn" href="#/songs/library">📚 Full song library</a></div></div>`}
+function instVideos(T,I){T.innerHTML=`<div class="row"><div class="card grow"><h3>📺 Recommended video topics</h3>${ytList(I.yt)}</div>
+  <div class="card grow"><h3>Lesson-by-lesson videos</h3>${ytList(['basic','inter','adv'].flatMap(k=>I.levels[k].map(L=>[`${LEVELS[k].n}: ${L.t}`,`${I.name} ${L.t} lesson`])))}</div></div><p class="hint" style="margin-top:10px">Links open YouTube search results in a new tab so you can choose a teacher whose style you like.</p>`}
+
+/* ----- interactive tab ----- */
+function instPlay(T,I){
+  if(I.drums)return drumKit(T);
+  if(I.voice)return voiceTools(T);
+  if(I.id==='piano')return pianoTools(T);
+  if(I.id==='flute')return fluteTools(T);
+  T.innerHTML=`<div class="card" id="gjam"></div>${I.chords?`<div class="card"><h3>Chord chart — click to strum</h3><div class="chordgrid" id="cgrid"></div></div><div class="card" id="strum"></div>`:''}
+   <div class="card"><h3>${I.fretless?'Fingerboard map (no frets — positions in semitones)':'Fretboard'} — click any note to hear it</h3><div id="fsel" class="row c" style="margin-bottom:10px"></div><div id="fb"></div></div>
