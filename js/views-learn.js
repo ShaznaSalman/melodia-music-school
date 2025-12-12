@@ -90,3 +90,14 @@ function instPlay(T,I){
   if(I.id==='flute')return fluteTools(T);
   T.innerHTML=`<div class="card" id="gjam"></div>${I.chords?`<div class="card"><h3>Chord chart — click to strum</h3><div class="chordgrid" id="cgrid"></div></div><div class="card" id="strum"></div>`:''}
    <div class="card"><h3>${I.fretless?'Fingerboard map (no frets — positions in semitones)':'Fretboard'} — click any note to hear it</h3><div id="fsel" class="row c" style="margin-bottom:10px"></div><div id="fb"></div></div>
+   ${I.id==='bass'?`<div class="card"><h3>Bass patterns</h3><p class="hint">Root–5th–octave on A: ${ps('Play','A1:.5 E2:.5 A2:.5 E2:.5 A1:.5 E2:.5 A2:.5 E2:.5',100,'data-inst="bass"')} · Walking line C–F: ${ps('Play','C2 E2 G2 B1 A1 C2 E2 E2',120,'data-inst="bass"')}</p><a class="btn" href="#/tools/drums/rock">🥁 Jam with the drum machine</a></div>`:''}`;
+  if(I.chords){const dict=I.chords==='guitar'?GUITAR_CHORDS:UKE_CHORDS;
+    $('#cgrid').innerHTML=Object.entries(dict).map(([n,f])=>`<div class="cbox" data-c="${esc(n)}">${chordBox(n,f)}</div>`).join('');
+    $$('#cgrid .cbox').forEach(b=>b.onclick=()=>{const ms=chordMidis(dict[b.dataset.c],I.strings);ms.forEach((m,k)=>playNote(m,2,k*.03,{inst:'guitar',vol:.25,hl:false}));fbApi.mark([],-1);fbApi.markCells(dict[b.dataset.c].map((f,s)=>[s,f]).filter(([,f])=>f>=0))});
+    strumPlayer($('#strum'),I)}
+  const fbApi=fretboard($('#fb'),I.strings,{frets:I.fretless?12:15,inst:I.sound});
+  fretSelect($('#fsel'),fbApi);
+  stringJam($('#gjam'),I,fbApi);
+}
+function fretSelect(el,api){
+  el.innerHTML=`<label class="tog">Root <select id="fsRoot">${NAMES.map((n,i)=>`<option value="${i}" ${i===9?'selected':''}>${n}</option>`).join('')}</select></label>
