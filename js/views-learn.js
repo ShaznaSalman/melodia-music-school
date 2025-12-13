@@ -101,3 +101,13 @@ function instPlay(T,I){
 }
 function fretSelect(el,api){
   el.innerHTML=`<label class="tog">Root <select id="fsRoot">${NAMES.map((n,i)=>`<option value="${i}" ${i===9?'selected':''}>${n}</option>`).join('')}</select></label>
+   <label class="tog">Show <select id="fsType"><option value="">Nothing</option><option value="all">All notes</option><optgroup label="Scales">${Object.keys(SCALES).map(s=>`<option value="s:${s}" ${s==='Minor pentatonic'?'selected':''}>${s}</option>`).join('')}</optgroup><optgroup label="Chords">${Object.entries(CHORDS).map(([k,c])=>`<option value="c:${k}">${c.n}</option>`).join('')}</optgroup></select></label>
+   <span class="hint">Gold = root.</span>`;
+  const upd=()=>{const r=+$('#fsRoot').value,t=$('#fsType').value;if(!t)return api.mark([],-1);if(t==='all')return api.mark([...Array(12).keys()],-1);
+    const iv=t.startsWith('s:')?SCALES[t.slice(2)]:CHORDS[t.slice(2)].iv;api.mark(iv.map(i=>(r+i)%12),r)};
+  $('#fsRoot').onchange=$('#fsType').onchange=upd;upd();
+}
+function strumPlayer(el,I){
+  const dict=I.chords==='guitar'?GUITAR_CHORDS:UKE_CHORDS,def=I.chords==='guitar'?['G','Em','C','D']:['C','Am','F','G'],names=Object.keys(dict);
+  el.innerHTML=`<h3>🎶 Strumming trainer</h3><p class="hint">Pick 4 chords and a pattern. D = down-strum, U = up-strum, – = miss the strings (keep your hand moving!).</p>
+  <div class="row c">${def.map((c,i)=>`<select data-sc="${i}">${names.map(n=>`<option ${n===c?'selected':''}>${n}</option>`).join('')}</select>`).join('')}
