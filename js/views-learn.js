@@ -111,3 +111,13 @@ function strumPlayer(el,I){
   const dict=I.chords==='guitar'?GUITAR_CHORDS:UKE_CHORDS,def=I.chords==='guitar'?['G','Em','C','D']:['C','Am','F','G'],names=Object.keys(dict);
   el.innerHTML=`<h3>🎶 Strumming trainer</h3><p class="hint">Pick 4 chords and a pattern. D = down-strum, U = up-strum, – = miss the strings (keep your hand moving!).</p>
   <div class="row c">${def.map((c,i)=>`<select data-sc="${i}">${names.map(n=>`<option ${n===c?'selected':''}>${n}</option>`).join('')}</select>`).join('')}
+   <select id="spat">${STRUM_PATTERNS.map(([n,p],i)=>`<option value="${i}">${n} (${p})</option>`).join('')}</select>
+   <label class="tog">Tempo <input type="range" id="sbpm" min="50" max="140" value="80"><b id="sbv">80</b></label><button class="btn primary" id="sgo">▶ Play</button></div>
+  <div class="bars" id="sbars"></div><div class="chips" id="sslots" style="font-size:1.3rem;font-weight:800"></div>`;
+  const chords=()=>$$('[data-sc]',el).map(s=>s.value);let pat=STRUM_PATTERNS[0][1];
+  const draw=(bar=-1,slot=-1)=>{$('#sbars').innerHTML=chords().map((c,i)=>`<div class="bar${i===bar?' cur':''}">${c}</div>`).join('');$('#sslots').innerHTML=pat.split('').map((p,i)=>`<span class="chip${i===slot?' next':''}">${p}</span>`).join('')};
+  $('#spat').onchange=e=>{pat=STRUM_PATTERNS[+e.target.value][1];draw()};$$('[data-sc]',el).forEach(s=>s.onchange=()=>draw());
+  $('#sbpm').oninput=e=>$('#sbv').textContent=e.target.value;
+  const L=looper(()=>60/+$('#sbpm').value/2,(i,w)=>{const len=pat.length,slot=i%len,bar=Math.floor(i/len)%4,p=pat[slot];
+    const ms=chordMidis(dict[chords()[bar]],I.strings);
+    if(p==='D')ms.forEach((m,k)=>playNote(m,.9,w+k*.012,{inst:'guitar',vol:.22,hl:false}));
