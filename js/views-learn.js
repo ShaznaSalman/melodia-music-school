@@ -132,3 +132,10 @@ function pianoTools(T){
     <div class="row"><button class="btn" id="pp5">RH five-finger C position</button><button class="btn" id="ppL">LH five-finger C position</button><button class="btn" id="ppC">Chords: C – F – G (LH)</button><button class="btn" id="ppX">Clear</button></div>
     <h3 style="margin-top:18px">Scale fingering (C, G, D, A, E major)</h3><table class="simple"><tr><th>Hand</th><th>Fingering (1 octave)</th></tr><tr><td>Right</td><td>1 2 3 · 1 2 3 4 · 5</td></tr><tr><td>Left</td><td>5 4 3 2 1 · 3 2 1</td></tr></table>
     <p class="hint" style="margin-top:8px">F major RH: 1 2 3 4 · 1 2 3 4. Thumb passes under smoothly — keep the wrist level.</p></div>
+   <div class="card grow"><h3>Practise with these tools</h3><div class="grid sm">
+    <a class="tile" href="#/songs/melody"><span class="ic">⭐</span><b>Melody practice</b><small>Follow the glowing keys</small></a><a class="tile" href="#/theory/drill"><span class="ic">🎼</span><b>Note reading</b><small>Sight-reading speed</small></a>
+    <a class="tile" href="#/tools/chords"><span class="ic">🎶</span><b>Chord finder</b><small>Any chord + inversions</small></a><a class="tile" href="#/tools/scales"><span class="ic">🪜</span><b>Scale explorer</b><small>All scales & modes</small></a>
+    <a class="tile" href="#/songs/playalong"><span class="ic">🎸</span><b>Play-along</b><small>Accompany chord progressions</small></a><a class="tile" href="#/tools/freeplay"><span class="ic">🎙️</span><b>Record yourself</b><small>Free play & playback</small></a></div></div></div>`;
+  $('#pp5').onclick=()=>{clearHl('hl');hl([60,62,64,65,67]);ps&&playSeq(parseSeq('C4:.5 D4:.5 E4:.5 F4:.5 G4:1'),.5)};
+  $('#ppL').onclick=()=>{clearHl('hl');hl([48,50,52,53,55]);playSeq(parseSeq('C3:.5 D3:.5 E3:.5 F3:.5 G3:1'),.5)};
+  $('#ppC').onclick=()=>{clearHl('hl');let t=0;[[48,52,55],[48,53,57],[47,50,55],[48,52,55]].forEach(c=>{later(()=>{clearHl('hl');hl(c)},t*1000);playChord(c,1,t);t+=1.1})};
