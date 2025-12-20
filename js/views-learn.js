@@ -121,3 +121,14 @@ function strumPlayer(el,I){
   const L=looper(()=>60/+$('#sbpm').value/2,(i,w)=>{const len=pat.length,slot=i%len,bar=Math.floor(i/len)%4,p=pat[slot];
     const ms=chordMidis(dict[chords()[bar]],I.strings);
     if(p==='D')ms.forEach((m,k)=>playNote(m,.9,w+k*.012,{inst:'guitar',vol:.22,hl:false}));
+    if(p==='U')ms.slice(-4).reverse().forEach((m,k)=>playNote(m,.6,w+k*.012,{inst:'guitar',vol:.14,hl:false}));
+    if(slot%2===0)drum(slot===0?'accent':'click',w,.4);
+    later(()=>draw(bar,slot),w*1000)});
+  $('#sgo').onclick=()=>{if(L.running){L.stop();$('#sgo').textContent='▶ Play';draw()}else{L.start();$('#sgo').textContent='■ Stop'}};
+  onLeave(()=>L.stop());draw();
+}
+function pianoTools(T){
+  T.innerHTML=`<div class="row"><div class="card grow"><h3>Hand positions</h3><p class="hint" style="margin-bottom:10px">Highlights appear on the piano below.</p>
+    <div class="row"><button class="btn" id="pp5">RH five-finger C position</button><button class="btn" id="ppL">LH five-finger C position</button><button class="btn" id="ppC">Chords: C – F – G (LH)</button><button class="btn" id="ppX">Clear</button></div>
+    <h3 style="margin-top:18px">Scale fingering (C, G, D, A, E major)</h3><table class="simple"><tr><th>Hand</th><th>Fingering (1 octave)</th></tr><tr><td>Right</td><td>1 2 3 · 1 2 3 4 · 5</td></tr><tr><td>Left</td><td>5 4 3 2 1 · 3 2 1</td></tr></table>
+    <p class="hint" style="margin-top:8px">F major RH: 1 2 3 4 · 1 2 3 4. Thumb passes under smoothly — keep the wrist level.</p></div>
