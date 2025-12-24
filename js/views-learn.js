@@ -139,3 +139,14 @@ function pianoTools(T){
   $('#pp5').onclick=()=>{clearHl('hl');hl([60,62,64,65,67]);ps&&playSeq(parseSeq('C4:.5 D4:.5 E4:.5 F4:.5 G4:1'),.5)};
   $('#ppL').onclick=()=>{clearHl('hl');hl([48,50,52,53,55]);playSeq(parseSeq('C3:.5 D3:.5 E3:.5 F3:.5 G3:1'),.5)};
   $('#ppC').onclick=()=>{clearHl('hl');let t=0;[[48,52,55],[48,53,57],[47,50,55],[48,52,55]].forEach(c=>{later(()=>{clearHl('hl');hl(c)},t*1000);playChord(c,1,t);t+=1.1})};
+  $('#ppX').onclick=()=>clearHl('hl');
+}
+function fluteTools(T){
+  T.innerHTML=`<div class="row"><div class="card grow"><h3>First notes (left hand)</h3><table class="simple"><tr><th>Note</th><th>Fingers down</th><th>Hear</th></tr>
+    <tr><td>B4</td><td>Left thumb (B key) + left index · right pinky on E♭ key</td><td>${ps('Play','B4:3',100,'data-inst="flute"')}</td></tr>
+    <tr><td>A4</td><td>Left thumb + left index + middle · right pinky</td><td>${ps('Play','A4:3',100,'data-inst="flute"')}</td></tr>
+    <tr><td>G4</td><td>Left thumb + left index + middle + ring · right pinky</td><td>${ps('Play','G4:3',100,'data-inst="flute"')}</td></tr>
+    <tr><td>C5</td><td>Left index only · right pinky</td><td>${ps('Play','C5:3',100,'data-inst="flute"')}</td></tr></table>
+    <p class="hint" style="margin-top:8px">Check a fingering chart video for the full range — see the Videos tab.</p>
+    <h3 style="margin-top:16px">First tune: ${ps('B A G','B4 A4 G4:2 B4 A4 G4:2 G4:.5 G4:.5 G4:.5 G4:.5 A4:.5 A4:.5 A4:.5 A4:.5 B4 A4 G4:2',100,'data-inst="flute"')}</h3></div>
+   <div class="card grow"><h3>🎯 Long-tone challenge</h3><p class="hint">Play one steady note into your microphone. We time how long you hold it in tune (±30 cents).</p>
