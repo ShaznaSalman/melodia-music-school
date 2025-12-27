@@ -150,3 +150,10 @@ function fluteTools(T){
     <p class="hint" style="margin-top:8px">Check a fingering chart video for the full range — see the Videos tab.</p>
     <h3 style="margin-top:16px">First tune: ${ps('B A G','B4 A4 G4:2 B4 A4 G4:2 G4:.5 G4:.5 G4:.5 G4:.5 A4:.5 A4:.5 A4:.5 A4:.5 B4 A4 G4:2',100,'data-inst="flute"')}</h3></div>
    <div class="card grow"><h3>🎯 Long-tone challenge</h3><p class="hint">Play one steady note into your microphone. We time how long you hold it in tune (±30 cents).</p>
+    <div class="tuner"><div class="tnote" id="ltNote">–</div><div class="gauge" id="ltG"><div class="mid"></div><div class="needle"></div></div><h2 id="ltTime">0.0 s</h2><div class="hint">Best: <b id="ltBest">${(store.best.longtone||0).toFixed(1)}</b> s</div></div>
+    <button class="btn primary" id="ltGo">🎙️ Start listening</button><p class="hint" id="ltErr"></p>
+    <h3 style="margin-top:16px">Drone</h3><p class="hint">Hold a reference note to practise intonation against.</p><div class="chips">${['F4','G4','A4','Bb4','C5'].map(n=>`<button class="btn sm" data-drone="${n}">${n}</button>`).join('')}<button class="btn sm" id="dStop">■ Stop</button></div></div></div>`;
+  $$('[data-drone]',T).forEach(b=>b.onclick=()=>{stopSound();playNote(toMidi(b.dataset.drone),30,0,{inst:'organ',vol:.25})});$('#dStop').onclick=stopSound;
+  let stop=null,start=0,cur=null;onLeave(()=>stop?.());
+  $('#ltGo').onclick=async()=>{if(stop){stop();stop=null;$('#ltGo').textContent='🎙️ Start listening';return}
+    try{stop=await startPitch(f=>{if(f<0){cur=null;start=0;$('#ltNote').textContent='–';return}const{m,cents}=freqToNote(f);$('#ltNote').innerHTML=midiName(m)+` <small>${cents>0?'+':''}${cents}¢</small>`;setGauge($('#ltG'),cents);
