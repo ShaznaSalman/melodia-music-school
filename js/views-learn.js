@@ -157,3 +157,13 @@ function fluteTools(T){
   let stop=null,start=0,cur=null;onLeave(()=>stop?.());
   $('#ltGo').onclick=async()=>{if(stop){stop();stop=null;$('#ltGo').textContent='🎙️ Start listening';return}
     try{stop=await startPitch(f=>{if(f<0){cur=null;start=0;$('#ltNote').textContent='–';return}const{m,cents}=freqToNote(f);$('#ltNote').innerHTML=midiName(m)+` <small>${cents>0?'+':''}${cents}¢</small>`;setGauge($('#ltG'),cents);
+      if(Math.abs(cents)<=30&&m===cur){const t=(performance.now()-start)/1000;$('#ltTime').textContent=t.toFixed(1)+' s';if(t>(store.best.longtone||0)){store.best.longtone=t;$('#ltBest').textContent=t.toFixed(1);persist()}}else{cur=m;start=performance.now()}});$('#ltGo').textContent='■ Stop';$('#ltErr').textContent=''}
+    catch(e){$('#ltErr').textContent=micError(e)}};
+}
+function setGauge(g,c){c=Math.max(-50,Math.min(50,c));$('.needle',g).style.left=`calc(${50+c}% - 2px)`;g.classList.toggle('intune',Math.abs(c)<=5)}
+function micError(e){return'⚠️ Microphone not available ('+(e.name||e.message)+'). Allow microphone access in your browser (click the 🔒/🎤 icon in the address bar). Chrome or Edge work best. If opened as a file and blocked, try another browser.'}
+
+/* ----- drums ----- */
+function drumKit(T){
+  const PADS=[['Kick','kick','a'],['Snare','snare','s'],['Hi-hat','hat','d'],['Open hat','ohat','f'],['Clap','clap','g'],['Tom','tom','h'],['Crash','crash','j'],['Ride','ride','k']];
+  T.innerHTML=`<div class="card"><h3>🥁 Virtual drum kit</h3><p class="hint">Click the pads or use keys <b>A S D F G H J K</b>.</p>
