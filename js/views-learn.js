@@ -167,3 +167,9 @@ function micError(e){return'⚠️ Microphone not available ('+(e.name||e.messag
 function drumKit(T){
   const PADS=[['Kick','kick','a'],['Snare','snare','s'],['Hi-hat','hat','d'],['Open hat','ohat','f'],['Clap','clap','g'],['Tom','tom','h'],['Crash','crash','j'],['Ride','ride','k']];
   T.innerHTML=`<div class="card"><h3>🥁 Virtual drum kit</h3><p class="hint">Click the pads or use keys <b>A S D F G H J K</b>.</p>
+   <div class="grid sm" style="margin-top:12px">${PADS.map(([n,t,k])=>`<button class="tile" data-pad="${t}" style="text-align:center;padding:26px 10px"><b style="font-size:1.2rem">${n}</b><small>key ${k.toUpperCase()}</small></button>`).join('')}</div></div>
+   <div class="card"><h3>Rudiments — the alphabet of drumming</h3><table class="simple"><tr><th>Rudiment</th><th>Sticking</th><th>Tip</th><th></th></tr>${RUDIMENTS.map(([n,s,d],i)=>`<tr><td><b>${n}</b></td><td><code>${s}</code></td><td class="hint">${d}</td><td><button class="btn sm" data-rud="${i}">▶</button></td></tr>`).join('')}</table>
+   <p class="hint" style="margin-top:8px">Capital = main stroke, small letter = quiet grace note. Practise at 60 BPM, then speed up gradually.</p></div>
+   <div class="card"><h3>Grooves to learn</h3><div class="chips">${Object.entries(DRUM_PRESETS).map(([k,p])=>`<a class="btn sm" href="#/tools/drums/${k}">${p.name}</a>`).join('')}</div></div>`;
+  const hit=t=>{drum(t);const b=$(`[data-pad="${t}"]`,T);b.style.borderColor='var(--accent2)';later(()=>b.style.borderColor='',120)};
+  $$('[data-pad]',T).forEach(b=>b.addEventListener('pointerdown',()=>hit(b.dataset.pad)));
