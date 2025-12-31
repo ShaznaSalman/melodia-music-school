@@ -173,3 +173,14 @@ function drumKit(T){
    <div class="card"><h3>Grooves to learn</h3><div class="chips">${Object.entries(DRUM_PRESETS).map(([k,p])=>`<a class="btn sm" href="#/tools/drums/${k}">${p.name}</a>`).join('')}</div></div>`;
   const hit=t=>{drum(t);const b=$(`[data-pad="${t}"]`,T);b.style.borderColor='var(--accent2)';later(()=>b.style.borderColor='',120)};
   $$('[data-pad]',T).forEach(b=>b.addEventListener('pointerdown',()=>hit(b.dataset.pad)));
+  keyOverride=ch=>{const p=PADS.find(x=>x[2]===ch);if(p){hit(p[1]);return true}return false};
+  $$('[data-rud]',T).forEach(b=>b.onclick=()=>{const toks=RUDIMENTS[+b.dataset.rud][1].split(/\s+/);let t=0;const step=60/90/2;
+    toks.forEach(k=>{const graces=k.length-1;for(let g=0;g<graces;g++)drum('snare',t-(graces-g)*.035,.25);drum('snare',t,1);t+=step})});
+}
+/* ----- voice ----- */
+function voiceTools(T){
+  const PAT={'5-note scale':[0,2,4,5,7,5,4,2,0],'Arpeggio 1-3-5-8':[0,4,7,12,7,4,0],'Octave scale':[0,2,4,5,7,9,11,12,11,9,7,5,4,2,0],'Thirds (1-3-2-4-3-5…)':[0,4,2,5,4,7,5,4,2,0],'Siren 1-5-8':[0,7,12,7,0]};
+  T.innerHTML=`<div class="row"><div class="card grow"><h3>🔥 Warm-up player</h3><p class="hint">Sing along on "ma", "nee", a lip trill or a hum. Each repetition moves up (or down) a semitone.</p>
+    <div class="row c" style="margin:12px 0"><select id="vPat">${Object.keys(PAT).map(p=>`<option>${p}</option>`).join('')}</select>
+    <label class="tog">Start <select id="vStart">${[48,50,52,53,55,57,59,60,62,64,65,67].map(m=>`<option value="${m}" ${m===55?'selected':''}>${midiName(m)}</option>`).join('')}</select></label>
+    <label class="tog">Steps <input type="number" id="vReps" value="5" min="1" max="12" style="width:60px"></label><select id="vDir"><option value="1">Going up</option><option value="-1">Going down</option></select>
