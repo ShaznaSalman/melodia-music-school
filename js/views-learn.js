@@ -184,3 +184,8 @@ function voiceTools(T){
     <div class="row c" style="margin:12px 0"><select id="vPat">${Object.keys(PAT).map(p=>`<option>${p}</option>`).join('')}</select>
     <label class="tog">Start <select id="vStart">${[48,50,52,53,55,57,59,60,62,64,65,67].map(m=>`<option value="${m}" ${m===55?'selected':''}>${midiName(m)}</option>`).join('')}</select></label>
     <label class="tog">Steps <input type="number" id="vReps" value="5" min="1" max="12" style="width:60px"></label><select id="vDir"><option value="1">Going up</option><option value="-1">Going down</option></select>
+    <button class="btn primary" id="vGo">▶ Start</button><button class="btn" onclick="stopSound()">■</button></div>
+    <h3 style="margin-top:14px">Voice types</h3><table class="simple">${VOICE_TYPES.map(v=>`<tr><td><b>${v[0]}</b></td><td>${v[1]}</td><td class="hint">${v[2]}</td></tr>`).join('')}</table></div>
+   <div class="card grow"><h3>🎯 Pitch match</h3><p class="hint">Press "Play target", hum/sing it back. Hold within ±25 cents for 1 second to score.</p>
+    <div class="row c" style="margin:10px 0"><label class="tog">Range <select id="pmR"><option value="48,64">Low (C3–E4)</option><option value="55,72" selected>Middle (G3–C5)</option><option value="60,79">High (C4–G5)</option></select></label><button class="btn" id="pmPlay">🔊 Play target</button><button class="btn primary" id="pmGo">🎙️ Start listening</button></div>
+    <div class="tuner"><div class="hint">Target: <b id="pmT" style="font-size:1.3rem;color:var(--gold)">–</b></div><div class="tnote" id="pmN">–</div><div class="gauge" id="pmG"><div class="mid"></div><div class="needle"></div></div><div class="feedback" id="pmFb"></div><div class="hint">Matched: <b id="pmS">0</b></div></div>
