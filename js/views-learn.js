@@ -189,3 +189,10 @@ function voiceTools(T){
    <div class="card grow"><h3>🎯 Pitch match</h3><p class="hint">Press "Play target", hum/sing it back. Hold within ±25 cents for 1 second to score.</p>
     <div class="row c" style="margin:10px 0"><label class="tog">Range <select id="pmR"><option value="48,64">Low (C3–E4)</option><option value="55,72" selected>Middle (G3–C5)</option><option value="60,79">High (C4–G5)</option></select></label><button class="btn" id="pmPlay">🔊 Play target</button><button class="btn primary" id="pmGo">🎙️ Start listening</button></div>
     <div class="tuner"><div class="hint">Target: <b id="pmT" style="font-size:1.3rem;color:var(--gold)">–</b></div><div class="tnote" id="pmN">–</div><div class="gauge" id="pmG"><div class="mid"></div><div class="needle"></div></div><div class="feedback" id="pmFb"></div><div class="hint">Matched: <b id="pmS">0</b></div></div>
+    <h3>📏 Range finder</h3><p class="hint">While listening, sing your lowest and highest comfortable notes.</p><p>Lowest: <b id="rLo">–</b> · Highest: <b id="rHi">–</b> <button class="btn sm" id="rReset">Reset</button></p><p class="hint" id="rType"></p><p class="hint" id="pmErr"></p></div></div>`;
+  $('#vGo').onclick=()=>{stopSound();const pat=PAT[$('#vPat').value],st=+$('#vStart').value,reps=+$('#vReps').value,dir=+$('#vDir').value;let t=0;
+    for(let r=0;r<reps;r++){const root=st+r*dir;playChord([root,root+4,root+7],.8,t,{inst:'piano',vol:.2});t+=1;pat.forEach(i=>{playNote(root+i,.42,t,{inst:'piano'});t+=.42});t+=.6}};
+  let target=null,stop=null,okSince=0,score=0,lo=null,hi=null,stab=[];onLeave(()=>stop?.());
+  const newT=()=>{const[a,b]=$('#pmR').value.split(',').map(Number);target=rand(a,b);$('#pmT').textContent=midiName(target);playNote(target,1.6,0,{inst:'piano'})};
+  $('#pmPlay').onclick=()=>{if(target==null)newT();else playNote(target,1.6,0,{inst:'piano'})};
+  $('#rReset').onclick=()=>{lo=hi=null;$('#rLo').textContent=$('#rHi').textContent='–';$('#rType').textContent=''};
