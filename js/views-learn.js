@@ -196,3 +196,11 @@ function voiceTools(T){
   const newT=()=>{const[a,b]=$('#pmR').value.split(',').map(Number);target=rand(a,b);$('#pmT').textContent=midiName(target);playNote(target,1.6,0,{inst:'piano'})};
   $('#pmPlay').onclick=()=>{if(target==null)newT();else playNote(target,1.6,0,{inst:'piano'})};
   $('#rReset').onclick=()=>{lo=hi=null;$('#rLo').textContent=$('#rHi').textContent='–';$('#rType').textContent=''};
+  $('#pmGo').onclick=async()=>{if(stop){stop();stop=null;$('#pmGo').textContent='🎙️ Start listening';return}if(target==null)newT();
+    try{stop=await startPitch(f=>{if(f<0){okSince=0;$('#pmN').textContent='–';stab=[];return}
+      const n=12*Math.log2(f/store.settings.a4)+69,m=Math.round(n);$('#pmN').innerHTML=midiName(m)+` <small>${Math.round(f)} Hz</small>`;
+      const diff=(n-target)*100;setGauge($('#pmG'),diff);
+      if(Math.abs(diff)<=25){if(!okSince)okSince=performance.now();if(performance.now()-okSince>1000){score++;$('#pmS').textContent=score;$('#pmFb').textContent='✅ Matched '+midiName(target)+'!';$('#pmFb').className='feedback good';addXP(3);okSince=0;later(newT,700)}}
+      else{okSince=0;$('#pmFb').textContent=diff>0?'⬇ A little lower':'⬆ A little higher';$('#pmFb').className='feedback'}
+      stab.push(m);if(stab.length>6)stab.shift();if(stab.length===6&&stab.every(x=>x===m)){if(lo==null||m<lo)lo=m;if(hi==null||m>hi)hi=m;$('#rLo').textContent=midiName(lo);$('#rHi').textContent=midiName(hi);
+        const mid=(lo+hi)/2;$('#rType').textContent=hi-lo<7?'Keep singing to measure more of your range…':`Your middle is around ${midiName(Math.round(mid))}. ${mid<52?'Likely bass/baritone.':mid<57?'Likely baritone/tenor.':mid<62?'Likely tenor/alto.':mid<66?'Likely alto/mezzo-soprano.':'Likely soprano.'} (A teacher can confirm by tone and comfort, not just range.)`}});
