@@ -204,3 +204,15 @@ function voiceTools(T){
       else{okSince=0;$('#pmFb').textContent=diff>0?'⬇ A little lower':'⬆ A little higher';$('#pmFb').className='feedback'}
       stab.push(m);if(stab.length>6)stab.shift();if(stab.length===6&&stab.every(x=>x===m)){if(lo==null||m<lo)lo=m;if(hi==null||m>hi)hi=m;$('#rLo').textContent=midiName(lo);$('#rHi').textContent=midiName(hi);
         const mid=(lo+hi)/2;$('#rType').textContent=hi-lo<7?'Keep singing to measure more of your range…':`Your middle is around ${midiName(Math.round(mid))}. ${mid<52?'Likely bass/baritone.':mid<57?'Likely baritone/tenor.':mid<62?'Likely tenor/alto.':mid<66?'Likely alto/mezzo-soprano.':'Likely soprano.'} (A teacher can confirm by tone and comfort, not just range.)`}});
+      $('#pmGo').textContent='■ Stop';$('#pmErr').textContent=''}catch(e){$('#pmErr').textContent=micError(e)}};
+}
+
+/* ======================= PROGRESS ======================= */
+VIEWS.progress=el=>{
+  setCrumbs([['My Progress','progress']]);
+  const days=[...Array(14)].map((_,i)=>{const d=new Date(Date.now()-(13-i)*864e5).toISOString().slice(0,10);return[d,Math.round((store.time[d]||0)/60)]});
+  const max=Math.max(10,...days.map(d=>d[1]));
+  const ear=EAR_MODES.map(m=>{const s=store.ear[m.id]||{c:0,t:0};return[m,s]});
+  el.innerHTML=`<h1>📈 My Progress</h1><p class="sub">Level ${Math.floor(store.xp/150)+1} · ${store.xp} XP · 🔥 ${store.streak.count||0}-day streak</p>
+  <div class="row"><div class="card grow"><h3>Practice minutes — last 14 days</h3>
+    <div style="display:flex;align-items:flex-end;gap:6px;height:160px;margin-top:14px">${days.map(([d,m])=>`<div style="flex:1;text-align:center"><div title="${d}: ${m} min" style="height:${m/max*130}px;min-height:2px;background:linear-gradient(var(--accent2),var(--accent));border-radius:6px 6px 0 0"></div><small class="hint">${d.slice(8)}</small></div>`).join('')}</div>
