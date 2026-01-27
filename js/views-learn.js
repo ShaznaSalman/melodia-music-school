@@ -226,3 +226,4 @@ VIEWS.progress=el=>{
   <div style="margin-top:24px"><button class="btn" id="resetAll">⚠️ Reset all progress</button></div>`;
   $('#jAdd').onclick=()=>{store.log.push({d:today(),i:$('#jI').value,m:+$('#jM').value||0,n:$('#jN').value});const t=today();store.time[t]=(store.time[t]||0)+(+$('#jM').value||0)*60;addXP(5,'Session logged');route()};
   $('#resetAll').onclick=()=>{if(confirm('Reset ALL progress, XP and settings? This cannot be undone.')){localStorage.removeItem('melodia2');localStorage.removeItem('melodia');location.reload()}};
+};
