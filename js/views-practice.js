@@ -19,3 +19,13 @@ const INTERVALS=[
 const EAR_CHORDS=[['Major','',1],['Minor','m',1],['Diminished','dim',2],['Augmented','aug',2],['Major 7th','maj7',3],['Dominant 7th','7',3],['Minor 7th','m7',3],['Half-diminished','m7b5',4],['Diminished 7th','dim7',4],['Sus2','sus2',4],['Sus4','sus4',4]];
 const EAR_SCALES=[['Major','Major (Ionian)',1],['Natural minor','Natural minor (Aeolian)',1],['Harmonic minor','Harmonic minor',2],['Major pentatonic','Major pentatonic',2],['Minor pentatonic','Minor pentatonic',2],['Blues','Blues',2],
  ['Dorian','Dorian',3],['Phrygian','Phrygian',3],['Lydian','Lydian',3],['Mixolydian','Mixolydian',3],['Melodic minor','Melodic minor',3],['Locrian','Locrian',3]];
+const EAR_PROGS=[['I – IV – V – I',['C','F','G','C'],1],['I – V – vi – IV',['C','G','Am','F'],1],['vi – IV – I – V',['Am','F','C','G'],2],['I – vi – IV – V',['C','Am','F','G'],2],['I – IV – I – V',['C','F','C','G'],2],
+ ['ii7 – V7 – Imaj7',['Dm7','G7','Cmaj7','Cmaj7'],3],['I – ♭VII – IV – I',['C','Bb','F','C'],3],['i – ♭VII – ♭VI – V',['Am','G','F','E'],3],['I – iii – IV – V',['C','Em','F','G'],3]];
+function transposeChord(n,k){const m=/^([A-G][b#]?)(.*)$/.exec(n);return NAMES[(toMidi(m[1]+'4')+k)%12]+m[2]}
+function earStat(id,ok){const s=store.ear[id]=store.ear[id]||{c:0,t:0};s.t++;if(ok)s.c++;persist();return s}
+
+function earCfg(id){
+  return{
+    intervals:{levels:['Easy — 4 intervals','Medium — 8 intervals','Hard — all 12'],extra:`<label class="tog">Style <select id="eDir"><option value="up">Ascending</option><option value="down">Descending</option><option value="harm">Harmonic (together)</option><option value="mix">Mixed</option></select></label>`,
+      gen(l){const pool=INTERVALS.filter(i=>i.l<=l),iv=pick(pool),root=rand(55,70);let dir=$('#eDir').value;if(dir==='mix')dir=pick(['up','down','harm']);
+        return{opts:pool.map(i=>i.n),ans:iv.n,hint:'🎵 Reference song: '+iv.h,play(){dir==='harm'?(playNote(root,1.4),playNote(root+iv.s,1.4)):dir==='up'?(playNote(root,1),playNote(root+iv.s,1.1,.7)):(playNote(root+iv.s,1),playNote(root,1.1,.7))}}}},
