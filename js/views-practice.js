@@ -29,3 +29,10 @@ function earCfg(id){
     intervals:{levels:['Easy — 4 intervals','Medium — 8 intervals','Hard — all 12'],extra:`<label class="tog">Style <select id="eDir"><option value="up">Ascending</option><option value="down">Descending</option><option value="harm">Harmonic (together)</option><option value="mix">Mixed</option></select></label>`,
       gen(l){const pool=INTERVALS.filter(i=>i.l<=l),iv=pick(pool),root=rand(55,70);let dir=$('#eDir').value;if(dir==='mix')dir=pick(['up','down','harm']);
         return{opts:pool.map(i=>i.n),ans:iv.n,hint:'🎵 Reference song: '+iv.h,play(){dir==='harm'?(playNote(root,1.4),playNote(root+iv.s,1.4)):dir==='up'?(playNote(root,1),playNote(root+iv.s,1.1,.7)):(playNote(root+iv.s,1),playNote(root,1.1,.7))}}}},
+    chords:{levels:['Easy — major / minor','Medium — + dim / aug','Hard — + 7th chords','Expert — + ø7, °7, sus'],extra:`<label class="tog"><input type="checkbox" id="eArp" checked> Also arpeggiate</label>`,
+      gen(l){const pool=EAR_CHORDS.filter(c=>c[2]<=l),c=pick(pool),root=rand(50,62),ms=[root-12,...CHORDS[c[1]].iv.map(i=>root+i)];
+        return{opts:pool.map(c=>c[0]),ans:c[0],hint:`${NAMES[root%12]}${c[1]} — ${CHORDS[c[1]].iv.join('-')} semitones from root`,play(){playChord(ms,1.6,0,{strum:.01});if($('#eArp')?.checked)ms.slice(1).forEach((m,i)=>playNote(m,.6,1.7+i*.3))}}}},
+    scales:{levels:['Easy — major / minor','Medium — + pentatonic, blues, harmonic','Hard — modes'],extra:'',
+      gen(l){const pool=EAR_SCALES.filter(s=>s[2]<=l),s=pick(pool),root=rand(55,62),iv=SCALES[s[1]],seq=[...iv,12,...[...iv].reverse()];
+        return{opts:pool.map(s=>s[0]),ans:s[0],hint:'Formula: '+iv.join(' '),play(){seq.forEach((i,k)=>playNote(root+i,.35,k*.28))}}}},
+    progressions:{levels:['Easy — 2 progressions','Medium — 5 progressions','Hard — all 9'],extra:`<label class="tog"><input type="checkbox" id="eCkey" checked> Always in C</label>`,
