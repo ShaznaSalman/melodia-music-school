@@ -36,3 +36,13 @@ function earCfg(id){
       gen(l){const pool=EAR_SCALES.filter(s=>s[2]<=l),s=pick(pool),root=rand(55,62),iv=SCALES[s[1]],seq=[...iv,12,...[...iv].reverse()];
         return{opts:pool.map(s=>s[0]),ans:s[0],hint:'Formula: '+iv.join(' '),play(){seq.forEach((i,k)=>playNote(root+i,.35,k*.28))}}}},
     progressions:{levels:['Easy — 2 progressions','Medium — 5 progressions','Hard — all 9'],extra:`<label class="tog"><input type="checkbox" id="eCkey" checked> Always in C</label>`,
+      gen(l){const pool=EAR_PROGS.filter(p=>p[2]<=l),p=pick(pool),k=$('#eCkey').checked?0:rand(0,11),ch=p[1].map(c=>transposeChord(c,k));
+        return{opts:pool.map(p=>p[0]),ans:p[0],hint:'Chords: '+ch.join(' – '),play(){ch.forEach((c,i)=>playChord(chordToMidis(c),1.05,i*1.15,{strum:.01}))}}}},
+    noteid:{levels:['Easy — white keys, C reference','Medium — all 12, C reference','Hard — no reference (absolute pitch)'],extra:'',
+      gen(l){const pool=l===1?[0,2,4,5,7,9,11]:[...Array(12).keys()],pc=pick(pool),m=60+pc+(l===3?pick([-12,0,12]):0);
+        return{opts:pool.map(p=>NAMES[p]),ans:NAMES[pc],hint:'It was '+midiName(m),play(){if(l<3){playNote(60,.8,0,{hl:false});playNote(m,1.2,1,{hl:false})}else playNote(m,1.3,0,{hl:false})},pc}}},
+    rhythm:{levels:['Easy — quarters, halves, eighths','Medium — + dotted & rests','Hard — + 16ths & triplets'],extra:'',gen:genRhythm}
+  }[id];
+}
+/* rhythm dictation */
+const RCELLS=[[[1],'♩',1],[[2],'𝅗𝅥',1],[[.5,.5],'♫',1],[[1.5,.5],'♩.♪',2],[['r1'],'𝄽',2],[[.25,.25,.25,.25],'𝅘𝅥𝅯𝅘𝅥𝅯𝅘𝅥𝅯𝅘𝅥𝅯',3],[[.75,.25],'♪.𝅘𝅥𝅯',3],[[1/3,1/3,1/3],'³♪♪♪',3],[[.5,'r.5'],'♪𝄾',2]];
