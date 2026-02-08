@@ -46,3 +46,15 @@ function earCfg(id){
 }
 /* rhythm dictation */
 const RCELLS=[[[1],'♩',1],[[2],'𝅗𝅥',1],[[.5,.5],'♫',1],[[1.5,.5],'♩.♪',2],[['r1'],'𝄽',2],[[.25,.25,.25,.25],'𝅘𝅥𝅯𝅘𝅥𝅯𝅘𝅥𝅯𝅘𝅥𝅯',3],[[.75,.25],'♪.𝅘𝅥𝅯',3],[[1/3,1/3,1/3],'³♪♪♪',3],[[.5,'r.5'],'♪𝄾',2]];
+const cellLen=c=>c[0].reduce((a,x)=>a+(typeof x==='string'?parseFloat(x.slice(1)):x),0);
+function makeBar(l){const pool=RCELLS.filter(c=>c[2]<=l);let left=4,bar=[];while(left>0){const ok=pool.filter(c=>cellLen(c)<=left+1e-6);const c=pick(ok);bar.push(c);left-=cellLen(c)}return bar}
+function genRhythm(l){
+  const bar=makeBar(l),label=b=>b.map(c=>c[1]).join('  '),ans=label(bar),opts=new Set([ans]);let guard=0;while(opts.size<3&&guard++<50)opts.add(label(makeBar(l)));
+  return{opts:shuffle([...opts]),ans,hint:'Count: '+bar.map(c=>c[1]).join(' | '),play(){const b=60/80;for(let i=0;i<4;i++)drum(i?'click':'accent',i*b,.6);let t=4*b;
+    bar.forEach(c=>c[0].forEach(x=>{if(typeof x==='string'){t+=parseFloat(x.slice(1))*b;return}playNote(72,.15,t,{inst:'synth',vol:.25,hl:false});t+=x*b}));for(let i=0;i<4;i++)drum('hat',4*b+i*b,.5)}};
+}
+/* melody echo */
+function melodyEcho(el,M){
+  const st={len:3,seq:[],idx:0,ready:false,streak:0};const sv=store.ear.melody||{c:0,t:0};
+  el.innerHTML=`<h1>${M.icon} ${M.name}</h1><p class="sub">Listen, then play the melody back on the piano (mouse or keyboard). It always starts on the highlighted note.</p><div class="card">
+   <div class="row c"><label class="tog">Length <select id="mLen"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
