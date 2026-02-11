@@ -58,3 +58,10 @@ function melodyEcho(el,M){
   const st={len:3,seq:[],idx:0,ready:false,streak:0};const sv=store.ear.melody||{c:0,t:0};
   el.innerHTML=`<h1>${M.icon} ${M.name}</h1><p class="sub">Listen, then play the melody back on the piano (mouse or keyboard). It always starts on the highlighted note.</p><div class="card">
    <div class="row c"><label class="tog">Length <select id="mLen"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
+   <label class="tog">Notes <select id="mPool"><option value="5">C D E F G (5-finger)</option><option value="8">C major scale</option><option value="pent">Pentatonic</option><option value="chrom">Chromatic (hard)</option></select></label>
+   <button class="btn primary" id="mNew">▶ New melody</button><button class="btn" id="mRep">🔁 Replay</button></div>
+   <div class="chips" id="mChips" style="margin:18px 0;font-size:1.2rem"></div><div class="feedback" id="mFb">Press “New melody”.</div>
+   <div class="stat"><div><b id="mC">${sv.c}</b>Melodies correct</div><div><b id="mT">${sv.t}</b>Attempts</div><div><b id="mS">0</b>Streak</div></div></div>`;
+  const pools={'5':[60,62,64,65,67],'8':[60,62,64,65,67,69,71,72],pent:[60,62,64,67,69,72],chrom:[...Array(13)].map((_,i)=>60+i)};
+  const play=()=>{st.ready=false;clearHl('root');hl([st.seq[0]],'root');st.seq.forEach((m,i)=>playNote(m,.5,i*.55));later(()=>{st.ready=true;$('#mFb').textContent='Your turn — play it back!';$('#mFb').className='feedback'},st.seq.length*550)};
+  const chips=()=>$('#mChips').innerHTML=st.seq.map((m,i)=>`<span class="chip${i<st.idx?' done':''}">${i<st.idx?pcName(m):'?'}</span>`).join('');
