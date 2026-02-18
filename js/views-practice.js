@@ -65,3 +65,13 @@ function melodyEcho(el,M){
   const pools={'5':[60,62,64,65,67],'8':[60,62,64,65,67,69,71,72],pent:[60,62,64,67,69,72],chrom:[...Array(13)].map((_,i)=>60+i)};
   const play=()=>{st.ready=false;clearHl('root');hl([st.seq[0]],'root');st.seq.forEach((m,i)=>playNote(m,.5,i*.55));later(()=>{st.ready=true;$('#mFb').textContent='Your turn — play it back!';$('#mFb').className='feedback'},st.seq.length*550)};
   const chips=()=>$('#mChips').innerHTML=st.seq.map((m,i)=>`<span class="chip${i<st.idx?' done':''}">${i<st.idx?pcName(m):'?'}</span>`).join('');
+  const nw=()=>{const pool=pools[$('#mPool').value],len=+$('#mLen').value;let cur=pick(pool);st.seq=[cur];
+    for(let i=1;i<len;i++){const ix=pool.indexOf(cur),j=Math.max(0,Math.min(pool.length-1,ix+pick([-2,-1,-1,1,1,2,3,-3])));cur=pool[j];st.seq.push(cur)}st.idx=0;chips();play()};
+  $('#mNew').onclick=nw;$('#mRep').onclick=()=>{if(st.seq.length){st.idx=0;chips();play()}};spaceHandler=()=>$('#mRep').click();
+  noteHandler=m=>{if(!st.ready||!st.seq.length)return;if(m===st.seq[st.idx]){st.idx++;chips();if(st.idx===st.seq.length){st.ready=false;st.streak++;const s=earStat('melody',true);
+      $('#mFb').textContent='✅ Perfect!';$('#mFb').className='feedback good';addXP(4+st.seq.length);$('#mC').textContent=s.c;$('#mT').textContent=s.t;$('#mS').textContent=st.streak;later(nw,1500)}}
+    else{markWrong(m);st.streak=0;const s=earStat('melody',false);$('#mT').textContent=s.t;$('#mS').textContent=0;$('#mFb').textContent='❌ Wrong note — listen again';$('#mFb').className='feedback bad';st.idx=0;chips();later(play,800)}};
+  onLeave(()=>clearHl('root'));
+}
+
+function songPlayalong(T){
