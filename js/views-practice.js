@@ -81,3 +81,8 @@ function songPlayalong(T){
      <button class="btn primary" id="paGo">▶ Play</button></div>
      <h2 id="paName" style="margin-top:12px"></h2><p class="hint" id="paNote"></p><div class="bars" id="paBars"></div>
      <div class="row c"><div style="text-align:center"><div class="hint">NOW</div><div id="paNow" style="width:170px"></div></div><div style="text-align:center;opacity:.6"><div class="hint">NEXT</div><div id="paNext" style="width:130px"></div></div><div class="grow hint" id="paTip">Strum on each beat, or try the patterns from the guitar/ukulele pages. Solo over it using the scales in the Scale Explorer.</div></div></div></div>`;
+  let P=PLAYALONGS[0];const L=looper(()=>60/+$('#paT').value,(i,w)=>{const bar=Math.floor(i/P.beats)%P.bars.length,beat=i%P.beats,inst=$('#paI').value;
+      if($('#paD').checked){if(P.beats===3){drum(beat===0?'kick':'hat',w);if(beat)drum('snare',w,.3)}else{drum('hat',w,.6);if(beat%2===0)drum('kick',w);else drum('snare',w,.8)}}
+      if($('#paC').checked&&beat===0){const ms=chordVoicing(P.bars[bar],inst==='piano'?'piano':inst);playChord(ms,P.beats*60/+$('#paT').value*.95,w,{inst:inst==='piano'?'piano':'guitar',vol:.22,hl:false,strum:inst==='piano'?.01:.025})}
+      if(beat===0)later(()=>show(bar),w*1000)});
+  const diag=(name,inst)=>{const d=inst==='guitar'?GUITAR_CHORDS:inst==='ukulele'?UKE_CHORDS:null;return d&&d[name]?`<div class="cbox">${chordBox(name,d[name])}</div>`:`<div class="cbox" style="padding:20px 6px"><b style="font-size:1.6rem">${esc(name)}</b><div style="font-size:.8rem;margin-top:6px">${chordToMidis(name).slice(1).map(m=>pcName(m)).join(' ')}</div></div>`};
