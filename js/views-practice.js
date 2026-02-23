@@ -75,3 +75,9 @@ function melodyEcho(el,M){
 }
 
 function songPlayalong(T){
+  T.innerHTML=`<div class="row"><div class="card grow" style="max-width:380px"><h3>Choose a progression</h3><div class="chips" id="paList" style="flex-direction:column;align-items:stretch">${PLAYALONGS.map((p,i)=>`<button class="chip" data-pa="${i}" style="text-align:left">${esc(p.name)} <span class="hint">· ${p.key}</span></button>`).join('')}</div></div>
+   <div class="card grow"><div class="row c"><label class="tog">Chord charts for <select id="paI"><option value="guitar">Guitar</option><option value="ukulele">Ukulele</option><option value="piano">Piano</option></select></label>
+     <label class="tog">Tempo <input type="range" id="paT" min="50" max="160" value="90"><b id="paTv">90</b></label><label class="tog"><input type="checkbox" id="paD" checked> Drums</label><label class="tog"><input type="checkbox" id="paC" checked> Play chords</label>
+     <button class="btn primary" id="paGo">▶ Play</button></div>
+     <h2 id="paName" style="margin-top:12px"></h2><p class="hint" id="paNote"></p><div class="bars" id="paBars"></div>
+     <div class="row c"><div style="text-align:center"><div class="hint">NOW</div><div id="paNow" style="width:170px"></div></div><div style="text-align:center;opacity:.6"><div class="hint">NEXT</div><div id="paNext" style="width:130px"></div></div><div class="grow hint" id="paTip">Strum on each beat, or try the patterns from the guitar/ukulele pages. Solo over it using the scales in the Scale Explorer.</div></div></div></div>`;
