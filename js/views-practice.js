@@ -86,3 +86,13 @@ function songPlayalong(T){
       if($('#paC').checked&&beat===0){const ms=chordVoicing(P.bars[bar],inst==='piano'?'piano':inst);playChord(ms,P.beats*60/+$('#paT').value*.95,w,{inst:inst==='piano'?'piano':'guitar',vol:.22,hl:false,strum:inst==='piano'?.01:.025})}
       if(beat===0)later(()=>show(bar),w*1000)});
   const diag=(name,inst)=>{const d=inst==='guitar'?GUITAR_CHORDS:inst==='ukulele'?UKE_CHORDS:null;return d&&d[name]?`<div class="cbox">${chordBox(name,d[name])}</div>`:`<div class="cbox" style="padding:20px 6px"><b style="font-size:1.6rem">${esc(name)}</b><div style="font-size:.8rem;margin-top:6px">${chordToMidis(name).slice(1).map(m=>pcName(m)).join(' ')}</div></div>`};
+  const show=bar=>{const inst=$('#paI').value;$$('#paBars .bar').forEach((b,i)=>b.classList.toggle('cur',i===bar));$('#paNow').innerHTML=diag(P.bars[Math.max(0,bar)],inst);$('#paNext').innerHTML=diag(P.bars[(Math.max(0,bar)+1)%P.bars.length],inst);
+    if(inst==='piano'){clearHl('hl');hl(chordToMidis(P.bars[Math.max(0,bar)]).slice(1))}};
+  const sel=i=>{P=PLAYALONGS[i];$$('#paList .chip').forEach((c,j)=>c.classList.toggle('on',j===i));$('#paName').textContent=P.name;$('#paNote').textContent=(P.note||'')+` · ${P.beats}/4 time`;
+    $('#paT').value=P.bpm;$('#paTv').textContent=P.bpm;$('#paBars').innerHTML=P.bars.map(b=>`<div class="bar">${b}</div>`).join('');show(0)};
+  $$('[data-pa]').forEach(b=>b.onclick=()=>sel(+b.dataset.pa));$('#paI').onchange=()=>show(0);$('#paT').oninput=e=>$('#paTv').textContent=e.target.value;
+  $('#paGo').onclick=()=>{if(L.running){L.stop();$('#paGo').textContent='▶ Play'}else{L.start();$('#paGo').textContent='■ Stop'}};
+  onLeave(()=>{L.stop();clearHl('hl')});sel(0);
+}
+function songLibrary(T){
+  T.innerHTML=`<div class="row c" style="margin-bottom:14px"><input type="text" id="lbQ" placeholder="🔍 Search songs…" style="flex:1;min-width:200px"><select id="lbI"><option value="">All instruments</option>${INSTRUMENTS.map(i=>`<option value="${i.id}">${i.icon} ${i.name}</option>`).join('')}</select><select id="lbL"><option value="">All levels</option><option value="basic">Basic</option><option value="inter">Intermediate</option><option value="adv">Advanced</option></select></div>
