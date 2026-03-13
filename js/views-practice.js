@@ -96,3 +96,7 @@ function songPlayalong(T){
 }
 function songLibrary(T){
   T.innerHTML=`<div class="row c" style="margin-bottom:14px"><input type="text" id="lbQ" placeholder="🔍 Search songs…" style="flex:1;min-width:200px"><select id="lbI"><option value="">All instruments</option>${INSTRUMENTS.map(i=>`<option value="${i.id}">${i.icon} ${i.name}</option>`).join('')}</select><select id="lbL"><option value="">All levels</option><option value="basic">Basic</option><option value="inter">Intermediate</option><option value="adv">Advanced</option></select></div>
+   <div id="lbOut"></div><p class="hint" style="margin-top:12px">Links search YouTube for tutorials. Melodia teaches the theory & technique; the videos show song-specific parts.</p>`;
+  const draw=()=>{const q=$('#lbQ').value.toLowerCase(),fi=$('#lbI').value,fl=$('#lbL').value;
+    $('#lbOut').innerHTML=INSTRUMENTS.filter(i=>!fi||i.id===fi).map(i=>{const ss=i.songs.filter(s=>(!fl||s[1]===fl)&&(!q||s[0].toLowerCase().includes(q)));return ss.length?`<h3 style="margin:16px 0 8px">${i.icon} ${i.name}</h3><div class="grid sm">${ss.map(([n,l])=>`<a class="yt" href="${ytUrl(n+' '+(i.id==='voice'?'singing lesson':i.name+' tutorial'))}" target="_blank" rel="noopener">${esc(n)} <span class="badge ${LEVELS[l].c}" style="margin-left:auto">${LEVELS[l].n}</span></a>`).join('')}</div>`:''}).join('')||'<p class="hint">No songs match.</p>'};
+  $('#lbQ').oninput=$('#lbI').onchange=$('#lbL').onchange=draw;draw();
