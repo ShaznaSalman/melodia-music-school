@@ -100,3 +100,20 @@ function songLibrary(T){
   const draw=()=>{const q=$('#lbQ').value.toLowerCase(),fi=$('#lbI').value,fl=$('#lbL').value;
     $('#lbOut').innerHTML=INSTRUMENTS.filter(i=>!fi||i.id===fi).map(i=>{const ss=i.songs.filter(s=>(!fl||s[1]===fl)&&(!q||s[0].toLowerCase().includes(q)));return ss.length?`<h3 style="margin:16px 0 8px">${i.icon} ${i.name}</h3><div class="grid sm">${ss.map(([n,l])=>`<a class="yt" href="${ytUrl(n+' '+(i.id==='voice'?'singing lesson':i.name+' tutorial'))}" target="_blank" rel="noopener">${esc(n)} <span class="badge ${LEVELS[l].c}" style="margin-left:auto">${LEVELS[l].n}</span></a>`).join('')}</div>`:''}).join('')||'<p class="hint">No songs match.</p>'};
   $('#lbQ').oninput=$('#lbI').onchange=$('#lbL').onchange=draw;draw();
+}
+
+/* ======================= TOOLS ======================= */
+const TOOLS=[
+ {id:'tuner',icon:'🎚️',name:'Tuner',d:'Microphone tuner + reference tones for every instrument'},
+ {id:'metronome',icon:'⏱️',name:'Metronome',d:'Subdivisions, tap tempo, speed trainer & rhythm scoring'},
+ {id:'drums',icon:'🥁',name:'Drum Machine',d:'16-step sequencer with groove presets'},
+ {id:'scales',icon:'🪜',name:'Scale Explorer',d:'Every scale & mode on piano and fretboard'},
+ {id:'chords',icon:'🎶',name:'Chord Finder',d:'Build any chord — or identify one you play'},
+ {id:'circle',icon:'⭕',name:'Circle of Fifths',d:'Keys, signatures and diatonic chords'},
+ {id:'freeplay',icon:'🎙️',name:'Free Play & Record',d:'Record yourself and play it back'}
+];
+/* ----- metronome ----- */
+function toolMetronome(el){
+  const S={bpm:90,beats:4,sub:1,times:[],p:0,g:0,m:0,sum:0,n:0,bars:0};
+  el.innerHTML=`<h1>⏱️ Metronome & Rhythm Trainer</h1><p class="sub">Keep steady time. Tap along with <kbd>Space</kbd>, the pad or any piano key — you’ll get scored on accuracy.</p>
+  <div class="card"><div class="row c"><button class="btn primary" id="mGo" style="font-size:1.1rem;padding:12px 22px">▶ Start</button>
