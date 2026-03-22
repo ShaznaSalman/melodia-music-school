@@ -122,3 +122,11 @@ function toolMetronome(el){
     <label class="tog">Subdivide <select id="mSub"><option value="1">None</option><option value="2">8th notes</option><option value="3">Triplets</option><option value="4">16th notes</option></select></label>
     <label class="tog">Sound <select id="mSnd"><option value="click">Click</option><option value="wood">Woodblock</option><option value="drum">Drums</option></select></label></div>
    <div class="row c" style="margin-top:14px"><label class="tog"><input type="checkbox" id="mTr"> Speed trainer: +<input type="number" id="mInc" value="5" min="1" max="20" style="width:55px"> BPM every <input type="number" id="mEv" value="4" min="1" max="16" style="width:55px"> bars, up to <input type="number" id="mMax" value="140" style="width:65px"></label></div>
+   <div class="beats" id="mBeats"></div><div class="tapzone" id="mPad">TAP HERE (or Space)</div><div class="feedback" id="mFb"></div>
+   <div class="stat"><div><b id="mP">0</b>Perfect (±40ms)</div><div><b id="mG">0</b>Good (±90ms)</div><div><b id="mM">0</b>Off</div><div><b id="mA">–</b>Avg. offset</div></div></div>`;
+  const term=b=>b<60?'Largo':b<76?'Adagio':b<108?'Andante':b<120?'Moderato':b<156?'Allegro':b<176?'Vivace':'Presto';
+  const setBpm=b=>{S.bpm=Math.max(30,Math.min(240,Math.round(b)));$('#mBpm').value=S.bpm;$('#mBv').textContent=S.bpm;$('#mTerm').textContent=term(S.bpm)};
+  const accents=()=>({6:[0,3],7:[0,2,4],5:[0,3]}[S.beats]||[0]);
+  const drawBeats=()=>$('#mBeats').innerHTML=Array.from({length:S.beats},(_,i)=>`<div class="beat${accents().includes(i)?' first':''}"></div>`).join('');
+  const L=looper(i=>60/S.bpm/S.sub,(i,w)=>{const sub=i%S.sub,beat=Math.floor(i/S.sub)%S.beats,snd=$('#mSnd').value;
+    if(sub===0){const acc=beat===0,sec=accents().includes(beat);S.times.push(ctx.currentTime+w);if(S.times.length>8)S.times.shift();
