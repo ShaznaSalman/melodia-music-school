@@ -130,3 +130,11 @@ function toolMetronome(el){
   const drawBeats=()=>$('#mBeats').innerHTML=Array.from({length:S.beats},(_,i)=>`<div class="beat${accents().includes(i)?' first':''}"></div>`).join('');
   const L=looper(i=>60/S.bpm/S.sub,(i,w)=>{const sub=i%S.sub,beat=Math.floor(i/S.sub)%S.beats,snd=$('#mSnd').value;
     if(sub===0){const acc=beat===0,sec=accents().includes(beat);S.times.push(ctx.currentTime+w);if(S.times.length>8)S.times.shift();
+      if(snd==='drum'){drum(acc?'kick':sec?'kick':'hat',w);if(!acc&&beat%2===1)drum('snare',w,.6)}else if(snd==='wood')drum('rim',w,acc?1.3:sec?1:.7);else drum(acc?'accent':'click',w,sec&&!acc?.9:acc?1:.7);
+      later(()=>$$('#mBeats .beat').forEach((b,j)=>b.classList.toggle('on',j===beat)),w*1000);
+      if(beat===0&&i>0&&$('#mTr').checked){S.bars++;if(S.bars%(+$('#mEv').value||4)===0&&S.bpm<(+$('#mMax').value||140))later(()=>setBpm(S.bpm+(+$('#mInc').value||5)),w*1000)}}
+    else drum(snd==='drum'?'hat':'click',w,.3)});
+  const tap=()=>{const z=$('#mPad');z.classList.add('hit');later(()=>z.classList.remove('hit'),90);if(!L.running){$('#mFb').textContent='Start the metronome first!';return}
+    const now=ctx.currentTime;let best=Infinity;S.times.forEach(t=>{const d=(now-t)*1000;if(Math.abs(d)<Math.abs(best))best=d});if(Math.abs(best)>60000/S.bpm/2)return;
+    S.sum+=best;S.n++;const ab=Math.abs(best),fb=$('#mFb');
+    if(ab<40){S.p++;fb.textContent='🎯 Perfect!';fb.className='feedback good';if(S.p%16===0)addXP(8,'Rock-solid timing!')}else if(ab<90){S.g++;fb.textContent=best<0?'👍 Good — slightly early':'👍 Good — slightly late';fb.className='feedback'}else{S.m++;fb.textContent=best<0?'⏪ Early':'⏩ Late';fb.className='feedback bad'}
