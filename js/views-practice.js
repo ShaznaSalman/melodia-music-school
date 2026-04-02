@@ -138,3 +138,14 @@ function toolMetronome(el){
     const now=ctx.currentTime;let best=Infinity;S.times.forEach(t=>{const d=(now-t)*1000;if(Math.abs(d)<Math.abs(best))best=d});if(Math.abs(best)>60000/S.bpm/2)return;
     S.sum+=best;S.n++;const ab=Math.abs(best),fb=$('#mFb');
     if(ab<40){S.p++;fb.textContent='🎯 Perfect!';fb.className='feedback good';if(S.p%16===0)addXP(8,'Rock-solid timing!')}else if(ab<90){S.g++;fb.textContent=best<0?'👍 Good — slightly early':'👍 Good — slightly late';fb.className='feedback'}else{S.m++;fb.textContent=best<0?'⏪ Early':'⏩ Late';fb.className='feedback bad'}
+    $('#mP').textContent=S.p;$('#mG').textContent=S.g;$('#mM').textContent=S.m;const a=Math.round(S.sum/S.n);$('#mA').textContent=(a>0?'+':'')+a+' ms'};
+  let taps=[];$('#mTap').onclick=()=>{const t=performance.now();taps=taps.filter(x=>t-x<3000);taps.push(t);if(taps.length>1){const iv=(taps[taps.length-1]-taps[0])/(taps.length-1);setBpm(60000/iv)}};
+  $('#mBpm').oninput=e=>setBpm(+e.target.value);$('#mMinus').onclick=()=>setBpm(S.bpm-1);$('#mPlus').onclick=()=>setBpm(S.bpm+1);
+  $('#mSig').onchange=e=>{S.beats=+e.target.value;drawBeats()};$('#mSub').onchange=e=>S.sub=+e.target.value;
+  $('#mGo').onclick=()=>{if(L.running){L.stop();$('#mGo').textContent='▶ Start';$$('.beat').forEach(b=>b.classList.remove('on'))}else{S.bars=0;S.times=[];L.start();$('#mGo').textContent='■ Stop'}};
+  $('#mPad').addEventListener('pointerdown',tap);spaceHandler=tap;noteHandler=tap;onLeave(()=>L.stop());setBpm(90);drawBeats();
+}
+
+/* ----- drum machine ----- */
+const DM_ROWS=[['crash','Crash'],['ride','Ride'],['ohat','Open hat'],['hat','Hi-hat'],['clap','Clap'],['snare','Snare'],['rim','Rimshot'],['tom','Tom'],['kick','Kick']];
+const ev=(n)=>[...Array(16)].map((_,i)=>i).filter(i=>i%n===0);
