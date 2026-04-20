@@ -149,3 +149,19 @@ function toolMetronome(el){
 /* ----- drum machine ----- */
 const DM_ROWS=[['crash','Crash'],['ride','Ride'],['ohat','Open hat'],['hat','Hi-hat'],['clap','Clap'],['snare','Snare'],['rim','Rimshot'],['tom','Tom'],['kick','Kick']];
 const ev=(n)=>[...Array(16)].map((_,i)=>i).filter(i=>i%n===0);
+const DRUM_PRESETS={
+  rock:{name:'Basic rock',bpm:100,p:{hat:ev(2),snare:[4,12],kick:[0,8,10],crash:[0]}},
+  four:{name:'Four on the floor',bpm:124,p:{kick:[0,4,8,12],clap:[4,12],ohat:[2,6,10,14],hat:[0,4,8,12]}},
+  boombap:{name:'Hip-hop boom bap',bpm:90,p:{kick:[0,7,10],snare:[4,12],hat:ev(2)}},
+  funk:{name:'Funk 16ths',bpm:100,p:{hat:ev(1),kick:[0,3,10],snare:[4,12],rim:[7,9]}},
+  halftime:{name:'Half-time',bpm:140,p:{kick:[0,10],snare:[8],hat:ev(2)}},
+  onedrop:{name:'Reggae one drop',bpm:76,p:{kick:[8],rim:[8],hat:[2,6,10,14]}},
+  bossa:{name:'Bossa nova',bpm:130,p:{kick:[0,3,4,7,8,11,12,15],rim:[0,3,6,10,13],hat:ev(2)}},
+  disco:{name:'Disco',bpm:118,p:{kick:[0,4,8,12],snare:[4,12],ohat:[2,6,10,14]}},
+  trap:{name:'Trap',bpm:140,p:{hat:ev(1),kick:[0,7,11],snare:[8],ohat:[14]}},
+  metal:{name:'Metal double-kick',bpm:120,p:{kick:ev(1),snare:[4,12],crash:[0,8]}},
+  ride:{name:'Jazz-style ride',bpm:120,p:{ride:[0,4,6,8,12,14],hat:[4,12],kick:[0]}}
+};
+function toolDrums(el,presetId){
+  let pat=store.drum&&!presetId?JSON.parse(JSON.stringify(store.drum)):JSON.parse(JSON.stringify(DRUM_PRESETS[presetId]||DRUM_PRESETS.rock));
+  el.innerHTML=`<h1>🥁 Drum Machine</h1><p class="sub">Click squares to program a beat. Each column is a 16th note; bright columns are the beats. Practise along with any instrument.</p>
