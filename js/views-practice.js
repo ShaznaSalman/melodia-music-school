@@ -165,3 +165,9 @@ const DRUM_PRESETS={
 function toolDrums(el,presetId){
   let pat=store.drum&&!presetId?JSON.parse(JSON.stringify(store.drum)):JSON.parse(JSON.stringify(DRUM_PRESETS[presetId]||DRUM_PRESETS.rock));
   el.innerHTML=`<h1>🥁 Drum Machine</h1><p class="sub">Click squares to program a beat. Each column is a 16th note; bright columns are the beats. Practise along with any instrument.</p>
+  <div class="card"><div class="row c"><button class="btn primary" id="dGo">▶ Play</button><label class="tog">Tempo <input type="range" id="dBpm" min="50" max="200" value="${pat.bpm}"><b id="dBv">${pat.bpm}</b></label>
+   <label class="tog">Swing <input type="range" id="dSw" min="0" max="50" value="0"></label><select id="dPre"><option value="">Load preset…</option>${Object.entries(DRUM_PRESETS).map(([k,p])=>`<option value="${k}">${p.name}</option>`).join('')}</select>
+   <button class="btn" id="dClr">Clear</button><button class="btn" id="dSave">💾 Save</button></div>
+   <div class="fbwrap" style="margin-top:16px"><div class="dm" id="dm"></div></div></div>
+  <div class="card"><h3>Groove tips</h3><ul class="lbody" style="margin-left:20px"><li>Most pop/rock: kick on 1 & 3, snare on 2 & 4 (backbeat).</li><li>Add swing (≈20–35%) for hip-hop, shuffle and jazz feels.</li><li>Bass players: play a note every time the kick plays.</li><li>Drummers: learn each preset on a real kit or pad, limb by limb.</li></ul></div>`;
+  const draw=()=>{$('#dm').innerHTML=DM_ROWS.map(([k,l])=>`<div class="lab">${l}</div>`+[...Array(16)].map((_,s)=>`<button class="step${s%4===0?' beat':''}${(pat.p[k]||[]).includes(s)?' on':''}" data-r="${k}" data-s="${s}"></button>`).join('')).join('');
