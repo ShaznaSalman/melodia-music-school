@@ -171,3 +171,10 @@ function toolDrums(el,presetId){
    <div class="fbwrap" style="margin-top:16px"><div class="dm" id="dm"></div></div></div>
   <div class="card"><h3>Groove tips</h3><ul class="lbody" style="margin-left:20px"><li>Most pop/rock: kick on 1 & 3, snare on 2 & 4 (backbeat).</li><li>Add swing (≈20–35%) for hip-hop, shuffle and jazz feels.</li><li>Bass players: play a note every time the kick plays.</li><li>Drummers: learn each preset on a real kit or pad, limb by limb.</li></ul></div>`;
   const draw=()=>{$('#dm').innerHTML=DM_ROWS.map(([k,l])=>`<div class="lab">${l}</div>`+[...Array(16)].map((_,s)=>`<button class="step${s%4===0?' beat':''}${(pat.p[k]||[]).includes(s)?' on':''}" data-r="${k}" data-s="${s}"></button>`).join('')).join('');
+    $$('#dm .step').forEach(b=>b.onclick=()=>{const r=b.dataset.r,s=+b.dataset.s,a=pat.p[r]=pat.p[r]||[];const i=a.indexOf(s);i<0?(a.push(s),drum(r)):a.splice(i,1);b.classList.toggle('on')})};
+  const L=looper(i=>{const base=60/pat.bpm/4,sw=+$('#dSw').value/100;return i%2===0?base*(1+sw):base*(1-sw)},(i,w)=>{const s=i%16;DM_ROWS.forEach(([k])=>{if((pat.p[k]||[]).includes(s))drum(k,w)});
+    later(()=>$$('#dm .step').forEach(b=>b.classList.toggle('playing',+b.dataset.s===s)),w*1000)});
+  $('#dGo').onclick=()=>{if(L.running){L.stop();$('#dGo').textContent='▶ Play';$$('#dm .step').forEach(b=>b.classList.remove('playing'))}else{L.start();$('#dGo').textContent='■ Stop'}};
+  $('#dBpm').oninput=e=>{pat.bpm=+e.target.value;$('#dBv').textContent=pat.bpm};
+  $('#dPre').onchange=e=>{if(!e.target.value)return;pat=JSON.parse(JSON.stringify(DRUM_PRESETS[e.target.value]));$('#dBpm').value=pat.bpm;$('#dBv').textContent=pat.bpm;draw()};
+  $('#dClr').onclick=()=>{pat.p={};draw()};$('#dSave').onclick=()=>{store.drum=pat;persist();toast('💾 Beat saved')};
