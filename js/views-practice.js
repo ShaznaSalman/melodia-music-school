@@ -178,3 +178,16 @@ function toolDrums(el,presetId){
   $('#dBpm').oninput=e=>{pat.bpm=+e.target.value;$('#dBv').textContent=pat.bpm};
   $('#dPre').onchange=e=>{if(!e.target.value)return;pat=JSON.parse(JSON.stringify(DRUM_PRESETS[e.target.value]));$('#dBpm').value=pat.bpm;$('#dBv').textContent=pat.bpm;draw()};
   $('#dClr').onclick=()=>{pat.p={};draw()};$('#dSave').onclick=()=>{store.drum=pat;persist();toast('💾 Beat saved')};
+  onLeave(()=>L.stop());draw();
+}
+
+/* ----- scale explorer ----- */
+function toolScales(el){
+  el.innerHTML=`<h1>🪜 Scale Explorer</h1><p class="sub">Pick a root and scale. It lights up on the piano and on a fretboard; diatonic chords appear below.</p>
+  <div class="card"><div class="row c"><label class="tog">Root <select id="xR">${NAMES.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select></label>
+   <label class="tog">Scale <select id="xS">${Object.keys(SCALES).map(s=>`<option>${s}</option>`).join('')}</select></label><button class="btn primary" id="xP">▶ Play up & down</button>
+   <label class="tog">Fretboard <select id="xI"><option value="">None</option>${INSTRUMENTS.filter(i=>i.strings).map(i=>`<option value="${i.id}" ${i.id==='guitar'?'selected':''}>${i.name}</option>`).join('')}</select></label></div>
+   <div class="chips" id="xN" style="margin:16px 0;font-size:1.05rem"></div><p class="hint" id="xF"></p></div>
+  <div class="card" id="xChords"></div><div class="card"><div id="xFb"></div></div>`;
+  let fb=null;
+  const upd=()=>{const r=+$('#xR').value,name=$('#xS').value,iv=SCALES[name],root=60+r-(r>=8?12:0),notes=iv.map(i=>root+i);
