@@ -191,3 +191,11 @@ function toolScales(el){
   <div class="card" id="xChords"></div><div class="card"><div id="xFb"></div></div>`;
   let fb=null;
   const upd=()=>{const r=+$('#xR').value,name=$('#xS').value,iv=SCALES[name],root=60+r-(r>=8?12:0),notes=iv.map(i=>root+i);
+    clearHl('hl');clearHl('root');for(let m=LOW;m<=HIGH;m++)if(iv.includes(((m-r)%12+12)%12))keyEl[m].classList.add(m%12===r?'root':'hl');
+    const deg=['1','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'];
+    $('#xN').innerHTML=notes.map((m,i)=>`<span class="chip"><b>${pcName(m,[5,10,3,8,1,6].includes(r)&&!name.includes('Lydian'))}</b> <span class="hint">${deg[iv[i]]}</span></span>`).join('');
+    $('#xF').textContent='Steps: '+iv.map((x,i)=>i?{1:'H',2:'W',3:'W+H',4:'2W'}[x-iv[i-1]]||'':'').filter(Boolean).join(' – ')+' – '+({1:'H',2:'W',3:'W+H',4:'2W'}[12-iv[iv.length-1]]||'');
+    if(iv.length===7){const ROM=['I','II','III','IV','V','VI','VII'];
+      const ch=iv.map((_,d)=>{const t=[0,2,4].map(k=>iv[(d+k)%7]+(d+k>=7?12:0)),a=t[1]-t[0],b=t[2]-t[0],q=a===4&&b===7?'':a===3&&b===7?'m':a===3&&b===6?'dim':a===4&&b===8?'aug':'?';
+        const rn=(q==='m'||q==='dim')?ROM[d].toLowerCase():ROM[d];return{name:pcName(root+iv[d])+q,rn:rn+(q==='dim'?'°':q==='aug'?'+':''),ms:t.map(x=>root+x)}});
+      $('#xChords').innerHTML=`<h3>Chords in ${NAMES[r]} ${name}</h3><div class="chips">${ch.map((c,i)=>`<button class="chip" data-ci="${i}"><b>${c.rn}</b> · ${c.name}</button>`).join('')}</div>`;
