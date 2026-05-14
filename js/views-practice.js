@@ -199,3 +199,14 @@ function toolScales(el){
       const ch=iv.map((_,d)=>{const t=[0,2,4].map(k=>iv[(d+k)%7]+(d+k>=7?12:0)),a=t[1]-t[0],b=t[2]-t[0],q=a===4&&b===7?'':a===3&&b===7?'m':a===3&&b===6?'dim':a===4&&b===8?'aug':'?';
         const rn=(q==='m'||q==='dim')?ROM[d].toLowerCase():ROM[d];return{name:pcName(root+iv[d])+q,rn:rn+(q==='dim'?'°':q==='aug'?'+':''),ms:t.map(x=>root+x)}});
       $('#xChords').innerHTML=`<h3>Chords in ${NAMES[r]} ${name}</h3><div class="chips">${ch.map((c,i)=>`<button class="chip" data-ci="${i}"><b>${c.rn}</b> · ${c.name}</button>`).join('')}</div>`;
+      $$('[data-ci]').forEach(b=>b.onclick=()=>{const c=ch[+b.dataset.ci];playChord(c.ms,1.5)})}else $('#xChords').innerHTML='<h3>Chords</h3><p class="hint">Diatonic chords are shown for 7-note scales.</p>';
+    const inst=INSTRUMENTS.find(i=>i.id===$('#xI').value);if(inst){fb=fretboard($('#xFb'),inst.strings,{frets:inst.fretless?12:15,inst:inst.sound});fb.mark(iv.map(i=>(r+i)%12),r)}else $('#xFb').innerHTML='<p class="hint">Choose a fretboard instrument above.</p>';
+    $('#xP').onclick=()=>{stopSound();[...notes,root+12,...[...notes].reverse()].forEach((m,i)=>playNote(m,.4,i*.3))}};
+  $('#xR').onchange=$('#xS').onchange=$('#xI').onchange=upd;onLeave(()=>{clearHl('hl');clearHl('root')});upd();
+}
+
+/* ----- chord finder ----- */
+function toolChords(el){
+  el.innerHTML=`<h1>🎶 Chord Finder</h1><p class="sub">Build any chord and see it on piano, guitar and ukulele — or switch to “Identify” and click piano keys to find out what chord you’re playing.</p>
+  <div class="tabs"><button class="on" id="cfB">🔨 Build a chord</button><button id="cfI">🔍 Identify a chord</button></div>
+  <div id="cfBuild"><div class="card"><div class="row c"><label class="tog">Root <select id="cR">${NAMES.map((n,i)=>`<option value="${i}">${n}/${FLATNAMES[i]}</option>`).join('')}</select></label>
