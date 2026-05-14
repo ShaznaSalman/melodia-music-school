@@ -224,3 +224,12 @@ function toolChords(el){
     clearHl('hl');hl(ms);const g=GUITAR_CHORDS[nm]||GUITAR_CHORDS[fn],u=UKE_CHORDS[nm]||UKE_CHORDS[fn];
     $('#cG').innerHTML=g?`<div class="cbox" style="max-width:160px" id="cgb">${chordBox(nm,g)}</div>`:`<p class="hint">No open-position chart for this one — try a barre shape or see the fretboard on the Guitar page.</p>`;
     $('#cU').innerHTML=u?`<div class="cbox" style="max-width:160px" id="cub">${chordBox(nm,u)}</div>`:`<p class="hint">No chart for this chord.</p>`;
+    $('#cgb')&&($('#cgb').onclick=()=>chordMidis(g,[40,45,50,55,59,64]).forEach((m,k)=>playNote(m,2,k*.03,{inst:'guitar',vol:.25,hl:false})));
+    $('#cub')&&($('#cub').onclick=()=>chordMidis(u,[67,60,64,69]).forEach((m,k)=>playNote(m,2,k*.03,{inst:'guitar',vol:.25,hl:false})))};
+  $('#cR').onchange=$('#cT').onchange=$('#cV').onchange=()=>{build();playChord(cur,1.4)};$('#cPl').onclick=()=>playChord(cur,1.6);$('#cAr').onclick=()=>cur.forEach((m,i)=>playNote(m,.7,i*.28));
+  let sel=new Set();
+  const ident=()=>{clearHl('hl');hl([...sel]);const ms=[...sel].sort((a,b)=>a-b);$('#iSel').innerHTML=ms.map(m=>`<span class="chip">${midiName(m)}</span>`).join('')||'<span class="hint">No notes selected</span>';
+    const pcs=[...new Set(ms.map(m=>m%12))];if(pcs.length<2){$('#iRes').textContent='';$('#iAlt').innerHTML='';return}
+    const exact=[],partial=[];for(let r=0;r<12;r++)for(const[k,c]of Object.entries(CHORDS)){const cp=[...new Set(c.iv.map(i=>(r+i)%12))];
+      if(cp.length===pcs.length&&cp.every(p=>pcs.includes(p)))exact.push({n:NAMES[r]+k+(ms[0]%12!==r?'/'+pcName(ms[0]):''),q:c.n,root:ms[0]%12===r});else if(pcs.every(p=>cp.includes(p))&&cp.length-pcs.length===1)partial.push(NAMES[r]+k)}
+    exact.sort((a,b)=>b.root-a.root);$('#iRes').textContent=exact.length?`🎯 ${exact[0].n} (${exact[0].q})`:'No exact match';
