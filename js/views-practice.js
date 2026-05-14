@@ -216,3 +216,11 @@ function toolChords(el){
    <h2 id="cName" style="margin-top:14px"></h2><div class="chips" id="cNotes"></div><p class="hint" id="cForm" style="margin-top:8px"></p></div>
    <div class="row"><div class="card grow"><h3>Guitar</h3><div id="cG"></div></div><div class="card grow"><h3>Ukulele</h3><div id="cU"></div></div></div></div>
   <div id="cfId" style="display:none"><div class="card"><p class="hint">Click keys on the piano (or type on your keyboard) to select notes. Click again to remove.</p><div class="chips" id="iSel" style="margin:12px 0"></div><button class="btn" id="iClr">Clear</button><h2 id="iRes" style="margin-top:14px"></h2><div class="chips" id="iAlt"></div></div></div>`;
+  const ivName=['R','♭2','2','♭3','3','4','♭5','5','♯5','6','♭7','7','8','♭9','9','♯9','10','11','♯11','12','♭13','13'];
+  let cur=[];
+  const build=()=>{const r=+$('#cR').value,t=$('#cT').value,c=CHORDS[t],root=48+r+(r<5?12:0);let ms=c.iv.map(i=>root+i);const inv=Math.min(+$('#cV').value,ms.length-1);for(let k=0;k<inv;k++)ms.push(ms.shift()+12);cur=ms;
+    const nm=NAMES[r]+t,fn=FLATNAMES[r]+t;$('#cName').textContent=`${nm}${fn!==nm?' / '+fn:''} — ${c.n}${inv?` (${['','1st','2nd','3rd'][inv]} inversion: ${pcName(ms[0])} in the bass)`:''}`;
+    $('#cNotes').innerHTML=ms.map(m=>`<span class="chip">${midiName(m)}</span>`).join('');$('#cForm').textContent='Formula: '+c.iv.map(i=>ivName[i]).join(' – ');
+    clearHl('hl');hl(ms);const g=GUITAR_CHORDS[nm]||GUITAR_CHORDS[fn],u=UKE_CHORDS[nm]||UKE_CHORDS[fn];
+    $('#cG').innerHTML=g?`<div class="cbox" style="max-width:160px" id="cgb">${chordBox(nm,g)}</div>`:`<p class="hint">No open-position chart for this one — try a barre shape or see the fretboard on the Guitar page.</p>`;
+    $('#cU').innerHTML=u?`<div class="cbox" style="max-width:160px" id="cub">${chordBox(nm,u)}</div>`:`<p class="hint">No chart for this chord.</p>`;
