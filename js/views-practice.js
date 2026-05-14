@@ -210,3 +210,9 @@ function toolChords(el){
   el.innerHTML=`<h1>🎶 Chord Finder</h1><p class="sub">Build any chord and see it on piano, guitar and ukulele — or switch to “Identify” and click piano keys to find out what chord you’re playing.</p>
   <div class="tabs"><button class="on" id="cfB">🔨 Build a chord</button><button id="cfI">🔍 Identify a chord</button></div>
   <div id="cfBuild"><div class="card"><div class="row c"><label class="tog">Root <select id="cR">${NAMES.map((n,i)=>`<option value="${i}">${n}/${FLATNAMES[i]}</option>`).join('')}</select></label>
+   <label class="tog">Type <select id="cT">${Object.entries(CHORDS).map(([k,c])=>`<option value="${k}">${c.n}${k?' ('+k+')':''}</option>`).join('')}</select></label>
+   <label class="tog">Inversion <select id="cV"><option value="0">Root position</option><option value="1">1st inversion</option><option value="2">2nd inversion</option><option value="3">3rd inversion</option></select></label>
+   <button class="btn primary" id="cPl">▶ Play</button><button class="btn" id="cAr">Arpeggio</button></div>
+   <h2 id="cName" style="margin-top:14px"></h2><div class="chips" id="cNotes"></div><p class="hint" id="cForm" style="margin-top:8px"></p></div>
+   <div class="row"><div class="card grow"><h3>Guitar</h3><div id="cG"></div></div><div class="card grow"><h3>Ukulele</h3><div id="cU"></div></div></div></div>
+  <div id="cfId" style="display:none"><div class="card"><p class="hint">Click keys on the piano (or type on your keyboard) to select notes. Click again to remove.</p><div class="chips" id="iSel" style="margin:12px 0"></div><button class="btn" id="iClr">Clear</button><h2 id="iRes" style="margin-top:14px"></h2><div class="chips" id="iAlt"></div></div></div>`;
