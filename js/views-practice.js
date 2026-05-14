@@ -233,3 +233,14 @@ function toolChords(el){
     const exact=[],partial=[];for(let r=0;r<12;r++)for(const[k,c]of Object.entries(CHORDS)){const cp=[...new Set(c.iv.map(i=>(r+i)%12))];
       if(cp.length===pcs.length&&cp.every(p=>pcs.includes(p)))exact.push({n:NAMES[r]+k+(ms[0]%12!==r?'/'+pcName(ms[0]):''),q:c.n,root:ms[0]%12===r});else if(pcs.every(p=>cp.includes(p))&&cp.length-pcs.length===1)partial.push(NAMES[r]+k)}
     exact.sort((a,b)=>b.root-a.root);$('#iRes').textContent=exact.length?`🎯 ${exact[0].n} (${exact[0].q})`:'No exact match';
+    $('#iAlt').innerHTML=(exact.slice(1).map(e=>`<span class="chip">also: ${e.n}</span>`).join(''))+(partial.slice(0,8).map(p=>`<span class="chip">add 1 note → ${p}</span>`).join(''))};
+  $('#cfB').onclick=()=>{$('#cfB').classList.add('on');$('#cfI').classList.remove('on');$('#cfBuild').style.display='';$('#cfId').style.display='none';noteHandler=null;build()};
+  $('#cfI').onclick=()=>{$('#cfI').classList.add('on');$('#cfB').classList.remove('on');$('#cfBuild').style.display='none';$('#cfId').style.display='';noteHandler=m=>{sel.has(m)?sel.delete(m):sel.add(m);ident()};ident()};
+  $('#iClr').onclick=()=>{sel.clear();ident()};onLeave(()=>clearHl('hl'));build();
+}
+
+/* ----- circle of fifths ----- */
+function toolCircle(el){
+  const MAJ=['C','G','D','A','E','B','F♯/G♭','D♭','A♭','E♭','B♭','F'],MIN=['Am','Em','Bm','F♯m','C♯m','G♯m','D♯m/E♭m','B♭m','Fm','Cm','Gm','Dm'],ACC=[0,1,2,3,4,5,6,-5,-4,-3,-2,-1];
+  const SH='F♯ C♯ G♯ D♯ A♯ E♯ B♯'.split(' '),FL='B♭ E♭ A♭ D♭ G♭ C♭ F♭'.split(' ');
+  el.innerHTML=`<h1>⭕ Circle of Fifths</h1><p class="sub">Click a key. Clockwise = up a 5th (+1 sharp). Anticlockwise = up a 4th (+1 flat). Neighbours are closely related keys.</p>
