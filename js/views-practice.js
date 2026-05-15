@@ -244,3 +244,9 @@ function toolCircle(el){
   const MAJ=['C','G','D','A','E','B','F♯/G♭','D♭','A♭','E♭','B♭','F'],MIN=['Am','Em','Bm','F♯m','C♯m','G♯m','D♯m/E♭m','B♭m','Fm','Cm','Gm','Dm'],ACC=[0,1,2,3,4,5,6,-5,-4,-3,-2,-1];
   const SH='F♯ C♯ G♯ D♯ A♯ E♯ B♯'.split(' '),FL='B♭ E♭ A♭ D♭ G♭ C♭ F♭'.split(' ');
   el.innerHTML=`<h1>⭕ Circle of Fifths</h1><p class="sub">Click a key. Clockwise = up a 5th (+1 sharp). Anticlockwise = up a 4th (+1 flat). Neighbours are closely related keys.</p>
+  <div class="row"><div class="card circle" style="flex:0 0 500px;max-width:100%"><svg viewBox="0 0 460 460" id="cof"></svg></div><div class="card grow" id="cofInfo"></div></div>`;
+  const cx=230,cy=230,arc=(r1,r2,a0,a1)=>{const p=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const[x1,y1]=p(r2,a0),[x2,y2]=p(r2,a1),[x3,y3]=p(r1,a1),[x4,y4]=p(r1,a0);return`M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z`};
+  const draw=sel=>{let s='';for(let i=0;i<12;i++){const a0=(i*30-105)*Math.PI/180,a1=a0+30*Math.PI/180,am=(a0+a1)/2,rel=[sel,(sel+1)%12,(sel+11)%12];
+      const col=i===sel?'#8b5cf6':rel.includes(i)?'#5b3fa8':'#241d42';
+      s+=`<path class="seg" data-i="${i}" d="${arc(145,205,a0,a1)}" fill="${col}" stroke="#0f0c1d" stroke-width="2"/><path class="seg" data-i="${i}" d="${arc(93,145,a0,a1)}" fill="${i===sel?'#22d3ee55':rel.includes(i)?'#22d3ee22':'#1a1530'}" stroke="#0f0c1d" stroke-width="2"/>`;
+      s+=`<text x="${cx+175*Math.cos(am)}" y="${cy+175*Math.sin(am)+6}" text-anchor="middle" fill="#fff" font-weight="800" font-size="${MAJ[i].length>3?12:18}" pointer-events="none">${MAJ[i]}</text><text x="${cx+119*Math.cos(am)}" y="${cy+119*Math.sin(am)+5}" text-anchor="middle" fill="#cfc8ee" font-size="${MIN[i].length>4?10:13}" pointer-events="none">${MIN[i]}</text>`;
