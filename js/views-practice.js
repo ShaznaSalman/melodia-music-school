@@ -250,3 +250,10 @@ function toolCircle(el){
       const col=i===sel?'#8b5cf6':rel.includes(i)?'#5b3fa8':'#241d42';
       s+=`<path class="seg" data-i="${i}" d="${arc(145,205,a0,a1)}" fill="${col}" stroke="#0f0c1d" stroke-width="2"/><path class="seg" data-i="${i}" d="${arc(93,145,a0,a1)}" fill="${i===sel?'#22d3ee55':rel.includes(i)?'#22d3ee22':'#1a1530'}" stroke="#0f0c1d" stroke-width="2"/>`;
       s+=`<text x="${cx+175*Math.cos(am)}" y="${cy+175*Math.sin(am)+6}" text-anchor="middle" fill="#fff" font-weight="800" font-size="${MAJ[i].length>3?12:18}" pointer-events="none">${MAJ[i]}</text><text x="${cx+119*Math.cos(am)}" y="${cy+119*Math.sin(am)+5}" text-anchor="middle" fill="#cfc8ee" font-size="${MIN[i].length>4?10:13}" pointer-events="none">${MIN[i]}</text>`;
+      s+=`<text x="${cx+220*Math.cos(am)}" y="${cy+220*Math.sin(am)+4}" text-anchor="middle" fill="#a59cc9" font-size="11" pointer-events="none">${ACC[i]>0?ACC[i]+'♯':ACC[i]<0?-ACC[i]+'♭':'0'}</text>`}
+    s+=`<circle cx="${cx}" cy="${cy}" r="93" fill="#0f0c1d"/><text x="${cx}" y="${cy-4}" text-anchor="middle" fill="#fff" font-size="26" font-weight="800">${MAJ[sel].split('/')[0]}</text><text x="${cx}" y="${cy+22}" text-anchor="middle" fill="#a59cc9" font-size="13">${MIN[sel].split('/')[0]}</text>`;
+    $('#cof').innerHTML=s;$$('#cof .seg').forEach(p=>p.onclick=()=>{draw(+p.dataset.i);info(+p.dataset.i)})};
+  const info=i=>{const n=ACC[i],root=(i*7)%12,flat=n<0||i===6&&false,acc=n>0?SH.slice(0,n):FL.slice(0,-n),sc=SCALES['Major (Ionian)'],r4=60+root-(root>=8?12:0);
+    const nm=m=>pcName(m,n<0),Q=['','m','m','','','m','dim'],RN=['I','ii','iii','IV','V','vi','vii°'];
+    const chords=sc.map((x,d)=>{const t=[0,2,4].map(k=>r4+sc[(d+k)%7]+(d+k>=7?12:0));return{n:nm(r4+x)+Q[d],rn:RN[d],t}});
+    $('#cofInfo').innerHTML=`<h2>${MAJ[i]} major · relative minor ${MIN[i]}</h2><p class="hint">${n===0?'No sharps or flats':Math.abs(n)+(n>0?' sharp':' flat')+(Math.abs(n)>1?'s':'')+': '+acc.join(' ')}</p>
