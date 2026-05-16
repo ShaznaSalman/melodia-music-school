@@ -257,3 +257,11 @@ function toolCircle(el){
     const nm=m=>pcName(m,n<0),Q=['','m','m','','','m','dim'],RN=['I','ii','iii','IV','V','vi','vii°'];
     const chords=sc.map((x,d)=>{const t=[0,2,4].map(k=>r4+sc[(d+k)%7]+(d+k>=7?12:0));return{n:nm(r4+x)+Q[d],rn:RN[d],t}});
     $('#cofInfo').innerHTML=`<h2>${MAJ[i]} major · relative minor ${MIN[i]}</h2><p class="hint">${n===0?'No sharps or flats':Math.abs(n)+(n>0?' sharp':' flat')+(Math.abs(n)>1?'s':'')+': '+acc.join(' ')}</p>
+     <div style="margin:10px 0">${keySigSVG(Math.abs(n),n>=0)}</div>
+     <h3>Scale</h3><div class="chips">${sc.map(x=>`<span class="chip">${nm(r4+x)}</span>`).join('')}<button class="btn sm" id="cofS">▶ Play</button></div>
+     <h3 style="margin-top:14px">Diatonic chords</h3><div class="chips">${chords.map((c,k)=>`<button class="chip" data-k="${k}"><b>${c.rn}</b> ${c.n}</button>`).join('')}</div>
+     <p style="margin-top:10px">${pp('I – IV – V – I','x',1).replace('data-prog="x"','id="cofP"')}</p>
+     <h3 style="margin-top:14px">Closely related keys</h3><p class="hint">Dominant: <b>${MAJ[(i+1)%12]}</b> · Subdominant: <b>${MAJ[(i+11)%12]}</b> · Relative minor: <b>${MIN[i]}</b> · Parallel minor: <b>${MAJ[i].split('/')[0]}m</b></p>`;
+    $$('#cofInfo [data-k]').forEach(b=>b.onclick=()=>playChord(chords[+b.dataset.k].t,1.5));
+    $('#cofS').onclick=()=>{stopSound();[...sc,12].forEach((x,k)=>playNote(r4+x,.4,k*.3))};
+    $('#cofP').onclick=e=>{e.stopPropagation();stopSound();[0,3,4,0].forEach((d,k)=>playChord(chords[d].t,1.1,k*1.2))};
