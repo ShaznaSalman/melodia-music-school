@@ -265,3 +265,14 @@ function toolCircle(el){
     $$('#cofInfo [data-k]').forEach(b=>b.onclick=()=>playChord(chords[+b.dataset.k].t,1.5));
     $('#cofS').onclick=()=>{stopSound();[...sc,12].forEach((x,k)=>playNote(r4+x,.4,k*.3))};
     $('#cofP').onclick=e=>{e.stopPropagation();stopSound();[0,3,4,0].forEach((d,k)=>playChord(chords[d].t,1.1,k*1.2))};
+    clearHl('hl');clearHl('root');sc.forEach(x=>{for(let m=LOW;m<=HIGH;m++)if((m-root-x)%12===0)keyEl[m].classList.add(x===0?'root':'hl')})};
+  onLeave(()=>{clearHl('hl');clearHl('root')});draw(0);info(0);
+}
+
+/* ----- free play ----- */
+function toolFree(el){
+  const S={hist:[],rec:false,notes:[],start:0};
+  el.innerHTML=`<h1>🎙️ Free Play & Record</h1><p class="sub">Play anything on the piano (change the sound with the 🔊 button at the top). Record a take and play it back.</p>
+  <div class="row"><div class="card grow"><h3>Notes you played</h3><div class="chips" id="fH"><span class="hint">Press any key…</span></div>
+   <div class="row" style="margin-top:16px"><button class="btn" id="fR">⏺ Record</button><button class="btn" id="fP" disabled>▶ Play back</button><button class="btn" id="fC">Clear</button></div><p class="hint" id="fI"></p></div>
+   <div class="card grow"><h3>Ideas</h3><ul class="lbody" style="margin-left:20px"><li>Improvise using only black keys — that’s the F♯ major pentatonic, it always sounds good!</li><li>Make up a 4-note motif, then repeat it starting on different notes.</li><li>Record a chord loop, then play it back and improvise over it.</li><li>Try the same melody with Piano, Violin and Flute sounds.</li></ul></div></div>`;
