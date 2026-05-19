@@ -276,3 +276,8 @@ function toolFree(el){
   <div class="row"><div class="card grow"><h3>Notes you played</h3><div class="chips" id="fH"><span class="hint">Press any key…</span></div>
    <div class="row" style="margin-top:16px"><button class="btn" id="fR">⏺ Record</button><button class="btn" id="fP" disabled>▶ Play back</button><button class="btn" id="fC">Clear</button></div><p class="hint" id="fI"></p></div>
    <div class="card grow"><h3>Ideas</h3><ul class="lbody" style="margin-left:20px"><li>Improvise using only black keys — that’s the F♯ major pentatonic, it always sounds good!</li><li>Make up a 4-note motif, then repeat it starting on different notes.</li><li>Record a chord loop, then play it back and improvise over it.</li><li>Try the same melody with Piano, Violin and Flute sounds.</li></ul></div></div>`;
+  noteHandler=m=>{S.hist.push(m);if(S.hist.length>32)S.hist.shift();$('#fH').innerHTML=S.hist.map(n=>`<span class="chip">${midiName(n)}</span>`).join('');if(S.rec)S.notes.push({m,t:performance.now()-S.start})};
+  $('#fR').onclick=()=>{if(!S.rec){S.rec=true;S.notes=[];S.start=performance.now();$('#fR').textContent='⏹ Stop';$('#fR').classList.add('on');$('#fI').textContent='Recording…'}
+    else{S.rec=false;$('#fR').textContent='⏺ Record';$('#fR').classList.remove('on');$('#fI').textContent=`Recorded ${S.notes.length} notes (${((S.notes.at(-1)?.t||0)/1000).toFixed(1)} s).`;$('#fP').disabled=!S.notes.length;if(S.notes.length>=8)addXP(5,'Nice take!')}};
+  $('#fP').onclick=()=>{stopSound();S.notes.forEach(n=>playNote(n.m,.9,n.t/1000))};$('#fC').onclick=()=>{S.hist=[];$('#fH').innerHTML='<span class="hint">Press any key…</span>'};
+}
