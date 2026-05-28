@@ -20,3 +20,14 @@ const soundFor=I=>['piano','guitar','bass','violin','flute'].includes(I.sound)?I
 /* ======================= JOURNEY (home) ======================= */
 VIEWS.home=el=>{
   setCrumbs([['Journey']]);
+  const cur=currentLesson(),done=LESSONS.filter(l=>store.lessons[l.id]).length,I=myInst(),mins=todayMin();
+  const day=Math.floor(Date.now()/864e5),ear=EAR_MODES[day%EAR_MODES.length],si=day%MELODIES.length,song=MELODIES[si];
+  const hr=new Date().getHours(),greet=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+  const [ia,ib]=instProgress(I);
+  el.innerHTML=`<div class="journey"><div>
+    <section class="hero">
+      <div class="hero-notes">${['♪','♫','♩','♬','𝄞','♪'].map((n,i)=>`<span style="left:${8+i*15}%;top:${12+(i%3)*26}%;color:${NOTE_COLORS[(i*3)%12]};animation-delay:${i*.6}s">${n}</span>`).join('')}</div>
+      <div class="eyebrow">${greet} · ${rankOf(levelOf(store.xp))}</div>
+      <h1>${!cur?'You finished every lesson! 🎓':done?'Keep the music <span class="grad-text">going</span>':'Your music journey <span class="grad-text">starts here</span>'}</h1>
+      <p>${cur?`Next up: <b>${cur.icon} ${esc(cur.title)}</b> — ${esc(cur.sum)}`:'Replay any lesson below, or sharpen your skills in the Practice arcade.'}</p>
+      <div class="row c">${cur?`<a class="btn primary big" href="#/learn/${cur.id}">▶ ${done?'Continue':'Start'} lesson</a>`:''}<a class="btn big" href="#/practice">🎮 Quick practice</a></div>
