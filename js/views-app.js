@@ -31,3 +31,14 @@ VIEWS.home=el=>{
       <h1>${!cur?'You finished every lesson! 🎓':done?'Keep the music <span class="grad-text">going</span>':'Your music journey <span class="grad-text">starts here</span>'}</h1>
       <p>${cur?`Next up: <b>${cur.icon} ${esc(cur.title)}</b> — ${esc(cur.sum)}`:'Replay any lesson below, or sharpen your skills in the Practice arcade.'}</p>
       <div class="row c">${cur?`<a class="btn primary big" href="#/learn/${cur.id}">▶ ${done?'Continue':'Start'} lesson</a>`:''}<a class="btn big" href="#/practice">🎮 Quick practice</a></div>
+    </section>
+    ${WORLDS.map((w,wi)=>worldHTML(w,wi,cur)).join('')}
+  </div>
+  <aside class="side">
+    <div class="card"><div class="goal">${ring(mins/DAILY_GOAL,86,9,'url(#gradA)',mins+'′')}<div><div class="eyebrow">Daily goal · ${DAILY_GOAL} min</div>
+      <h3 style="margin:4px 0">${mins>=DAILY_GOAL?'Goal smashed! 🎉':`${DAILY_GOAL-mins} min to go`}</h3><div class="hint">🔥 ${store.streak.count||0}-day streak · ${done}/${LESSONS.length} lessons</div></div></div></div>
+    <div class="card"><div class="eyebrow" style="margin-bottom:8px">Today’s mix</div>
+      <a class="quest" href="#/practice/${ear.id}"><span class="qi">${ear.icon}</span><span><b>Ear game: ${ear.name}</b><small>5 right answers in a row</small></span><span class="go">›</span></a>
+      <a class="quest" href="#/practice/hero/${si}"><span class="qi">🎹</span><span><b>${esc(song.name)}</b><small>Melody Hero · ${LEVELS[song.lvl].n}</small></span><span class="go">›</span></a>
+      <a class="quest" href="#/instruments/${I.id}/play"><span class="qi">${I.icon}</span><span><b>Play ${I.name}</b><small>Hands-on tools</small></span><span class="go">›</span></a>
+      ${I.strings||I.id==='voice'?`<a class="quest" href="#/studio/tuner${I.strings?'/'+I.id:''}"><span class="qi">🎚️</span><span><b>Tune up first</b><small>Mic tuner</small></span><span class="go">›</span></a>`:''}
