@@ -57,3 +57,15 @@ function worldHTML(w,wi,cur){
   const ls=LESSONS.filter(l=>l.level===w.k),d=ls.filter(l=>store.lessons[l.id]).length;
   return`<section class="world" style="--wc:${w.c}">
     <div class="world-head"><span class="wi">${w.icon}</span><div><div class="eyebrow" style="color:${w.c}">World ${wi+1}</div><h2>${w.n}</h2><div class="hint">${w.d}</div></div>
+      <div class="wp">${ring(d/ls.length,46,5,w.c,`${d}/${ls.length}`)}</div></div>
+    <div class="path" style="height:${ls.length*NODE_ROW+30}px">
+      <svg class="trail"></svg>
+      ${ls.map((l,i)=>{const st=store.lessons[l.id]?'done':cur&&cur.id===l.id?'cur':'todo',x=50+30*Math.sin(i*.9+wi*1.3),y=48+i*NODE_ROW;
+        return`<a class="node ${st}" href="#/learn/${l.id}" style="left:${x}%;top:${y}px" data-x="${x}" data-y="${y}" title="${esc(l.sum)}">${st==='cur'?`<span class="bubble">${store.lessons[l.id]?'Replay':'Start'}</span>`:''}<span class="orb">${l.icon}</span><span class="lbl">${esc(l.title)}</span></a>`}).join('')}
+    </div></section>`;
+}
+function drawTrail(path){
+  const W=path.clientWidth,nodes=$$('.node',path);if(!W||!nodes.length)return;
+  const pts=nodes.map(n=>({x:+n.dataset.x/100*W,y:+n.dataset.y+(n.classList.contains('cur')?46:37),done:n.classList.contains('done')}));
+  let s='';for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],dy=(b.y-a.y)/2,d=`M${a.x} ${a.y} C${a.x} ${a.y+dy} ${b.x} ${b.y-dy} ${b.x} ${b.y}`;
+    s+=a.done&&b.done?`<path d="${d}" stroke="url(#gradGold)" stroke-width="9" fill="none" stroke-linecap="round" opacity=".9"/>`:`<path d="${d}" stroke="rgba(255,255,255,.13)" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="1 16"/>`}
