@@ -42,3 +42,18 @@ VIEWS.home=el=>{
       <a class="quest" href="#/practice/hero/${si}"><span class="qi">🎹</span><span><b>${esc(song.name)}</b><small>Melody Hero · ${LEVELS[song.lvl].n}</small></span><span class="go">›</span></a>
       <a class="quest" href="#/instruments/${I.id}/play"><span class="qi">${I.icon}</span><span><b>Play ${I.name}</b><small>Hands-on tools</small></span><span class="go">›</span></a>
       ${I.strings||I.id==='voice'?`<a class="quest" href="#/studio/tuner${I.strings?'/'+I.id:''}"><span class="qi">🎚️</span><span><b>Tune up first</b><small>Mic tuner</small></span><span class="go">›</span></a>`:''}
+    </div>
+    <div class="card"><div class="inst-mini" style="--c:${I.color}"><span class="io">${I.icon}</span><div style="flex:1"><div class="eyebrow">My instrument</div><b style="font-size:1.1rem">${I.name}</b>
+      <div class="pathbar" style="margin-top:6px"><div class="progress"><i style="width:${ia/ib*100}%"></i></div>${ia}/${ib}</div></div></div>
+      <div class="row c" style="margin-top:14px"><a class="btn sm primary" href="#/instruments/${I.id}">Open lessons</a><button class="btn sm" id="chgInst">Change</button></div></div>
+  </aside></div>`;
+  $('#chgInst').onclick=()=>onboarding(true);
+  const draw=()=>$$('.path',el).forEach(drawTrail);draw();
+  const ro=()=>draw();addEventListener('resize',ro);onLeave(()=>removeEventListener('resize',ro));
+  document.fonts?.ready.then(()=>$('.path',el)&&draw());
+};
+const NODE_ROW=142;
+function worldHTML(w,wi,cur){
+  const ls=LESSONS.filter(l=>l.level===w.k),d=ls.filter(l=>store.lessons[l.id]).length;
+  return`<section class="world" style="--wc:${w.c}">
+    <div class="world-head"><span class="wi">${w.icon}</span><div><div class="eyebrow" style="color:${w.c}">World ${wi+1}</div><h2>${w.n}</h2><div class="hint">${w.d}</div></div>
