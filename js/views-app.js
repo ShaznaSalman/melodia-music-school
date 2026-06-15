@@ -69,3 +69,21 @@ function drawTrail(path){
   const pts=nodes.map(n=>({x:+n.dataset.x/100*W,y:+n.dataset.y+(n.classList.contains('cur')?46:37),done:n.classList.contains('done')}));
   let s='';for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],dy=(b.y-a.y)/2,d=`M${a.x} ${a.y} C${a.x} ${a.y+dy} ${b.x} ${b.y-dy} ${b.x} ${b.y}`;
     s+=a.done&&b.done?`<path d="${d}" stroke="url(#gradGold)" stroke-width="9" fill="none" stroke-linecap="round" opacity=".9"/>`:`<path d="${d}" stroke="rgba(255,255,255,.13)" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="1 16"/>`}
+  $('svg.trail',path).innerHTML=s;
+}
+
+/* ======================= LESSON STEPPER ======================= */
+function splitLesson(html){
+  const txt=s=>s.replace(/<[^>]+>/g,'').replace(/\$\{[^}]*\}/g,'').length;
+  const parts=html.split(/(?=<h3)/),steps=[];let cur='';
+  parts.forEach(p=>{if(cur&&p.trim().startsWith('<h3')&&txt(cur)+txt(p)>600){steps.push(cur);cur=''}cur+=p});
+  if(cur.trim())steps.push(cur);return steps.length?steps:[html];
+}
+VIEWS.learn=(el,id)=>{
+  const li=lessonIndex(id),L=LESSONS[li];if(!L)return go('home');
+  setCrumbs([[L.title]]);usePiano(!!store.settings.lessonPiano);
+  const w=WORLDS.find(x=>x.k===L.level),steps=splitLesson(L.body),nq=L.quiz.length,total=steps.length+nq+1;
+  const S={i:0,ans:Array(nq).fill(null),dir:1};
+  el.innerHTML=`<div class="stepper" style="--wc:${w.c}">
+    <div class="st-top"><a class="iconbtn" href="#/home" title="Back to the journey map">✕</a>
+      <div class="st-prog" id="stProg">${steps.map(()=>'<i></i>').join('')}${L.quiz.map(()=>'<i class="q"></i>').join('')}<i class="q"></i></div><span class="st-count" id="stCount"></span></div>
