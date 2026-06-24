@@ -87,3 +87,15 @@ VIEWS.learn=(el,id)=>{
   el.innerHTML=`<div class="stepper" style="--wc:${w.c}">
     <div class="st-top"><a class="iconbtn" href="#/home" title="Back to the journey map">✕</a>
       <div class="st-prog" id="stProg">${steps.map(()=>'<i></i>').join('')}${L.quiz.map(()=>'<i class="q"></i>').join('')}<i class="q"></i></div><span class="st-count" id="stCount"></span></div>
+    <div id="stBody"></div>
+    <div class="st-nav" id="stNav"><button class="btn" id="stBack">← Back</button><span class="hint" id="stHint"></span><button class="btn primary" id="stNext">Next →</button></div>
+  </div>`;
+  const correct=()=>S.ans.filter((a,k)=>a===L.quiz[k].a).length;
+  const render=()=>{
+    $$('#stProg i').forEach((b,k)=>{b.classList.toggle('done',k<S.i);b.classList.toggle('cur',k===S.i)});
+    const B=$('#stBody'),back=S.dir<0?' back':'';stopSound();clearHl('hl');
+    $('#stBack').disabled=S.i===0;$('#stNav').style.display=S.i===total-1?'none':'';
+    if(S.i<steps.length){
+      $('#stCount').textContent=`Step ${S.i+1} / ${steps.length}`;
+      B.innerHTML=`<div class="st-card${back}">${S.i===0?`<div class="st-head"><span class="si">${L.icon}</span><div><div class="eyebrow" style="color:${w.c}">${w.n} · Lesson ${li+1} of ${LESSONS.length}</div><h1>${L.title}</h1></div></div>`:`<div class="eyebrow" style="margin-bottom:12px;color:${w.c}">${L.icon} ${esc(L.title)}</div>`}<div class="lbody">${steps[S.i]}</div></div>`;
+      $('#stNext').textContent=S.i===steps.length-1?'Quiz time ✨':'Next →';$('#stNext').disabled=false;
