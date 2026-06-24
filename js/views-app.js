@@ -99,3 +99,14 @@ VIEWS.learn=(el,id)=>{
       $('#stCount').textContent=`Step ${S.i+1} / ${steps.length}`;
       B.innerHTML=`<div class="st-card${back}">${S.i===0?`<div class="st-head"><span class="si">${L.icon}</span><div><div class="eyebrow" style="color:${w.c}">${w.n} · Lesson ${li+1} of ${LESSONS.length}</div><h1>${L.title}</h1></div></div>`:`<div class="eyebrow" style="margin-bottom:12px;color:${w.c}">${L.icon} ${esc(L.title)}</div>`}<div class="lbody">${steps[S.i]}</div></div>`;
       $('#stNext').textContent=S.i===steps.length-1?'Quiz time ✨':'Next →';$('#stNext').disabled=false;
+      $('#stHint').innerHTML=S.i===0?'Press the <b style="color:#bdf7ff">▶ buttons</b> to hear examples · open the 🎹 piano to see the keys light up':'<kbd>→</kbd> next · <kbd>←</kbd> back';
+    }else if(S.i<steps.length+nq){
+      const k=S.i-steps.length,q=L.quiz[k],a=S.ans[k];
+      $('#stCount').textContent=`Question ${k+1} / ${nq}`;
+      B.innerHTML=`<div class="st-card qcard${back}"><div class="eyebrow">Quick check · ${k+1} of ${nq}</div><h2>${q.q}</h2>${q.play?`<button class="play" ${q.play}>Listen</button>`:''}
+        <div class="answers">${q.o.map((o,j)=>`<button class="ans${a!=null?(j===q.a?' right':j===a?' wrong':''):''}" data-j="${j}" ${a!=null?'disabled':''}><span class="k">${a!=null&&j===q.a?'✓':a===j?'✕':j+1}</span>${o}</button>`).join('')}</div>
+        <div id="qEx">${a!=null?explain(q,a):''}</div></div>`;
+      $$('.ans',B).forEach(b=>b.onclick=()=>pickAns(k,+b.dataset.j));
+      $('#stNext').textContent=k===nq-1?'See results 🏁':'Next →';$('#stNext').disabled=a==null;
+      $('#stHint').innerHTML=a==null?`Press <kbd>1</kbd>–<kbd>${q.o.length}</kbd> or click an answer`:'';
+    }else showResult(B);
