@@ -133,3 +133,18 @@ VIEWS.learn=(el,id)=>{
     $('#reQuiz').onclick=()=>{S.ans.fill(null);S.i=steps.length;S.dir=-1;render()};
   };
   const nextStep=()=>{if(S.i>=total-1)return;if(S.i>=steps.length&&S.i<steps.length+nq&&S.ans[S.i-steps.length]==null)return;S.i++;S.dir=1;render();window.scrollTo({top:0,behavior:'smooth'})};
+  const prevStep=()=>{if(S.i<=0)return;S.i--;S.dir=-1;render()};
+  $('#stNext').onclick=nextStep;$('#stBack').onclick=prevStep;
+  keyOverride=ch=>{if(ch==='arrowright'){nextStep();return true}if(ch==='arrowleft'){prevStep();return true}
+    if(S.i>=steps.length&&S.i<steps.length+nq&&/^[1-6]$/.test(ch)){const k=S.i-steps.length;if(+ch<=L.quiz[k].o.length){pickAns(k,+ch-1);return true}}return false};
+  render();
+};
+
+/* ======================= PRACTICE ARCADE ======================= */
+VIEWS.practice=(el,id,arg)=>{
+  const M=EAR_MODES.find(m=>m.id===id);
+  if(M){setCrumbs([[M.name]]);if(id==='melody'){usePiano(true);el.innerHTML=backBar('practice','Practice')+'<div id="pv"></div>';return melodyEcho($('#pv'),M)}return earArena(el,M)}
+  const sub={hero:()=>arg!=null?heroGame(el,+arg):heroPicker(el),
+    playalong:()=>wrapSub(el,'Chord Play-along','Strum or play along with a band — chords scroll by in time.',songPlayalong),
+    library:()=>wrapSub(el,'Song Library','Hundreds of songs worth learning, filtered by instrument and level.',songLibrary),
+    notes:()=>{usePiano(true);el.innerHTML=backBar('practice','Practice')+'<div id="pv"></div>';drillNotes($('#pv'))},
