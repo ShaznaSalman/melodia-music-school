@@ -125,3 +125,11 @@ VIEWS.learn=(el,id)=>{
       <div class="stars">${[0,1,2].map(k=>`<span data-s="${k}">⭐</span>`).join('')}</div>
       <h1 style="margin:6px 0 8px">${c===nq?'Flawless! 🎉':pass?'Nicely done!':'Give it another go'}</h1>
       <p class="muted">${pass?(first?'New lesson unlocked on your map.':'Replay complete — knowledge locked in.'):`Get at least ${Math.ceil(nq*.66)} right to complete the lesson.`}</p>
+      <div class="row c" style="justify-content:center;margin-top:20px">${pass&&next?`<a class="btn primary big" href="#/learn/${next.id}">Next: ${next.icon} ${esc(next.title)} →</a>`:''}
+        ${!pass?`<button class="btn primary big" id="reQuiz">↻ Retry the quiz</button>`:`<button class="btn big" id="reQuiz">↻ Retry quiz</button>`}<a class="btn big" href="#/home">🗺️ Map</a></div>
+      ${L.yt?.length?`<div style="max-width:460px;margin:26px auto 0;text-align:left"><div class="eyebrow" style="margin-bottom:8px">Go deeper on YouTube</div>${ytList(L.yt)}</div>`:''}</div>`;
+    $$('.stars span',B).forEach((s,k)=>later(()=>{if(k<stars){s.classList.add('on');playNote(76+k*4,.4,0,{inst:'piano',hl:false,vol:.2})}},400+k*350));
+    if(pass){later(()=>fx.confetti(),300);if(first)addXP(20+(stars===3?10:0),'Lesson complete!');else addXP(5)}
+    $('#reQuiz').onclick=()=>{S.ans.fill(null);S.i=steps.length;S.dir=-1;render()};
+  };
+  const nextStep=()=>{if(S.i>=total-1)return;if(S.i>=steps.length&&S.i<steps.length+nq&&S.ans[S.i-steps.length]==null)return;S.i++;S.dir=1;render();window.scrollTo({top:0,behavior:'smooth'})};
