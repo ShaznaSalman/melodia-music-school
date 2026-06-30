@@ -110,3 +110,18 @@ VIEWS.learn=(el,id)=>{
       $('#stNext').textContent=k===nq-1?'See results 🏁':'Next →';$('#stNext').disabled=a==null;
       $('#stHint').innerHTML=a==null?`Press <kbd>1</kbd>–<kbd>${q.o.length}</kbd> or click an answer`:'';
     }else showResult(B);
+  };
+  const explain=(q,a)=>`<div class="explain">${a===q.a?'✅ <b>Correct!</b> ':`❌ The answer is <b>${q.o[q.a]}</b>. `}${q.ex||''}</div>`;
+  const pickAns=(k,j)=>{if(S.ans[k]!=null)return;S.ans[k]=j;const q=L.quiz[k],ok=j===q.a;
+    if(ok){[72,76,79].forEach((m,n)=>playNote(m,.35,n*.07,{inst:'piano',hl:false,vol:.18}))}else playNote(50,.5,0,{inst:'piano',hl:false,vol:.2});
+    const S0=S.dir;S.dir=0;render();S.dir=S0;const btn=$(`.ans[data-j="${j}"]`);if(ok)fx.burstEl(btn,'#3ee69a',22)};
+  const showResult=B=>{
+    const c=correct(),r=c/nq,pass=r>=.66,stars=c===nq?3:pass?2:c>0?1:0,first=!store.lessons[id];
+    $('#stCount').textContent='Results';
+    if(pass){store.lessons[id]=Math.max(+store.lessons[id]||0,stars);persist()}
+    const next=LESSONS[li+1];
+    B.innerHTML=`<div class="st-card result"><div class="eyebrow">${pass?'Lesson complete':'Almost there'}</div>
+      <div class="big-ring">${ring(r,170,14,pass?'url(#gradGold)':'url(#gradA)')}<b>${c}/${nq}</b></div>
+      <div class="stars">${[0,1,2].map(k=>`<span data-s="${k}">⭐</span>`).join('')}</div>
+      <h1 style="margin:6px 0 8px">${c===nq?'Flawless! 🎉':pass?'Nicely done!':'Give it another go'}</h1>
+      <p class="muted">${pass?(first?'New lesson unlocked on your map.':'Replay complete — knowledge locked in.'):`Get at least ${Math.ceil(nq*.66)} right to complete the lesson.`}</p>
