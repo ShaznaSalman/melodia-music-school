@@ -159,3 +159,11 @@ VIEWS.practice=(el,id,arg)=>{
   <div class="games">
     <a class="game-card feature" href="#/practice/hero" style="--c:#ff4fd8"><span class="gstat">${heroDone}/${MELODIES.length} songs</span><span class="gi">🌠</span><b>Melody Hero</b><small>Notes rain down onto the piano — catch each one as it lands. ${MELODIES.length} songs from nursery rhymes to classics.</small><span class="tag">Featured</span></a>
     <a class="game-card" href="#/practice/playalong" style="--c:#ffa62b"><span class="gi">🎸</span><b>Play-along</b><small>Jam over a backing band with live chord charts</small></a>
+    <a class="game-card" href="#/practice/notes" style="--c:#22d3ee"><span class="gstat">Best ${store.best.notes||0}</span><span class="gi">🎼</span><b>Note Reading</b><small>Treble & bass clef speed drill</small></a>
+    <a class="game-card" href="#/practice/keys" style="--c:#c6f432"><span class="gi">♯♭</span><b>Key Signatures</b><small>Name every major & minor key</small></a>
+    <a class="game-card" href="#/practice/library" style="--c:#818cf8"><span class="gi">📚</span><b>Song Library</b><small>Tutorials for every instrument</small></a>
+  </div>
+  <h2 class="section-title">👂 Ear training</h2>
+  <div class="games">${EAR_MODES.map(m=>`<a class="game-card" href="#/practice/${m.id}" style="--c:${EAR_COLORS[m.id]}"><span class="gstat">${acc(m.id)}</span><span class="gi">${m.icon}</span><b>${m.name}</b><small>${m.d}</small></a>`).join('')}</div>
+  <h2 class="section-title">📺 Learn more</h2>
+  <div class="card" style="max-width:640px">${ytList([['Ear training for beginners','ear training for musicians beginners'],['How to recognise intervals by ear','how to recognize intervals by ear'],['Hearing chord progressions','how to hear chord progressions by ear'],['Transcribing songs by ear','how to transcribe music by ear']])}</div>`;
