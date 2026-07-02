@@ -148,3 +148,14 @@ VIEWS.practice=(el,id,arg)=>{
     playalong:()=>wrapSub(el,'Chord Play-along','Strum or play along with a band — chords scroll by in time.',songPlayalong),
     library:()=>wrapSub(el,'Song Library','Hundreds of songs worth learning, filtered by instrument and level.',songLibrary),
     notes:()=>{usePiano(true);el.innerHTML=backBar('practice','Practice')+'<div id="pv"></div>';drillNotes($('#pv'))},
+    keys:()=>{el.innerHTML=backBar('practice','Practice')+'<div id="pv"></div>';drillKeys($('#pv'))}}[id];
+  if(sub)return sub();
+  setCrumbs([['Practice']]);
+  const acc=k=>{const s=store.ear[k];return s&&s.t?Math.round(s.c/s.t*100)+'%':'New'};
+  const heroDone=MELODIES.filter((_,i)=>store.songs[i]).length;
+  el.innerHTML=`<div class="page-head"><div><div class="eyebrow">Practice arcade</div><h1>Train your <span class="grad-text">ears & hands</span></h1>
+    <p class="sub">Short, replayable games. A few minutes a day beats an hour once a week.</p></div><div class="pill hot">🔥 ${store.streak.count||0}-day streak</div></div>
+  <h2 class="section-title">🎹 Play</h2>
+  <div class="games">
+    <a class="game-card feature" href="#/practice/hero" style="--c:#ff4fd8"><span class="gstat">${heroDone}/${MELODIES.length} songs</span><span class="gi">🌠</span><b>Melody Hero</b><small>Notes rain down onto the piano — catch each one as it lands. ${MELODIES.length} songs from nursery rhymes to classics.</small><span class="tag">Featured</span></a>
+    <a class="game-card" href="#/practice/playalong" style="--c:#ffa62b"><span class="gi">🎸</span><b>Play-along</b><small>Jam over a backing band with live chord charts</small></a>
