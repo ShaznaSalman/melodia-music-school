@@ -193,3 +193,11 @@ function earArena(el,M){
   const newQ=()=>{st.q=cfg.gen(st.lvl);st.done=false;$('#eHint').textContent='';$('#eFb').textContent='Listen…';$('#eFb').className='feedback';
     $('#eOpts').innerHTML=st.q.opts.map((o,i)=>`<button class="opt" data-i="${i}" ${M.id==='noteid'?`style="--nc:${noteColor(NAMES.indexOf(o))}"`:''}>${M.id==='noteid'?'<span class="sw"></span>':''}${o}</button>`).join('');
     $$('#eOpts .opt').forEach(b=>b.onclick=()=>answer(st.q.opts[+b.dataset.i],b));orb.classList.remove('good','bad');later(play,150)};
+  const answer=(o,b)=>{if(!st.q||st.done)return;const ok=o===st.q.ans,s=earStat(M.id,ok);
+    if(ok){st.done=true;st.streak++;b?.classList.add('right');orb.classList.add('good');$('#eFb').textContent=pick(['Nailed it!','Great ear!','Correct!','Yes!','Spot on!'])+' — '+st.q.ans;$('#eFb').className='feedback good';
+      $('#eHint').textContent=st.q.hint||'';fx.burstEl(b,EAR_COLORS[M.id],24);addXP(st.streak%5===0?10:3,st.streak%5===0?`${st.streak} in a row!`:'');later(newQ,1700)}
+    else{st.streak=0;b?.classList.add('wrong');orb.classList.add('bad');$('#eFb').textContent='Not quite — listen again';$('#eFb').className='feedback bad';later(play,500)}
+    $('#eS').innerHTML=`🔥 ${st.streak} <small>streak</small>`;$('#eS').classList.remove('combo-pop');void $('#eS').offsetWidth;if(ok)$('#eS').classList.add('combo-pop');
+    $('#eA').innerHTML=`🎯 ${Math.round(s.c/s.t*100)}% <small>accuracy</small>`;$('#eC').innerHTML=`✅ ${s.c} <small>correct</small>`};
+  $$('#eLvl button').forEach(b=>b.onclick=()=>{$$('#eLvl button').forEach(x=>x.classList.toggle('on',x===b));st.lvl=+b.dataset.l;if(st.q)newQ()});
+  $('#ePlay').onclick=play;$('#eNext').onclick=newQ;spaceHandler=play;
