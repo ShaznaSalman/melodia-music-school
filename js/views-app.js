@@ -182,3 +182,14 @@ function earArena(el,M){
     <div class="segc" id="eLvl">${cfg.levels.map((l,i)=>{const[a,b]=l.split(' — ');return`<button data-l="${i+1}" class="${i?'':'on'}">${a}<small>${b||''}</small></button>`}).join('')}</div>
     ${cfg.extra?`<div class="opts-extra" style="margin-top:12px">${cfg.extra}</div>`:''}
     <div class="orb-wrap" id="eOrb"><i></i><i></i><i></i><button class="play-orb" id="ePlay" aria-label="Play the question">▶</button></div>
+    <div class="hint">Tap the orb or press <kbd>Space</kbd> to hear it again</div>
+    <div class="feedback" id="eFb">Tap the orb to start</div>
+    <div class="opt-grid" id="eOpts"></div>
+    <p class="hint" id="eHint" style="min-height:22px"></p>
+    <div class="scorebar" style="margin-top:14px"><span class="pill hot" id="eS">🔥 0 <small>streak</small></span><span class="pill" id="eA">🎯 ${sv.t?Math.round(sv.c/sv.t*100)+'%':'–'} <small>accuracy</small></span><span class="pill" id="eC">✅ ${sv.c} <small>correct</small></span><button class="btn sm" id="eNext">Skip ›</button></div>
+  </div>`;
+  const orb=$('#eOrb');
+  const play=()=>{if(!st.q)return newQ();orb.classList.remove('good','bad');orb.classList.add('playing');st.q.play();later(()=>orb.classList.remove('playing'),2200)};
+  const newQ=()=>{st.q=cfg.gen(st.lvl);st.done=false;$('#eHint').textContent='';$('#eFb').textContent='Listen…';$('#eFb').className='feedback';
+    $('#eOpts').innerHTML=st.q.opts.map((o,i)=>`<button class="opt" data-i="${i}" ${M.id==='noteid'?`style="--nc:${noteColor(NAMES.indexOf(o))}"`:''}>${M.id==='noteid'?'<span class="sw"></span>':''}${o}</button>`).join('');
+    $$('#eOpts .opt').forEach(b=>b.onclick=()=>answer(st.q.opts[+b.dataset.i],b));orb.classList.remove('good','bad');later(play,150)};
