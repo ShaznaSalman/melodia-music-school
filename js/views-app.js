@@ -167,3 +167,18 @@ VIEWS.practice=(el,id,arg)=>{
   <div class="games">${EAR_MODES.map(m=>`<a class="game-card" href="#/practice/${m.id}" style="--c:${EAR_COLORS[m.id]}"><span class="gstat">${acc(m.id)}</span><span class="gi">${m.icon}</span><b>${m.name}</b><small>${m.d}</small></a>`).join('')}</div>
   <h2 class="section-title">📺 Learn more</h2>
   <div class="card" style="max-width:640px">${ytList([['Ear training for beginners','ear training for musicians beginners'],['How to recognise intervals by ear','how to recognize intervals by ear'],['Hearing chord progressions','how to hear chord progressions by ear'],['Transcribing songs by ear','how to transcribe music by ear']])}</div>`;
+};
+function wrapSub(el,title,sub,fn,back=['practice','Practice']){setCrumbs([[title]]);
+  el.innerHTML=`${backBar(...back)}<div class="page-head"><div><h1>${title}</h1><p class="sub">${sub}</p></div></div><div id="pv"></div>`;fn($('#pv'))}
+
+/* ----- ear-training arena ----- */
+function earArena(el,M){
+  const cfg=earCfg(M.id),sv=store.ear[M.id]||{c:0,t:0};
+  const st={lvl:1,q:null,done:false,streak:0};
+  if(M.id==='noteid')usePiano(true);
+  el.innerHTML=`${backBar('practice','Practice')}<div class="arena" style="--c:${EAR_COLORS[M.id]}">
+    <div class="eyebrow" style="color:${EAR_COLORS[M.id]}">Ear training</div><h1>${M.icon} ${M.name}</h1>
+    <p class="sub" style="margin:6px auto 18px">${M.d}</p>
+    <div class="segc" id="eLvl">${cfg.levels.map((l,i)=>{const[a,b]=l.split(' — ');return`<button data-l="${i+1}" class="${i?'':'on'}">${a}<small>${b||''}</small></button>`}).join('')}</div>
+    ${cfg.extra?`<div class="opts-extra" style="margin-top:12px">${cfg.extra}</div>`:''}
+    <div class="orb-wrap" id="eOrb"><i></i><i></i><i></i><button class="play-orb" id="ePlay" aria-label="Play the question">▶</button></div>
