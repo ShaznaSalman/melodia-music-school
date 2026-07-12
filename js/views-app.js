@@ -201,3 +201,15 @@ function earArena(el,M){
     $('#eA').innerHTML=`🎯 ${Math.round(s.c/s.t*100)}% <small>accuracy</small>`;$('#eC').innerHTML=`✅ ${s.c} <small>correct</small>`};
   $$('#eLvl button').forEach(b=>b.onclick=()=>{$$('#eLvl button').forEach(x=>x.classList.toggle('on',x===b));st.lvl=+b.dataset.l;if(st.q)newQ()});
   $('#ePlay').onclick=play;$('#eNext').onclick=newQ;spaceHandler=play;
+  $$('.opts-extra select,.opts-extra input').forEach(x=>x.addEventListener('change',()=>{if(st.q)newQ()}));
+  if(M.id==='noteid')noteHandler=m=>{if(st.q){const n=NAMES[m%12],i=st.q.opts.indexOf(n);answer(n,$$('#eOpts .opt')[i])}};
+}
+
+/* ======================= MELODY HERO ======================= */
+function heroPicker(el){
+  setCrumbs([['Melody Hero']]);
+  el.innerHTML=`${backBar('practice','Practice')}<div class="page-head"><div><div class="eyebrow">Melody Hero</div><h1>Pick a <span class="grad-text">song</span></h1>
+    <p class="sub">Notes fall toward the piano — play each one as it lands. <b>Learn</b> mode waits for you, <b>Perform</b> keeps the beat, <b>Listen</b> plays it for you.</p></div></div>
+  ${['basic','inter','adv'].map(k=>`<h2 class="section-title"><span class="badge ${LEVELS[k].c}">${LEVELS[k].n}</span></h2>
+    <div class="grid">${MELODIES.map((m,i)=>{if(m.lvl!==k)return'';const ms=parseSeq(m.n).filter(x=>x[0]!=null),s=store.best['hero'+i]||0;
+      return`<a class="song-card" href="#/practice/hero/${i}" style="--c1:${noteColor(ms[0][0])};--c2:${noteColor(ms[2]?.[0]??ms[0][0])}"><span class="disc"></span><span><b>${esc(m.name)}</b><small>${ms.length} notes · ${m.tempo} BPM</small></span><span class="st">${store.songs[i]?starStr(s):''}</span></a>`}).join('')}</div>`).join('')}`;
