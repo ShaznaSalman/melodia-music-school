@@ -213,3 +213,14 @@ function heroPicker(el){
   ${['basic','inter','adv'].map(k=>`<h2 class="section-title"><span class="badge ${LEVELS[k].c}">${LEVELS[k].n}</span></h2>
     <div class="grid">${MELODIES.map((m,i)=>{if(m.lvl!==k)return'';const ms=parseSeq(m.n).filter(x=>x[0]!=null),s=store.best['hero'+i]||0;
       return`<a class="song-card" href="#/practice/hero/${i}" style="--c1:${noteColor(ms[0][0])};--c2:${noteColor(ms[2]?.[0]??ms[0][0])}"><span class="disc"></span><span><b>${esc(m.name)}</b><small>${ms.length} notes · ${m.tempo} BPM</small></span><span class="st">${store.songs[i]?starStr(s):''}</span></a>`}).join('')}</div>`).join('')}`;
+}
+function heroGame(el,idx){
+  const S=MELODIES[idx];if(!S)return go('practice/hero');
+  setCrumbs([[S.name]]);usePiano(true);
+  const notes=[];let t=0;parseSeq(S.n).forEach(([m,d])=>{if(m!=null)notes.push({m,t,d,st:0});t+=d});const END=t;
+  el.innerHTML=`<div class="hero-stage"><canvas id="hc"></canvas>
+    <div class="hero-hud">
+      <div class="hud-card" style="max-width:420px"><a class="backlink" href="#/practice/hero" style="margin:0 0 4px;padding-left:0">← All songs</a><h2>${esc(S.name)}</h2><div class="hint">${esc(S.info)}</div>
+        <div class="segc" id="hMode" style="margin-top:12px"><button data-m="wait" class="on">🐢 Learn<small>waits for you</small></button><button data-m="play">⚡ Perform<small>keeps the beat</small></button><button data-m="listen">👂 Listen<small>plays it for you</small></button></div>
+        <label class="tog" style="margin-top:10px;display:flex">Speed <input type="range" id="hSpd" min="40" max="140" value="100" style="flex:1"> <b id="hSpdV">100%</b></label></div>
+      <div class="hud-card hud-score"><div class="hint">Score</div><div class="big" id="hScore">0</div><div class="hud-combo" id="hCombo">&nbsp;</div><div class="hint" id="hProg">0 / ${notes.length} notes</div></div>
