@@ -224,3 +224,13 @@ function heroGame(el,idx){
         <div class="segc" id="hMode" style="margin-top:12px"><button data-m="wait" class="on">🐢 Learn<small>waits for you</small></button><button data-m="play">⚡ Perform<small>keeps the beat</small></button><button data-m="listen">👂 Listen<small>plays it for you</small></button></div>
         <label class="tog" style="margin-top:10px;display:flex">Speed <input type="range" id="hSpd" min="40" max="140" value="100" style="flex:1"> <b id="hSpdV">100%</b></label></div>
       <div class="hud-card hud-score"><div class="hint">Score</div><div class="big" id="hScore">0</div><div class="hud-combo" id="hCombo">&nbsp;</div><div class="hint" id="hProg">0 / ${notes.length} notes</div></div>
+    </div>
+    <div class="hero-center" id="hCenter"></div><div class="hero-judge" id="hJudge"></div></div>`;
+  const cv=$('#hc'),c=cv.getContext('2d'),LEAD=4;
+  let mode='wait',running=false,pos=-LEAD,last=0,raf=0,score=0,combo=0,maxC=0,good=0,ptr=0,lastBeat=-99;
+  const bpm=()=>S.tempo*(+$('#hSpd').value/100),WIN=()=>.2*bpm()/60;
+  const overlay=html=>{$('#hCenter').innerHTML=html?`<div class="hud-card" style="padding:28px 34px">${html}</div>`:''};
+  const hud=()=>{$('#hScore').textContent=score;$('#hCombo').innerHTML=combo>2?`${combo}× combo`:'&nbsp;';$('#hProg').textContent=`${ptr} / ${notes.length} notes`};
+  const judge=(txt,col)=>{const j=$('#hJudge');j.textContent=txt;j.style.color=col;j.classList.remove('go');void j.offsetWidth;j.classList.add('go')};
+  const hint=()=>{clearHl('next');if(mode!=='listen'&&running&&notes[ptr])keyEl[notes[ptr].m]?.classList.add('next')};
+  const boom=m=>{const k=keyEl[m];if(!k)return;const r=k.getBoundingClientRect();fx.burst(r.left+r.width/2,cv.getBoundingClientRect().bottom-4,noteColor(m),16,200)};
