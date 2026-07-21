@@ -234,3 +234,12 @@ function heroGame(el,idx){
   const judge=(txt,col)=>{const j=$('#hJudge');j.textContent=txt;j.style.color=col;j.classList.remove('go');void j.offsetWidth;j.classList.add('go')};
   const hint=()=>{clearHl('next');if(mode!=='listen'&&running&&notes[ptr])keyEl[notes[ptr].m]?.classList.add('next')};
   const boom=m=>{const k=keyEl[m];if(!k)return;const r=k.getBoundingClientRect();fx.burst(r.left+r.width/2,cv.getBoundingClientRect().bottom-4,noteColor(m),16,200)};
+  const hit=(n,pts,label,col)=>{n.st=1;combo++;maxC=Math.max(maxC,combo);score+=Math.round(pts*(1+Math.min(combo,30)/15));good+=n.bad?0:1;ptr++;judge(label,col);boom(n.m);hud();hint()};
+  function start(){paused=false;notes.forEach(n=>{n.st=0;n.bad=false});pos=-LEAD;ptr=0;score=0;combo=0;maxC=0;good=0;lastBeat=-99;running=true;last=0;overlay('');hud();hint();ac()}
+  function finish(){running=false;clearHl('next');
+    if(mode==='listen'){overlay(`<h2>That’s how it goes 🎧</h2><p class="muted" style="margin:6px 0 16px">Now try playing it yourself.</p><button class="btn primary big" data-go="wait">🐢 Learn mode</button>`);return bindOv()}
+    const acc=good/notes.length,stars=acc>=.95?3:acc>=.8?2:acc>=.5?1:0,first=!store.songs[idx];
+    if(stars){store.songs[idx]=1;store.best['hero'+idx]=Math.max(store.best['hero'+idx]||0,stars);persist();addXP(first?25:8,first?'Song complete!':'');fx.confetti(stars>=2?180:60)}
+    const nx=MELODIES[idx+1];
+    overlay(`<div class="eyebrow">${mode==='play'?'Perform':'Learn'} mode</div><div class="stars">${[0,1,2].map(k=>`<span class="${k<stars?'on':''}">⭐</span>`).join('')}</div>
+      <h2>${stars===3?'Perfect performance!':stars?'Song complete!':'Keep practising!'}</h2>
