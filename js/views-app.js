@@ -243,3 +243,8 @@ function heroGame(el,idx){
     const nx=MELODIES[idx+1];
     overlay(`<div class="eyebrow">${mode==='play'?'Perform':'Learn'} mode</div><div class="stars">${[0,1,2].map(k=>`<span class="${k<stars?'on':''}">⭐</span>`).join('')}</div>
       <h2>${stars===3?'Perfect performance!':stars?'Song complete!':'Keep practising!'}</h2>
+      <p class="muted" style="margin:6px 0 16px">Accuracy ${Math.round(acc*100)}% · Best combo ${maxC} · Score ${score}</p>
+      <div class="row c" style="justify-content:center"><button class="btn primary" data-go="again">↻ Play again</button>${stars&&mode==='wait'?'<button class="btn" data-go="play">⚡ Try Perform</button>':''}${nx?`<a class="btn" href="#/practice/hero/${idx+1}">Next song →</a>`:''}</div>`);bindOv()}
+  const bindOv=()=>$$('#hCenter [data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g!=='again')setMode(g);start()});
+  const setMode=m=>{mode=m;$$('#hMode button').forEach(x=>x.classList.toggle('on',x.dataset.m===m))};
+  const ready=()=>{running=false;clearHl('next');overlay(`<h2 style="margin-bottom:6px">${mode==='wait'?'🐢 Learn mode':mode==='play'?'⚡ Perform mode':'👂 Listen mode'}</h2><p class="muted" style="margin-bottom:16px;max-width:340px">${mode==='wait'?'Notes stop at the line and wait until you play the glowing key.':mode==='play'?'The song keeps moving — hit each note as it touches the line. Combos multiply your score!':'Sit back and watch the melody play.'}</p><button class="btn primary big" data-go="again">▶ Start</button><p class="hint" style="margin-top:12px">Mouse, touch or computer keys · <kbd>Space</kbd> pauses</p>`);bindOv()};
