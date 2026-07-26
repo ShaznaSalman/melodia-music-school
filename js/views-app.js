@@ -248,3 +248,14 @@ function heroGame(el,idx){
   const bindOv=()=>$$('#hCenter [data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g!=='again')setMode(g);start()});
   const setMode=m=>{mode=m;$$('#hMode button').forEach(x=>x.classList.toggle('on',x.dataset.m===m))};
   const ready=()=>{running=false;clearHl('next');overlay(`<h2 style="margin-bottom:6px">${mode==='wait'?'🐢 Learn mode':mode==='play'?'⚡ Perform mode':'👂 Listen mode'}</h2><p class="muted" style="margin-bottom:16px;max-width:340px">${mode==='wait'?'Notes stop at the line and wait until you play the glowing key.':mode==='play'?'The song keeps moving — hit each note as it touches the line. Combos multiply your score!':'Sit back and watch the melody play.'}</p><button class="btn primary big" data-go="again">▶ Start</button><p class="hint" style="margin-top:12px">Mouse, touch or computer keys · <kbd>Space</kbd> pauses</p>`);bindOv()};
+  $$('#hMode button').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);ready()});
+  $('#hSpd').oninput=e=>$('#hSpdV').textContent=e.target.value+'%';
+  let paused=false;
+  spaceHandler=()=>{if(running){running=false;paused=true;clearHl('next');overlay('<h2>Paused</h2><p class="hint" style="margin-top:8px">Press <kbd>Space</kbd> to continue</p>')}else if(paused){paused=false;running=true;overlay('');hint()}};
+  noteHandler=m=>{if(!running||mode==='listen')return;const n=notes[ptr];if(!n)return;
+    if(mode==='wait'){if(m===n.m&&n.t-pos<=1){hit(n,100,n.bad?'Got it':'Perfect','#3ee69a');}else{n.bad=true;combo=0;markWrong(m);hud()}}
+    else{const d=Math.abs(n.t-pos);if(m===n.m&&d<=WIN()){const p=d<WIN()*.4;hit(n,p?100:60,p?'Perfect!':'Good',p?'#3ee69a':'#22d3ee')}else{combo=0;markWrong(m);hud()}}};
+  function step(ts){raf=requestAnimationFrame(step);const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;
+    if(running){const db=dt*bpm()/60,n=notes[ptr];
+      if(mode==='wait'&&n&&pos+db>=n.t)pos=n.t;else pos+=db;
+      const b=Math.floor(pos);if(b!==lastBeat){lastBeat=b;if(pos<0&&mode!=='wait')drum(b===-LEAD?'accent':'click',0,.5)}
