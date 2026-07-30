@@ -259,3 +259,15 @@ function heroGame(el,idx){
     if(running){const db=dt*bpm()/60,n=notes[ptr];
       if(mode==='wait'&&n&&pos+db>=n.t)pos=n.t;else pos+=db;
       const b=Math.floor(pos);if(b!==lastBeat){lastBeat=b;if(pos<0&&mode!=='wait')drum(b===-LEAD?'accent':'click',0,.5)}
+      if(mode==='listen')while(notes[ptr]&&notes[ptr].t<=pos){const x=notes[ptr];playNote(x.m,Math.max(.25,x.d*60/bpm()*.95));x.st=1;ptr++;boom(x.m);hud()}
+      if(mode==='play')while(notes[ptr]&&pos-notes[ptr].t>WIN()){notes[ptr].st=2;combo=0;ptr++;judge('Miss','#ff5577');hud();hint()}
+      if(ptr>=notes.length&&pos>=END+.5)finish()}
+    draw()}
+  function draw(){const d=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+    if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);
+    const cr=cv.getBoundingClientRect(),hitY=H-4,pxb=(H-40)/LEAD;
+    // lanes
+    for(let m=LOW;m<=HIGH;m++){if(isBlack(m))continue;const r=keyEl[m].getBoundingClientRect();c.fillStyle=m%12===0?'rgba(255,255,255,.07)':'rgba(255,255,255,.025)';c.fillRect(r.left-cr.left,0,1,H)}
+    const g=c.createLinearGradient(0,hitY-70,0,hitY);g.addColorStop(0,'rgba(124,92,255,0)');g.addColorStop(1,'rgba(124,92,255,.3)');c.fillStyle=g;c.fillRect(0,hitY-70,W,70);
+    c.fillStyle='rgba(255,255,255,.7)';c.fillRect(0,hitY,W,2);
+    for(const n of notes){if(n.st===1&&pos>n.t+n.d+.3)continue;const k=keyEl[n.m];if(!k)continue;const r=k.getBoundingClientRect();
