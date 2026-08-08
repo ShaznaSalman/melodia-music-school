@@ -287,3 +287,16 @@ function heroGame(el,idx){
 /* ======================= STUDIO ======================= */
 const TOOL_COLORS={tuner:'#3ee69a',metronome:'#22d3ee',drums:'#ff7a45',scales:'#c6f432',chords:'#c084fc',circle:'#60a5fa',freeplay:'#ff4fd8'};
 VIEWS.studio=(el,id,arg)=>{
+  const T=TOOLS.find(x=>x.id===id);
+  if(T){setCrumbs([[T.name]]);if(['scales','chords','circle','freeplay'].includes(id))usePiano(true);
+    el.innerHTML=backBar('studio','Studio')+'<div id="pv"></div>';
+    return({tuner:toolTuner,metronome:toolMetronome,drums:toolDrums,scales:toolScales,chords:toolChords,circle:toolCircle,freeplay:toolFree})[id]($('#pv'),arg)}
+  setCrumbs([['Studio']]);
+  el.innerHTML=`<div class="page-head"><div><div class="eyebrow">Studio</div><h1>Your music <span class="grad-text">toolbox</span></h1>
+    <p class="sub">Tune up, keep time, build beats and explore harmony — everything a musician reaches for every day.</p></div></div>
+  <div class="games">${TOOLS.map((t,i)=>`<a class="game-card${i===0?' feature':''}" href="#/studio/${t.id}" style="--c:${TOOL_COLORS[t.id]}"><span class="gi">${t.icon}</span><b>${t.name}</b><small>${t.d}</small></a>`).join('')}</div>`;
+};
+/* circular tuner dial */
+function dialSVG(){
+  const P=(r,deg)=>{const a=(deg-90)*Math.PI/180;return[190+r*Math.cos(a),200+r*Math.sin(a)]};let s='';
+  for(let c=-50;c<=50;c+=5){const big=c%25===0,[x1,y1]=P(big?138:148,c*1.2),[x2,y2]=P(160,c*1.2);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${Math.abs(c)<=5?'#3ee69a':'rgba(255,255,255,.3)'}" stroke-width="${big?3:1.5}" stroke-linecap="round"/>`}
