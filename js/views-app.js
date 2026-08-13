@@ -307,3 +307,14 @@ function dialSVG(){
     <circle class="glow" cx="190" cy="22" r="14" fill="#3ee69a" filter="url(#tblur)"/>
     <text x="${l0}" y="${l1}" fill="#a9a4c9" font-size="20" text-anchor="middle">♭</text><text x="${r0}" y="${r1}" fill="#a9a4c9" font-size="20" text-anchor="middle">♯</text>
     <g class="ndl" id="tNdl"><line x1="190" y1="200" x2="190" y2="48" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="190" cy="200" r="11" fill="#fff"/><circle cx="190" cy="200" r="5" fill="#7c5cff"/></g></svg>`;
+}
+function setDial(c){c=Math.max(-50,Math.min(50,c));const n=$('#tNdl');if(n)n.style.transform=`rotate(${c*1.2}deg)`;$('#tDial')?.classList.toggle('intune',Math.abs(c)<=5)}
+function toolTuner(el,instId){
+  const presets=[['chromatic','Chromatic (any note)',[]],...INSTRUMENTS.filter(i=>i.tuning.strings.some(s=>s[1]!=null)).map(i=>[i.id,i.icon+' '+i.name,i.tuning.strings.filter(s=>s[1]!=null)])];
+  let P=presets.find(p=>p[0]===instId)||presets[0];
+  el.innerHTML=`<div class="page-head"><div><div class="eyebrow">Studio</div><h1>🎚️ Tuner</h1><p class="sub">Play one note at a time, let it ring, and turn the peg until the needle sits in the green.</p></div></div>
+  <div class="row"><div class="card grow" style="flex-basis:440px;text-align:center">
+    <div class="row c" style="justify-content:center"><select id="tP">${presets.map(p=>`<option value="${p[0]}" ${p===P?'selected':''}>${p[1]}</option>`).join('')}</select>
+      <label class="tog">A4 = <input type="number" id="tA" value="${store.settings.a4}" min="415" max="466" style="width:72px"> Hz</label></div>
+    <div style="margin-top:14px">${dialSVG()}</div>
+    <div class="tnote" id="tN">–</div><div class="hint" id="tC">Press start and allow the microphone</div><div class="tfreq" id="tF"></div><div class="feedback" id="tFb"></div>
