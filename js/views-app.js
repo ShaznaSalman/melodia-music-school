@@ -300,3 +300,10 @@ VIEWS.studio=(el,id,arg)=>{
 function dialSVG(){
   const P=(r,deg)=>{const a=(deg-90)*Math.PI/180;return[190+r*Math.cos(a),200+r*Math.sin(a)]};let s='';
   for(let c=-50;c<=50;c+=5){const big=c%25===0,[x1,y1]=P(big?138:148,c*1.2),[x2,y2]=P(160,c*1.2);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${Math.abs(c)<=5?'#3ee69a':'rgba(255,255,255,.3)'}" stroke-width="${big?3:1.5}" stroke-linecap="round"/>`}
+  const[a0,b0]=P(172,-60),[a1,b1]=P(172,60),[l0,l1]=P(122,-50),[r0,r1]=P(122,50);
+  return`<svg class="dial" id="tDial" viewBox="0 0 380 225"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#ff5577"/><stop offset=".38" stop-color="#ffd23f"/><stop offset=".5" stop-color="#3ee69a"/><stop offset=".62" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff5577"/></linearGradient>
+    <filter id="tblur"><feGaussianBlur stdDeviation="6"/></filter></defs>
+    <path d="M${a0} ${b0} A172 172 0 0 1 ${a1} ${b1}" stroke="url(#tg)" stroke-width="7" fill="none" stroke-linecap="round"/>${s}
+    <circle class="glow" cx="190" cy="22" r="14" fill="#3ee69a" filter="url(#tblur)"/>
+    <text x="${l0}" y="${l1}" fill="#a9a4c9" font-size="20" text-anchor="middle">♭</text><text x="${r0}" y="${r1}" fill="#a9a4c9" font-size="20" text-anchor="middle">♯</text>
+    <g class="ndl" id="tNdl"><line x1="190" y1="200" x2="190" y2="48" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="190" cy="200" r="11" fill="#fff"/><circle cx="190" cy="200" r="5" fill="#7c5cff"/></g></svg>`;
