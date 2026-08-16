@@ -318,3 +318,12 @@ function toolTuner(el,instId){
       <label class="tog">A4 = <input type="number" id="tA" value="${store.settings.a4}" min="415" max="466" style="width:72px"> Hz</label></div>
     <div style="margin-top:14px">${dialSVG()}</div>
     <div class="tnote" id="tN">–</div><div class="hint" id="tC">Press start and allow the microphone</div><div class="tfreq" id="tF"></div><div class="feedback" id="tFb"></div>
+    <button class="btn primary big" id="tGo">🎙️ Start tuner</button>
+    <div class="strbtns" id="tS"></div><label class="tog" style="margin-top:12px"><input type="checkbox" id="tLoop"> Loop the reference tone</label>
+    <p class="hint" id="tErr" style="margin-top:8px"></p></div>
+   <div class="card grow lbody"><h3>🎯 Tuning tips</h3><ul>
+    <li><b>Tune up to the note</b>: if sharp, go below then come back up — the string holds better.</li><li>Pluck or bow firmly, then let it <b>ring</b>; read the steady part, not the attack.</li>
+    <li>Tune in a <b>quiet room</b>, one string at a time. Mute the others.</li><li>Wind instruments: <b>warm up first</b>, then tune.</li><li>New strings stretch — retune often in the first days.</li>
+    <li>Green = within ±5 cents. Most ears can’t hear less than that.</li><li>Playing with others? Agree on the reference (usually A = 440 Hz).</li></ul>
+    <div id="tInst"></div>${ytList([['How to tune by ear','how to tune by ear beats'],['Tuning with harmonics','tuning guitar with harmonics']])}</div></div>`;
+  let loopT=null,stop=null,smooth=0;onLeave(()=>{clearInterval(loopT);stop?.()});
