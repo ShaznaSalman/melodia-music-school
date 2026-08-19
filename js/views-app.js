@@ -327,3 +327,12 @@ function toolTuner(el,instId){
     <li>Green = within ±5 cents. Most ears can’t hear less than that.</li><li>Playing with others? Agree on the reference (usually A = 440 Hz).</li></ul>
     <div id="tInst"></div>${ytList([['How to tune by ear','how to tune by ear beats'],['Tuning with harmonics','tuning guitar with harmonics']])}</div></div>`;
   let loopT=null,stop=null,smooth=0;onLeave(()=>{clearInterval(loopT);stop?.()});
+  const drawStrings=()=>{$('#tS').innerHTML=P[2].map(([l,m])=>`<button class="btn" data-m="${m}" style="border-color:${noteColor(m)}66">${l}</button>`).join('');
+    $$('#tS .btn').forEach(b=>b.onclick=()=>{clearInterval(loopT);stopSound();const inst=INSTRUMENTS.find(i=>i.id===P[0]),f=()=>playNote(+b.dataset.m,2.5,0,{inst:inst?soundFor(inst):'piano',vol:.35,hl:false});f();if($('#tLoop').checked)loopT=setInterval(f,2700)});
+    $('#tInst').innerHTML=P[0]!=='chromatic'?`<a class="btn sm" href="#/instruments/${P[0]}/tune" style="margin:12px 0">Full ${INSTRUMENTS.find(i=>i.id===P[0]).name} tuning guide →</a>`:''};
+  $('#tP').onchange=e=>{P=presets.find(p=>p[0]===e.target.value);drawStrings()};
+  $('#tA').onchange=e=>{store.settings.a4=Math.max(415,Math.min(466,+e.target.value||440));persist()};
+  $('#tGo').onclick=async()=>{if(stop){stop();stop=null;$('#tGo').textContent='🎙️ Start tuner';return}
+    try{stop=await startPitch(f=>{if(f<0){$('#tF').textContent='';return}const{m,cents}=freqToNote(f);smooth=smooth*.6+cents*.4;
+      const target=P[2].length?P[2].reduce((a,s)=>Math.abs(s[1]-m)<Math.abs(a[1]-m)?s:a):null;
+      const c=target?Math.round((12*Math.log2(f/store.settings.a4)+69-target[1])*100):Math.round(smooth);
