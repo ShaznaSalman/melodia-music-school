@@ -336,3 +336,16 @@ function toolTuner(el,instId){
     try{stop=await startPitch(f=>{if(f<0){$('#tF').textContent='';return}const{m,cents}=freqToNote(f);smooth=smooth*.6+cents*.4;
       const target=P[2].length?P[2].reduce((a,s)=>Math.abs(s[1]-m)<Math.abs(a[1]-m)?s:a):null;
       const c=target?Math.round((12*Math.log2(f/store.settings.a4)+69-target[1])*100):Math.round(smooth);
+      $('#tN').innerHTML=midiName(m)+(target?` <small>→ ${target[0]}</small>`:'');$('#tC').textContent=(c>0?'+':'')+c+' cents';$('#tF').textContent=f.toFixed(1)+' Hz';setDial(c);
+      $('#tFb').textContent=Math.abs(c)<=5?'✅ In tune!':c>0?(Math.abs(c)>50?'⬇ Much too high (sharp)':'⬇ Sharp — loosen slightly'):(Math.abs(c)>50?'⬆ Much too low (flat)':'⬆ Flat — tighten slightly');$('#tFb').className='feedback '+(Math.abs(c)<=5?'good':'');
+      $$('#tS .btn').forEach(b=>b.classList.toggle('target',!!target&&+b.dataset.m===target[1]))});$('#tGo').textContent='■ Stop tuner';$('#tErr').textContent=''}
+    catch(e){$('#tErr').textContent=micError(e)}};
+  drawStrings();setDial(0);$("#tDial").classList.remove("intune");
+}
+
+/* ======================= INSTRUMENTS ======================= */
+VIEWS.instruments=(el,id,tab)=>{
+  if(id)return instrumentPage(el,id,tab);
+  setCrumbs([['Instruments']]);
+  el.innerHTML=`<div class="page-head"><div><div class="eyebrow">Instruments</div><h1>Pick your <span class="grad-text">sound</span></h1>
+    <p class="sub">Step-by-step lessons from first notes to advanced technique, tuning guides, hands-on tools and songs for each instrument.</p></div></div>
