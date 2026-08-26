@@ -349,3 +349,15 @@ VIEWS.instruments=(el,id,tab)=>{
   setCrumbs([['Instruments']]);
   el.innerHTML=`<div class="page-head"><div><div class="eyebrow">Instruments</div><h1>Pick your <span class="grad-text">sound</span></h1>
     <p class="sub">Step-by-step lessons from first notes to advanced technique, tuning guides, hands-on tools and songs for each instrument.</p></div></div>
+  <div class="inst-grid">${INSTRUMENTS.map(i=>{const[a,b]=instProgress(i);return`<a class="inst-card" href="#/instruments/${i.id}" style="--c:${i.color}">${store.profile?.inst===i.id?'<span class="mine">Mine</span>':''}<span class="io">${i.icon}</span><b>${i.name}</b><p>${i.desc}</p>
+    <div class="pathbar"><div class="progress"><i style="width:${a/b*100}%"></i></div>${a}/${b}</div></a>`}).join('')}</div>`;
+};
+function instrumentPage(el,id,tab){
+  const I=INSTRUMENTS.find(x=>x.id===id);if(!I)return go('instruments');
+  tab={overview:'learn',lessons:'learn',tuning:'tune',videos:'songs'}[tab]||tab||'learn';
+  const TABS=[['learn','📚 Learn'],['tune','🎚️ Tune'],['play',I.drums?'🥁 Drum kit':I.voice?'🎤 Warm-ups':I.chords?'🎵 Chords & fretboard':I.strings?'🎵 Fretboard':'🎵 Play'],['songs','⭐ Songs & videos']];
+  if(!TABS.some(t=>t[0]===tab))tab='learn';
+  setCrumbs([[I.name]]);if(tab==='play'&&I.id==='piano')usePiano(true);
+  const[a,b]=instProgress(I),mine=store.profile?.inst===I.id;
+  el.innerHTML=`${backBar('instruments','Instruments')}<div class="inst-hero" style="--c:${I.color}"><div class="big-orb">${I.icon}</div>
+    <div class="info"><div class="eyebrow" style="color:${I.color}">${I.family}</div><h1>${I.name}</h1><p>${I.desc}</p>
