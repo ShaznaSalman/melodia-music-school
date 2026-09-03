@@ -374,3 +374,9 @@ function instrumentPage(el,id,tab){
 function instLearn(T,I){
   const d=store.inst[I.id]=store.inst[I.id]||{};
   T.innerHTML=`<div class="row"><div class="card grow"><h3>💡 Top tips</h3><ul class="lbody" style="margin-left:20px">${I.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+      <h3 style="margin-top:16px">⚠️ Common mistakes</h3><ul class="lbody" style="margin-left:20px">${I.mistakes.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+    <div class="card grow"><h3>⏱️ Daily routine · ${I.routine.reduce((a,r)=>a+r[0],0)} min</h3><table class="simple">${I.routine.map(([m,a])=>`<tr><td style="width:72px"><b>${m} min</b></td><td>${a}</td></tr>`).join('')}</table></div></div>
+  ${['basic','inter','adv'].map(k=>`<h2 class="section-title"><span class="badge ${LEVELS[k].c}">${LEVELS[k].n}</span></h2><div class="lesson-list">${I.levels[k].map((L,n)=>`
+    <div class="lesson-item${d[k+n]?' done':''}"><button class="check" data-k="${k+n}" title="Mark as practised">✓</button><div class="lt"><b>${n+1}. ${L.t}</b><p>${L.d}</p></div>
+    <a class="btn sm" href="${ytUrl(I.name+' '+L.t+' lesson')}" target="_blank" rel="noopener">▶ Video</a></div>`).join('')}</div>`).join('')}`;
+  $$('.check',T).forEach(c=>c.onclick=()=>{const k=c.dataset.k,first=!d[k];d[k]=!d[k];persist();c.closest('.lesson-item').classList.toggle('done',d[k]);if(d[k]){fx.burstEl(c,'#3ee69a',16);if(first)addXP(5,'Practised!')}});
