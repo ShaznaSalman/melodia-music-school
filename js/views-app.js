@@ -380,3 +380,17 @@ function instLearn(T,I){
     <div class="lesson-item${d[k+n]?' done':''}"><button class="check" data-k="${k+n}" title="Mark as practised">✓</button><div class="lt"><b>${n+1}. ${L.t}</b><p>${L.d}</p></div>
     <a class="btn sm" href="${ytUrl(I.name+' '+L.t+' lesson')}" target="_blank" rel="noopener">▶ Video</a></div>`).join('')}</div>`).join('')}`;
   $$('.check',T).forEach(c=>c.onclick=()=>{const k=c.dataset.k,first=!d[k];d[k]=!d[k];persist();c.closest('.lesson-item').classList.toggle('done',d[k]);if(d[k]){fx.burstEl(c,'#3ee69a',16);if(first)addXP(5,'Practised!')}});
+}
+
+/* ======================= ME ======================= */
+VIEWS.me=el=>{
+  setCrumbs([['Me']]);
+  const lv=levelOf(store.xp),I=myInst(),done=LESSONS.filter(l=>store.lessons[l.id]).length,songs=MELODIES.filter((_,i)=>store.songs[i]).length;
+  el.innerHTML=`<div class="hero"><div class="profile"><div class="avatar">${I.icon}</div><div style="flex:1"><div class="eyebrow">Level ${lv}</div><h1>${rankOf(lv)}</h1>
+      <div class="pathbar" style="max-width:420px;margin-top:10px"><div class="progress"><i style="width:${store.xp%LEVEL_XP/LEVEL_XP*100}%"></i></div>${store.xp%LEVEL_XP}/${LEVEL_XP} XP to level ${lv+1}</div></div>
+      <button class="btn" id="redo">🎛️ Change instrument / level</button></div></div>
+  <div class="kpis">
+    <div class="kpi"><small>Total XP</small><b>${store.xp}</b></div><div class="kpi"><small>Streak</small><b>🔥 ${store.streak.count||0}</b></div>
+    <div class="kpi"><small>Lessons</small><b>${done}/${LESSONS.length}</b></div><div class="kpi"><small>Songs mastered</small><b>${songs}</b></div>
+    <div class="kpi"><small>This week</small><b>${weekMinutes()} min</b></div></div><div id="pv"></div>`;
+  VIEWS.progress($('#pv'));$('#pv h1')?.remove();$('#pv p.sub')?.remove();setCrumbs([['Me']]);
