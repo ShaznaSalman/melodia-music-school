@@ -361,3 +361,16 @@ function instrumentPage(el,id,tab){
   const[a,b]=instProgress(I),mine=store.profile?.inst===I.id;
   el.innerHTML=`${backBar('instruments','Instruments')}<div class="inst-hero" style="--c:${I.color}"><div class="big-orb">${I.icon}</div>
     <div class="info"><div class="eyebrow" style="color:${I.color}">${I.family}</div><h1>${I.name}</h1><p>${I.desc}</p>
+      <div class="row c" style="margin-top:14px">${mine?'<span class="pill">⭐ My instrument</span>':`<button class="btn primary" id="mkMine">Make it my instrument</button>`}<a class="btn" href="#/studio/tuner${I.strings?'/'+I.id:''}">🎙️ Mic tuner</a></div></div>
+    <div style="text-align:center">${ring(a/b,110,10,I.color,`${Math.round(a/b*100)}%`)}<div class="hint" style="margin-top:4px">${a}/${b} lessons</div></div></div>
+  <div class="tabs">${TABS.map(([k,l])=>`<a class="${k===tab?'on':''}" href="#/instruments/${id}/${k}">${l}</a>`).join('')}</div><div id="itab"></div>`;
+  $('#mkMine')&&($('#mkMine').onclick=()=>{store.profile={...(store.profile||{start:0,level:'new'}),inst:I.id};store.settings.inst=soundFor(I);persist();toast(`${I.name} is now your instrument`,I.icon);route()});
+  const T=$('#itab');
+  if(tab==='learn')instLearn(T,I);
+  else if(tab==='tune')instTuning(T,I);
+  else if(tab==='play')instPlay(T,I);
+  else{T.innerHTML='<div id="iS"></div><div id="iV" style="margin-top:22px"></div>';instSongs($('#iS'),I);instVideos($('#iV'),I)}
+}
+function instLearn(T,I){
+  const d=store.inst[I.id]=store.inst[I.id]||{};
+  T.innerHTML=`<div class="row"><div class="card grow"><h3>💡 Top tips</h3><ul class="lbody" style="margin-left:20px">${I.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
