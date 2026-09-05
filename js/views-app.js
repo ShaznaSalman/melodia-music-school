@@ -394,3 +394,16 @@ VIEWS.me=el=>{
     <div class="kpi"><small>Lessons</small><b>${done}/${LESSONS.length}</b></div><div class="kpi"><small>Songs mastered</small><b>${songs}</b></div>
     <div class="kpi"><small>This week</small><b>${weekMinutes()} min</b></div></div><div id="pv"></div>`;
   VIEWS.progress($('#pv'));$('#pv h1')?.remove();$('#pv p.sub')?.remove();setCrumbs([['Me']]);
+  $('#redo').onclick=()=>onboarding(true);
+};
+
+/* ======================= ONBOARDING ======================= */
+function onboarding(force){
+  if(store.profile&&!force)return;
+  const pick={inst:store.profile?.inst||null,level:null};
+  const LV=[['new','🌱','Brand new','I’m starting from zero',0],['some','🎶','I know some basics','I can read a little / play a few songs',10],['exp','🚀','Experienced','I know chords, keys and scales',21]];
+  const m=modal('<div class="ob" id="ob"></div>',{sticky:!force,cls:'wide'});
+  const dots=n=>`<div class="ob-dots">${[0,1].map(i=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>`;
+  const step1=()=>{$('#ob').innerHTML=`<div class="eyebrow">Welcome to Melodia</div><h2>What do you want to <span class="grad-text">play</span>?</h2><p class="muted">Pick your main instrument — you can explore all of them any time.</p>
+    <div class="ob-grid">${INSTRUMENTS.map(i=>`<button class="ob-card${pick.inst===i.id?' on':''}" data-i="${i.id}" style="--c:${i.color}"><span>${i.icon}</span>${i.name}</button>`).join('')}</div>${dots(0)}`;
+    $$('#ob [data-i]').forEach(b=>b.onclick=()=>{pick.inst=b.dataset.i;const I=INSTRUMENTS.find(x=>x.id===pick.inst);
