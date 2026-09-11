@@ -407,3 +407,11 @@ function onboarding(force){
   const step1=()=>{$('#ob').innerHTML=`<div class="eyebrow">Welcome to Melodia</div><h2>What do you want to <span class="grad-text">play</span>?</h2><p class="muted">Pick your main instrument — you can explore all of them any time.</p>
     <div class="ob-grid">${INSTRUMENTS.map(i=>`<button class="ob-card${pick.inst===i.id?' on':''}" data-i="${i.id}" style="--c:${i.color}"><span>${i.icon}</span>${i.name}</button>`).join('')}</div>${dots(0)}`;
     $$('#ob [data-i]').forEach(b=>b.onclick=()=>{pick.inst=b.dataset.i;const I=INSTRUMENTS.find(x=>x.id===pick.inst);
+      if(I.drums){drum('kick');drum('crash',.25)}else playChord(I.id==='bass'?[40,47]:[60,64,67],1.2,0,{inst:soundFor(I)});fx.burstEl(b,I.color,20);setTimeout(step2,450)})};
+  const step2=()=>{$('#ob').innerHTML=`<div class="eyebrow">Almost there</div><h2>How much music do you <span class="grad-text">know</span>?</h2><p class="muted">We’ll start your journey map at the right place.</p>
+    <div class="ob-grid three">${LV.map(([k,ic,t,d])=>`<button class="ob-card" data-l="${k}"><span>${ic}</span>${t}<small>${d}</small></button>`).join('')}</div>
+    <div class="row c" style="justify-content:space-between"><button class="btn sm" id="obBack">← Back</button>${dots(1)}<span></span></div>`;
+    $('#obBack').onclick=step1;
+    $$('#ob [data-l]').forEach(b=>b.onclick=()=>{const L=LV.find(x=>x[0]===b.dataset.l),I=INSTRUMENTS.find(x=>x.id===pick.inst);
+      store.profile={inst:I.id,level:L[0],start:L[4]};store.settings.inst=soundFor(I);persist();m.close();
+      [60,64,67,72].forEach((n,k)=>playNote(n,.8,k*.09,{inst:'piano',hl:false,vol:.2}));fx.confetti();toast(`Let’s go! Your ${I.name} journey begins`,I.icon);if(/^#\/?(home)?$/.test(location.hash))route();else go('home')})};
