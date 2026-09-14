@@ -415,3 +415,15 @@ function onboarding(force){
     $$('#ob [data-l]').forEach(b=>b.onclick=()=>{const L=LV.find(x=>x[0]===b.dataset.l),I=INSTRUMENTS.find(x=>x.id===pick.inst);
       store.profile={inst:I.id,level:L[0],start:L[4]};store.settings.inst=soundFor(I);persist();m.close();
       [60,64,67,72].forEach((n,k)=>playNote(n,.8,k*.09,{inst:'piano',hl:false,vol:.2}));fx.confetti();toast(`Let’s go! Your ${I.name} journey begins`,I.icon);if(/^#\/?(home)?$/.test(location.hash))route();else go('home')})};
+  step1();
+}
+
+/* ======================= PLAYABLE STRINGS (guitar, ukulele, bass, violin) ======================= */
+function stringJam(el,I,fbApi){
+  const dict=I.chords==='guitar'?GUITAR_CHORDS:I.chords==='ukulele'?UKE_CHORDS:null,tun=I.strings,N=tun.length,snd=soundFor(I);
+  const PADS=dict?(I.chords==='guitar'?['G','C','D','Em','Am','E','A','F']:['C','G','Am','F','D','Em','A','E7']):[];
+  let frets=Array(N).fill(0),cur=null;
+  el.innerHTML=`<div class="row c" style="justify-content:space-between;margin-bottom:12px"><div><h3 style="margin:0">${I.icon} Play the ${I.name.toLowerCase()}</h3>
+      <p class="hint" style="margin:4px 0 0"><b>Drag</b> across the strings to ${I.fretless?'bow':'strum'} · <b>click</b> one string to pluck it${dict?' · keys <kbd>1</kbd>–<kbd>8</kbd> change chord':''} · <kbd>Space</kbd>/<kbd>↓</kbd> strum down, <kbd>↑</kbd> up</p></div>
+    <button class="btn sm" id="gjOpen">Open strings</button></div>
+    <div class="gjam"><div><div class="gstrings" id="gjS">${[...tun.keys()].reverse().map(s=>`<div class="gs" data-s="${s}" style="--w:${1.2+(N-1-s)*(N>4?.55:.8)}px"><span class="gn"></span><span class="line"></span><span class="gf"></span></div>`).join('')}</div>
