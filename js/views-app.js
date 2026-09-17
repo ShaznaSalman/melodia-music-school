@@ -427,3 +427,13 @@ function stringJam(el,I,fbApi){
       <p class="hint" style="margin:4px 0 0"><b>Drag</b> across the strings to ${I.fretless?'bow':'strum'} · <b>click</b> one string to pluck it${dict?' · keys <kbd>1</kbd>–<kbd>8</kbd> change chord':''} · <kbd>Space</kbd>/<kbd>↓</kbd> strum down, <kbd>↑</kbd> up</p></div>
     <button class="btn sm" id="gjOpen">Open strings</button></div>
     <div class="gjam"><div><div class="gstrings" id="gjS">${[...tun.keys()].reverse().map(s=>`<div class="gs" data-s="${s}" style="--w:${1.2+(N-1-s)*(N>4?.55:.8)}px"><span class="gn"></span><span class="line"></span><span class="gf"></span></div>`).join('')}</div>
+      ${dict?`<div class="pads">${PADS.map((c,i)=>`<button class="pad" data-c="${c}"><b>${c}</b><small>${i+1}</small></button>`).join('')}</div>`:''}</div>
+      <div class="gjside"><div id="gjBox"></div><p class="hint" style="margin-top:8px;text-align:center">${dict?'Or click frets on the fretboard below to make your own shape.':'Click notes on the fingerboard below to choose what each string plays.'}</p></div></div>`;
+  const rows=$$('.gs',el),rowOf=s=>rows.find(r=>+r.dataset.s===s);
+  const draw=()=>{if(!el.isConnected)return;rows.forEach(r=>{const s=+r.dataset.s,f=frets[s],m=tun[s]+f;r.classList.toggle('mute',f<0);r.style.setProperty('--nc',f<0?'#ff5577':noteColor(m));
+      $('.gn',r).textContent=f<0?'✕':midiName(m);$('.gf',r).textContent=f<0?'muted':f===0?'open':'fret '+f});
+    $$('.pad',el).forEach(p=>p.classList.toggle('on',p.dataset.c===cur));
+    $('#gjBox',el).innerHTML=dict?`<div class="cbox">${chordBox(cur||'Custom',frets)}</div>`:'';
+    if(fbApi){fbApi.mark([],-1);fbApi.markCells(frets.map((f,s)=>[s,f]).filter(([,f])=>f>=0))}};
+  const pluck=(s,when=0,vol=.28)=>{const f=frets[s],r=rowOf(s);
+    if(f<0)drum('rim',when,.25);else playNote(tun[s]+f,I.fretless?1.2:2.2,when,{inst:snd,vol,hl:false});
