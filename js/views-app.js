@@ -437,3 +437,14 @@ function stringJam(el,I,fbApi){
     if(fbApi){fbApi.mark([],-1);fbApi.markCells(frets.map((f,s)=>[s,f]).filter(([,f])=>f>=0))}};
   const pluck=(s,when=0,vol=.28)=>{const f=frets[s],r=rowOf(s);
     if(f<0)drum('rim',when,.25);else playNote(tun[s]+f,I.fretless?1.2:2.2,when,{inst:snd,vol,hl:false});
+    later(()=>{r.classList.remove('vib');void r.offsetWidth;r.classList.add('vib');const b=r.getBoundingClientRect();if(f>=0)fx.burst(b.left+70,b.top+b.height/2,noteColor(tun[s]+f),5,90)},when*1000)};
+  const strum=down=>{const order=[...tun.keys()];(down?order:order.reverse().slice(0,Math.min(4,N))).forEach((s,k)=>pluck(s,k*.014,down?.26:.18))};
+  const setChord=c=>{cur=c;frets=[...dict[c]];draw();strum(true)};
+  $$('.pad',el).forEach(p=>p.onclick=()=>setChord(p.dataset.c));
+  $('#gjOpen').onclick=()=>{cur=null;frets=Array(N).fill(0);draw();strum(true)};
+  /* drag across the strings to strum; every string crossed gets plucked */
+  let down=false,last=null;const S=$('#gjS');
+  const rowAt=y=>rows.find(r=>{const b=r.getBoundingClientRect();return y>=b.top&&y<b.bottom});
+  S.addEventListener('pointerdown',e=>{ac();down=true;try{S.setPointerCapture(e.pointerId)}catch(_){}const r=rowAt(e.clientY);last=r?rows.indexOf(r):null;if(r)pluck(+r.dataset.s)});
+  S.addEventListener('pointermove',e=>{if(!down)return;const r=rowAt(e.clientY);if(!r)return;const i=rows.indexOf(r);if(last==null){last=i;pluck(+r.dataset.s);return}
+    if(i!==last){const st=i>last?1:-1;for(let k=last+st;k!==i+st;k+=st)pluck(+rows[k].dataset.s);last=i}});
