@@ -448,3 +448,12 @@ function stringJam(el,I,fbApi){
   S.addEventListener('pointerdown',e=>{ac();down=true;try{S.setPointerCapture(e.pointerId)}catch(_){}const r=rowAt(e.clientY);last=r?rows.indexOf(r):null;if(r)pluck(+r.dataset.s)});
   S.addEventListener('pointermove',e=>{if(!down)return;const r=rowAt(e.clientY);if(!r)return;const i=rows.indexOf(r);if(last==null){last=i;pluck(+r.dataset.s);return}
     if(i!==last){const st=i>last?1:-1;for(let k=last+st;k!==i+st;k+=st)pluck(+rows[k].dataset.s);last=i}});
+  ['pointerup','pointercancel'].forEach(ev=>S.addEventListener(ev,()=>{down=false;last=null}));
+  /* clicking a fretboard cell frets that string (click the same fret again to release it) */
+  const fbEl=$('#fb');if(fbEl)fbEl.addEventListener('pointerdown',e=>{const c=e.target.closest('.fcell');if(!c)return;const rs=$$('.fstring',fbEl),s=N-1-rs.indexOf(c.parentElement),f=[...c.parentElement.children].indexOf(c);
+    if(s<0||s>=N)return;frets[s]=frets[s]===f&&f>0?0:f;cur=null;setTimeout(draw,0)});
+  keyOverride=ch=>{if(ch==='arrowdown'){strum(true);return true}if(ch==='arrowup'){strum(false);return true}
+    if(dict&&/^[1-8]$/.test(ch)){setChord(PADS[+ch-1]);return true}return false};
+  spaceHandler=()=>strum(true);
+  if(dict){cur=PADS[0];frets=[...dict[cur]]}draw();
+}
