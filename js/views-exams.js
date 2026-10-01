@@ -31,3 +31,16 @@ const ORD=['unison','2nd','3rd','4th','5th','6th','7th','octave'];
 function ivName(a,b){let lo=a,hi=b;if(nDia(b)<nDia(a))[lo,hi]=[b,a];
   const num=nDia(hi)-nDia(lo)+1,semis=nMidi(hi)-nMidi(lo),oct=num>8?Math.floor((num-2)/7):0,sn=num-7*oct,s0=semis-12*oct;
   const perf={1:0,4:5,5:7,8:12}[sn],maj={2:2,3:4,6:9,7:11}[sn];
+  const q=perf!=null?{0:'perfect',1:'augmented','-1':'diminished'}[s0-perf]:{0:'major','-1':'minor',1:'augmented','-2':'diminished'}[s0-maj];
+  return(oct?'compound ':'')+(q||'?')+' '+ORD[sn-1]}
+
+/* ---------- 2a. single-stave renderer ---------- */
+const CLEF_REF={treble:30,bass:18,alto:24,tenor:22};
+const KS_POS={treble:['F5 C5 G5 D5 A4 E5 B4','B4 E5 A4 D5 G4 C5 F4'],bass:['F3 C3 G3 D3 A2 E3 B2','B2 E3 A2 D3 G2 C3 F2'],alto:['F4 C4 G4 D4 A3 E4 B3','B3 E4 A3 D4 G3 C4 F3'],tenor:['F3 C4 G3 D4 A3 E4 B3','B3 E4 A3 D4 G3 C4 F3']};
+const INK='#1e1b4b',SP=10,FONT='font-family="Segoe UI Symbol,Cambria Math,serif"';
+function clefG(clef,x,base){
+  if(clef==='treble')return`<text x="${x}" y="${base+10}" font-size="74" fill="${INK}" ${FONT}>𝄞</text>`;
+  if(clef==='bass')return`<text x="${x+2}" y="${base-5}" font-size="52" fill="${INK}" ${FONT}>𝄢</text>`;
+  const yc=base-(28-CLEF_REF[clef])*SP/2;   // middle C line
+  return`<g fill="${INK}" stroke="${INK}"><rect x="${x+2}" y="${yc-20}" width="5" height="40" stroke="none"/><rect x="${x+10}" y="${yc-20}" width="1.8" height="40" stroke="none"/>
+    <path d="M${x+12} ${yc-1} C${x+22} ${yc-4} ${x+27} ${yc-10} ${x+25} ${yc-15} C${x+23} ${yc-21} ${x+15} ${yc-21} ${x+15} ${yc-15}" fill="none" stroke-width="3"/>
