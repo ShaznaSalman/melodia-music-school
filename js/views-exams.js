@@ -44,3 +44,10 @@ function clefG(clef,x,base){
   const yc=base-(28-CLEF_REF[clef])*SP/2;   // middle C line
   return`<g fill="${INK}" stroke="${INK}"><rect x="${x+2}" y="${yc-20}" width="5" height="40" stroke="none"/><rect x="${x+10}" y="${yc-20}" width="1.8" height="40" stroke="none"/>
     <path d="M${x+12} ${yc-1} C${x+22} ${yc-4} ${x+27} ${yc-10} ${x+25} ${yc-15} C${x+23} ${yc-21} ${x+15} ${yc-21} ${x+15} ${yc-15}" fill="none" stroke-width="3"/>
+    <path d="M${x+12} ${yc+1} C${x+22} ${yc+4} ${x+27} ${yc+10} ${x+25} ${yc+15} C${x+23} ${yc+21} ${x+15} ${yc+21} ${x+15} ${yc+15}" fill="none" stroke-width="3"/></g>`}
+const accSVG=(a,x,y,col=INK)=>`<text x="${x}" y="${y+(a<0?4:7)}" font-size="${Math.abs(a)===2?17:21}" fill="${col}" text-anchor="middle" ${FONT}>${ACC[a]}</text>`;
+function headSVG(x,y,d,col){if(d==='w')return`<ellipse cx="${x}" cy="${y}" rx="7.6" ry="5" fill="none" stroke="${col}" stroke-width="2.6"/>`;
+  const open=d==='h';return`<ellipse cx="${x}" cy="${y}" rx="6.6" ry="4.7" transform="rotate(-20 ${x} ${y})" fill="${open?'#fff':col}" stroke="${col}" stroke-width="${open?1.9:1}"/>`}
+function stemSVG(sx,y1,y2,d,col){if(d==='w')return'';let s=`<line x1="${sx}" x2="${sx}" y1="${y1}" y2="${y2}" stroke="${col}" stroke-width="1.6"/>`;const up=y2<y1,fl=d==='e'?1:d==='s'?2:0;
+  for(let i=0;i<fl;i++){const fy=y2+(up?i*8:-i*8);s+=up?`<path d="M${sx} ${fy} q2 7 9 11 q-3 -1 -9 -4z" fill="${col}" stroke="${col}" stroke-width="1.3"/>`:`<path d="M${sx} ${fy} q2 -7 9 -11 q-3 1 -9 4z" fill="${col}" stroke="${col}" stroke-width="1.3"/>`}return s}
+function restSVG(x,base,d,dot,col){const mid=base-2*SP;let s;
