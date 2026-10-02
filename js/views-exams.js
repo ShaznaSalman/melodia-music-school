@@ -60,3 +60,15 @@ const WD={w:56,h:44,q:36,e:30,s:28},DU={w:16,h:8,q:4,e:2,s:1};
 /* beaming groups (in semiquavers) for a time signature */
 function beatFor(ts){const sp=TSD[ts];if(!sp)return[4];if(typeof sp[0]==='string')return sp[0].split('').map(n=>n*2);return{q:[4],h:[4],e:[6],'q.':[6],'h.':[4]}[sp[1]]||[4]}
 function beamSVG(gr,col){if(gr.length===1){const n=gr[0];return stemSVG(n.up?n.x+5.9:n.x-5.9,n.y,n.up?n.y-34:n.y+34,n.d,col)}
+  const up=gr.reduce((a,n)=>a+n.rel,0)/gr.length<4,sx=n=>up?n.x+5.9:n.x-5.9,f=gr[0],l=gr[gr.length-1],sl=Math.max(-.12,Math.min(.12,(l.y-f.y)/(sx(l)-sx(f)||1)));
+  let c=(up?f.y-32:f.y+32);gr.forEach(n=>{const by=c+sl*(sx(n)-sx(f));if(up&&n.y-by<28)c-=28-(n.y-by);if(!up&&by-n.y<28)c+=28-(by-n.y)});
+  const Bx=x=>c+sl*(x-sx(f)),th=5,o2=up?8:-8;let s='';
+  gr.forEach(n=>s+=`<line x1="${sx(n)}" x2="${sx(n)}" y1="${n.y}" y2="${Bx(sx(n))+(up?0:0)}" stroke="${col}" stroke-width="1.6"/>`);
+  const bar=(x1,x2,off)=>`<polygon points="${x1},${Bx(x1)+off} ${x2},${Bx(x2)+off} ${x2},${Bx(x2)+off+(up?th:-th)} ${x1},${Bx(x1)+off+(up?th:-th)}" fill="${col}"/>`;
+  s+=bar(sx(f),sx(l),0);
+  gr.forEach((n,i)=>{if(n.d!=='s')return;const nx=gr[i+1],pv=gr[i-1];if(nx&&nx.d==='s')s+=bar(sx(n),sx(nx),o2);else if(!(pv&&pv.d==='s'))s+=nx?bar(sx(n),sx(n)+9,o2):bar(sx(n)-9,sx(n),o2)});
+  return s}
+/* items: {n,d,dot,rest,chord:[n],q(unknown box),bar,end,col,lab,top,acc(force accidental)} */
+function scoreSVG(o){
+  const clef=o.clef||'treble',base=95,ref=CLEF_REF[clef],Y=d=>base-(d-ref)*SP/2,ks=o.ks||0;let x=10,b='';
+  const BT=o.beat||(o.time?beatFor(o.time):null);let pos=0,grp=[],gk=-1;const gIdx=p=>{if(!BT)return 0;let t=0,i=0;while(t+BT[i%BT.length]<=p){t+=BT[i%BT.length];i++}return i};const flush=()=>{if(grp.length)b+=beamSVG(grp,grp[0].col);grp=[]};
