@@ -51,3 +51,12 @@ function headSVG(x,y,d,col){if(d==='w')return`<ellipse cx="${x}" cy="${y}" rx="7
 function stemSVG(sx,y1,y2,d,col){if(d==='w')return'';let s=`<line x1="${sx}" x2="${sx}" y1="${y1}" y2="${y2}" stroke="${col}" stroke-width="1.6"/>`;const up=y2<y1,fl=d==='e'?1:d==='s'?2:0;
   for(let i=0;i<fl;i++){const fy=y2+(up?i*8:-i*8);s+=up?`<path d="M${sx} ${fy} q2 7 9 11 q-3 -1 -9 -4z" fill="${col}" stroke="${col}" stroke-width="1.3"/>`:`<path d="M${sx} ${fy} q2 -7 9 -11 q-3 1 -9 4z" fill="${col}" stroke="${col}" stroke-width="1.3"/>`}return s}
 function restSVG(x,base,d,dot,col){const mid=base-2*SP;let s;
+  if(d==='w')s=`<rect x="${x-7}" y="${base-3*SP}" width="14" height="5" fill="${col}"/>`;
+  else if(d==='h')s=`<rect x="${x-7}" y="${mid-5}" width="14" height="5" fill="${col}"/>`;
+  else if(d==='q')s=`<path d="M${x+2} ${mid-14} L${x-4} ${mid-6} L${x+2} ${mid+1} L${x-4} ${mid+7} Q${x-7} ${mid+11} ${x} ${mid+14}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;
+  else{const n=d==='e'?1:2;s=`<line x1="${x+4}" y1="${mid-8}" x2="${x-2}" y2="${mid+12}" stroke="${col}" stroke-width="1.6"/>`;for(let i=0;i<n;i++)s+=`<circle cx="${x-2+i*-1}" cy="${mid-5+i*8}" r="2.8" fill="${col}"/><path d="M${x-2+i*-1} ${mid-3+i*8} Q${x+2} ${mid-2+i*8} ${x+4-i*1.5} ${mid-8+i*8}" stroke="${col}" stroke-width="1.4" fill="none"/>`}
+  if(dot)s+=`<circle cx="${x+11}" cy="${mid-5}" r="2" fill="${col}"/>`;return s}
+const WD={w:56,h:44,q:36,e:30,s:28},DU={w:16,h:8,q:4,e:2,s:1};
+/* beaming groups (in semiquavers) for a time signature */
+function beatFor(ts){const sp=TSD[ts];if(!sp)return[4];if(typeof sp[0]==='string')return sp[0].split('').map(n=>n*2);return{q:[4],h:[4],e:[6],'q.':[6],'h.':[4]}[sp[1]]||[4]}
+function beamSVG(gr,col){if(gr.length===1){const n=gr[0];return stemSVG(n.up?n.x+5.9:n.x-5.9,n.y,n.up?n.y-34:n.y+34,n.d,col)}
