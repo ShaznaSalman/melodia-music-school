@@ -72,3 +72,12 @@ function beamSVG(gr,col){if(gr.length===1){const n=gr[0];return stemSVG(n.up?n.x
 function scoreSVG(o){
   const clef=o.clef||'treble',base=95,ref=CLEF_REF[clef],Y=d=>base-(d-ref)*SP/2,ks=o.ks||0;let x=10,b='';
   const BT=o.beat||(o.time?beatFor(o.time):null);let pos=0,grp=[],gk=-1;const gIdx=p=>{if(!BT)return 0;let t=0,i=0;while(t+BT[i%BT.length]<=p){t+=BT[i%BT.length];i++}return i};const flush=()=>{if(grp.length)b+=beamSVG(grp,grp[0].col);grp=[]};
+  b+=clefG(clef,x,base);x+=40;
+  if(ks){KS_POS[clef][ks>0?0:1].split(' ').slice(0,Math.abs(ks)).forEach((p,i)=>b+=accSVG(ks>0?1:-1,x+4+i*10,Y(nDia(N(p)))));x+=Math.abs(ks)*10+6}
+  if(o.time){const[t1,t2]=o.time.split('/');b+=`<text x="${x+10}" y="${base-21}" font-size="23" font-weight="800" text-anchor="middle" fill="${INK}" font-family="Georgia,serif">${t1}</text><text x="${x+10}" y="${base-1}" font-size="23" font-weight="800" text-anchor="middle" fill="${INK}" font-family="Georgia,serif">${t2}</text>`;x+=26}
+  x+=16;
+  for(const it of(o.items||[])){
+    if(it.bar||it.end||it.q||it.rest||it.chord||!BT||!['e','s'].includes(it.d)||it.stem!=null)flush();
+    if(it.bar){pos=0;b+=`<line x1="${x}" x2="${x}" y1="${base-4*SP}" y2="${base}" stroke="${INK}" stroke-width="1.4"/>`;x+=18;continue}
+    if(it.end){b+=`<line x1="${x}" x2="${x}" y1="${base-4*SP}" y2="${base}" stroke="${INK}" stroke-width="1.4"/><rect x="${x+4}" y="${base-4*SP}" width="4" height="${4*SP}" fill="${INK}"/>`;x+=16;continue}
+    const col=it.col||INK,w=(it.q?40:WD[it.d]||36)+(it.dot?8:0),dur=(DU[it.d]||0)*(it.dot?1.5:1);
