@@ -81,3 +81,12 @@ function scoreSVG(o){
     if(it.bar){pos=0;b+=`<line x1="${x}" x2="${x}" y1="${base-4*SP}" y2="${base}" stroke="${INK}" stroke-width="1.4"/>`;x+=18;continue}
     if(it.end){b+=`<line x1="${x}" x2="${x}" y1="${base-4*SP}" y2="${base}" stroke="${INK}" stroke-width="1.4"/><rect x="${x+4}" y="${base-4*SP}" width="4" height="${4*SP}" fill="${INK}"/>`;x+=16;continue}
     const col=it.col||INK,w=(it.q?40:WD[it.d]||36)+(it.dot?8:0),dur=(DU[it.d]||0)*(it.dot?1.5:1);
+    if(it.q){b+=`<rect x="${x-13}" y="${base-4*SP-7}" width="28" height="${4*SP+14}" rx="6" fill="rgba(124,92,255,.14)" stroke="#7c5cff" stroke-dasharray="3 3"/><text x="${x+1}" y="${base-2*SP+7}" text-anchor="middle" font-size="20" font-weight="800" fill="#7c5cff">?</text>`}
+    else if(it.rest)b+=restSVG(x,base,it.d,it.dot,col);
+    else{const ns=it.chord||[it.n],rels=ns.map(n=>nDia(n)-ref),mn=Math.min(...rels),mx=Math.max(...rels);
+      for(let r=-2;r>=mn;r-=2)b+=`<line x1="${x-11}" x2="${x+11}" y1="${Y(r+ref)}" y2="${Y(r+ref)}" stroke="${INK}" stroke-width="1.3"/>`;
+      for(let r=10;r<=mx;r+=2)b+=`<line x1="${x-11}" x2="${x+11}" y1="${Y(r+ref)}" y2="${Y(r+ref)}" stroke="${INK}" stroke-width="1.3"/>`;
+      let ai=0;[...ns].sort((p,q)=>nDia(q)-nDia(p)).forEach(n=>{if(it.acc||n.a!==sigAcc(ks,n.l)){b+=accSVG(n.a,x-15-(ai%2)*11,Y(nDia(n)),col);ai++}});
+      ns.forEach(n=>b+=headSVG(x,Y(nDia(n)),it.d,col));
+      const up=it.stem!=null?it.stem:(mn+mx)/2<4;
+      if(BT&&!it.chord&&it.stem==null&&['e','s'].includes(it.d)){const k=gIdx(pos);if(grp.length&&k!==gk)flush();gk=k;grp.push({x,y:Y(mn+ref),rel:mn,d:it.d,col,up})}
