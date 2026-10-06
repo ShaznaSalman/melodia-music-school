@@ -90,3 +90,14 @@ function scoreSVG(o){
       ns.forEach(n=>b+=headSVG(x,Y(nDia(n)),it.d,col));
       const up=it.stem!=null?it.stem:(mn+mx)/2<4;
       if(BT&&!it.chord&&it.stem==null&&['e','s'].includes(it.d)){const k=gIdx(pos);if(grp.length&&k!==gk)flush();gk=k;grp.push({x,y:Y(mn+ref),rel:mn,d:it.d,col,up})}
+      else b+=stemSVG(up?x+5.9:x-5.9,up?Y(mn+ref):Y(mx+ref),up?Y(mx+ref)-34:Y(mn+ref)+34,it.d,col);
+      if(it.dot)ns.forEach(n=>{const r=nDia(n)-ref;b+=`<circle cx="${x+12}" cy="${Y(nDia(n))-(r%2===0?SP/2:0)}" r="2.1" fill="${col}"/>`})}
+    if(it.lab!=null)b+=`<text x="${x}" y="143" text-anchor="middle" font-size="12.5" font-weight="700" fill="${it.labCol||'#5b5578'}" font-family="Inter,Segoe UI,sans-serif">${it.lab}</text>`;
+    if(it.top!=null)b+=`<text x="${x}" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#5b3fa8" font-family="Inter,Segoe UI,sans-serif">${it.top}</text>`;
+    pos+=dur;x+=w}flush();
+  const W=Math.max(o.w||0,x+12);let lines='';for(let i=0;i<5;i++)lines+=`<line x1="6" x2="${W-4}" y1="${base-i*SP}" y2="${base-i*SP}" stroke="#2e2a4f" stroke-width="1.2"/>`;
+  return`<svg class="score" viewBox="0 0 ${W} 150" style="max-width:${Math.round(W*1.3)}px">${lines}${b}</svg>`}
+function octFor(l,clef,lo=-2,hi=4){const ref=CLEF_REF[clef];for(let o=1;o<=7;o++){const r=o*7+l-ref;if(r>=lo&&r<=hi)return o}return 4}
+const clefFor=g=>g<=3?pick(['treble','treble','bass']):g===4?pick(['treble','bass','alto']):pick(['treble','bass','alto','tenor']);
+
+/* ---------- 2b. SATB grand-stave renderer ---------- */
