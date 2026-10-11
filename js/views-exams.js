@@ -101,3 +101,15 @@ function octFor(l,clef,lo=-2,hi=4){const ref=CLEF_REF[clef];for(let o=1;o<=7;o++
 const clefFor=g=>g<=3?pick(['treble','treble','bass']):g===4?pick(['treble','bass','alto']):pick(['treble','bass','alto','tenor']);
 
 /* ---------- 2b. SATB grand-stave renderer ---------- */
+const VO=['S','A','T','B'],VN={S:'soprano',A:'alto',T:'tenor',B:'bass'};
+const GS={TB:92,BB:188,cw:78};
+function gsSVG(o){
+  const ks=o.ks||0,{TB,BB}=GS,cw=o.cw||GS.cw,YT=d=>TB-(d-30)*SP/2,YB=d=>BB-(d-18)*SP/2;let x=14,b='';
+  b+=`<line x1="10" x2="10" y1="${TB-40}" y2="${BB}" stroke="${INK}" stroke-width="2"/>`+clefG('treble',x,TB)+clefG('bass',x,BB);x+=40;
+  if(ks){[['treble',TB,YT],['bass',BB,YB]].forEach(([c,_,Yf])=>KS_POS[c][ks>0?0:1].split(' ').slice(0,Math.abs(ks)).forEach((p,i)=>b+=accSVG(ks>0?1:-1,x+4+i*10,Yf(nDia(N(p))))));x+=Math.abs(ks)*10+6}
+  x+=10;const x0=x,cols=o.cols||[];let hits='';
+  cols.forEach((c,i)=>{const cx=x0+i*cw+cw/2;
+    if(o.sel&&o.sel.c===i)b+=`<rect x="${cx-cw/2+4}" y="34" width="${cw-8}" height="${BB-20}" rx="12" fill="rgba(124,92,255,.10)" stroke="rgba(124,92,255,.35)"/>`;
+    const stv={S:[YT,30,true],A:[YT,30,false],T:[YB,18,true],B:[YB,18,false]};
+    const shift={S:0,A:0,T:0,B:0};if(c.S&&c.A&&nDia(c.S)-nDia(c.A)===1)shift.S=10;if(c.T&&c.B&&nDia(c.T)-nDia(c.B)===1)shift.T=10;
+    [['S','A'],['T','B']].forEach(pair=>{let ai=0;pair.forEach(v=>{const n=c[v];if(!n)return;if(n.a!==sigAcc(ks,n.l)){const[Yf]=stv[v];b+=accSVG(n.a,cx-15-ai*11,Yf(nDia(n)),noteCol(c,v,o));ai++}})});
