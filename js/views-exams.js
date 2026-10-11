@@ -121,3 +121,13 @@ function gsSVG(o){
       b+=`<ellipse class="hd" data-c="${i}" data-v="${v}" cx="${hx}" cy="${y}" rx="10" ry="8" fill="transparent" style="cursor:pointer"/>`});
     if(o.sel&&o.sel.c===i&&!c[o.sel.v])b+=`<text x="${cx}" y="${o.sel.v==='S'||o.sel.v==='A'?TB+28:BB+28}" text-anchor="middle" font-size="11" font-weight="700" fill="#7c5cff" font-family="Inter,sans-serif">+${o.sel.v}</text>`;
     (c.fig||[]).forEach((f,k)=>b+=`<text x="${cx}" y="${BB+56+k*15}" text-anchor="middle" font-size="14" font-weight="700" fill="${INK}" font-family="Georgia,serif">${f}</text>`);
+    if(c.lab)b+=`<text x="${cx}" y="${BB+(c.fig?.length?60+c.fig.length*15:44)}" text-anchor="middle" font-size="14" font-weight="800" fill="#5b3fa8" font-family="Inter,Segoe UI,sans-serif">${c.lab}</text>`;
+    if(c.top)b+=`<text x="${cx}" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#5b5578" font-family="Inter,sans-serif">${c.top}</text>`;
+    if(o.hit)hits+=`<rect class="hit" data-c="${i}" x="${cx-cw/2}" y="0" width="${cw}" height="${BB+20}" fill="transparent"/>`});
+  const W=Math.max(o.w||0,x0+cols.length*cw+18);let L='';
+  for(let i=0;i<5;i++)L+=`<line x1="10" x2="${W-6}" y1="${TB-i*SP}" y2="${TB-i*SP}" stroke="#2e2a4f" stroke-width="1.2"/><line x1="10" x2="${W-6}" y1="${BB-i*SP}" y2="${BB-i*SP}" stroke="#2e2a4f" stroke-width="1.2"/>`;
+  L+=`<line x1="${W-6}" x2="${W-6}" y1="${TB-40}" y2="${BB}" stroke="${INK}" stroke-width="3"/>`;
+  const H=BB+(o.tall?104:62);
+  return`<svg class="score gstave" viewBox="0 0 ${W} ${H}" data-x0="${x0}" data-cw="${cw}" style="max-width:${Math.round(W*1.3)}px">${L}${hits}${b}</svg>`}
+function noteCol(c,v,o){if(c.err&&c.err[v])return'#e11d48';if(o.given&&!o.given[v])return'#6d28d9';return INK}
+
