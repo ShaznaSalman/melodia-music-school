@@ -113,3 +113,11 @@ function gsSVG(o){
     const stv={S:[YT,30,true],A:[YT,30,false],T:[YB,18,true],B:[YB,18,false]};
     const shift={S:0,A:0,T:0,B:0};if(c.S&&c.A&&nDia(c.S)-nDia(c.A)===1)shift.S=10;if(c.T&&c.B&&nDia(c.T)-nDia(c.B)===1)shift.T=10;
     [['S','A'],['T','B']].forEach(pair=>{let ai=0;pair.forEach(v=>{const n=c[v];if(!n)return;if(n.a!==sigAcc(ks,n.l)){const[Yf]=stv[v];b+=accSVG(n.a,cx-15-ai*11,Yf(nDia(n)),noteCol(c,v,o));ai++}})});
+    VO.forEach(v=>{const n=c[v];if(!n)return;const[Yf,ref,up]=stv[v],d=nDia(n),rel=d-ref,y=Yf(d),hx=cx+shift[v],col=noteCol(c,v,o);
+      for(let r=-2;r>=rel;r-=2)b+=`<line x1="${hx-11}" x2="${hx+11}" y1="${Yf(r+ref)}" y2="${Yf(r+ref)}" stroke="${INK}" stroke-width="1.3"/>`;
+      for(let r=10;r<=rel;r+=2)b+=`<line x1="${hx-11}" x2="${hx+11}" y1="${Yf(r+ref)}" y2="${Yf(r+ref)}" stroke="${INK}" stroke-width="1.3"/>`;
+      b+=headSVG(hx,y,'h',col)+stemSVG(up?hx+5.9:hx-5.9,y,up?y-32:y+32,'h',col);
+      if(o.sel&&o.sel.c===i&&o.sel.v===v)b+=`<circle cx="${hx}" cy="${y}" r="11" fill="none" stroke="#ffb020" stroke-width="2.5"/>`;
+      b+=`<ellipse class="hd" data-c="${i}" data-v="${v}" cx="${hx}" cy="${y}" rx="10" ry="8" fill="transparent" style="cursor:pointer"/>`});
+    if(o.sel&&o.sel.c===i&&!c[o.sel.v])b+=`<text x="${cx}" y="${o.sel.v==='S'||o.sel.v==='A'?TB+28:BB+28}" text-anchor="middle" font-size="11" font-weight="700" fill="#7c5cff" font-family="Inter,sans-serif">+${o.sel.v}</text>`;
+    (c.fig||[]).forEach((f,k)=>b+=`<text x="${cx}" y="${BB+56+k*15}" text-anchor="middle" font-size="14" font-weight="700" fill="${INK}" font-family="Georgia,serif">${f}</text>`);
