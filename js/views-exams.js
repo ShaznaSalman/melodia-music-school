@@ -141,3 +141,15 @@ const lnIdx=ch=>ch.deg===4?1:ch.deg===6?0:-1;
 function figOf(k,ch){const F=ch.seven?[['7'],['6','5'],['4','3'],['4','2']]:[[],['6'],['6','4']];const lines=[...F[ch.inv]],t=chordTones(k,ch),bass=t[ch.inv];
   t.forEach((n,i)=>{if(i===ch.inv||n.a===sigAcc(k.acc,n.l))return;const num=((nDia(n)-nDia(bass))%7+7)%7+1,sym=ACC[n.a],j=lines.indexOf(String(num));
     if(j>=0)lines[j]=sym+num;else if(num===3)lines.push(sym);else lines.unshift(sym+num)});return lines}
+function cands(k,ch,fix={}){
+  const t=chordTones(k,ch),ln=lnIdx(ch),tIdx=n=>t.findIndex(x=>x.l===n.l&&x.a===n.a);
+  const opts=v=>{if(fix[v])return[{n:fix[v],ti:tIdx(fix[v])}];const r=VR[v],out=[];(v==='B'?[t[ch.inv]]:t).forEach(tn=>{for(let o=1;o<=6;o++){const n=withO(tn,o),m=nMidi(n);if(m>=r[0]&&m<=r[1])out.push({n,ti:t.indexOf(tn)})}});return out};
+  const S=opts('S'),A=opts('A'),T=opts('T'),B=opts('B'),res=[];
+  for(const b of B)for(const tt of T){const mt=nMidi(tt.n);if(mt<nMidi(b.n))continue;for(const a of A){const ma=nMidi(a.n);if(ma<mt||ma-mt>12)continue;for(const s of S){const ms=nMidi(s.n);if(ms<ma||ms-ma>12)continue;
+    const ti=[s.ti,a.ti,tt.ti,b.ti];if(ti.includes(-1)||!ti.includes(0)||!ti.includes(1)||(ch.seven&&!ti.includes(3)))continue;
+    if(ln>=0&&ti.filter(x=>x===ln).length>1)continue;if(ch.seven&&ti.filter(x=>x===3).length>1)continue;
+    if(!ch.seven&&ch.inv===2&&ti.filter(x=>x===2).length<2)continue;
+    res.push({S:s.n,A:a.n,T:tt.n,B:b.n,ti})}}}
+  return res}
+function motion(p,c,k,chP,chC){const out=[],M=v=>nMidi(p[v]),C=v=>nMidi(c[v]);
+  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const u=VO[i],l=VO[j];if(M(u)===C(u)||M(l)===C(l))continue;
