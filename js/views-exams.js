@@ -131,3 +131,13 @@ function gsSVG(o){
   return`<svg class="score gstave" viewBox="0 0 ${W} ${H}" data-x0="${x0}" data-cw="${cw}" style="max-width:${Math.round(W*1.3)}px">${L}${hits}${b}</svg>`}
 function noteCol(c,v,o){if(c.err&&c.err[v])return'#e11d48';if(o.given&&!o.given[v])return'#6d28d9';return INK}
 
+/* ---------- 3. chords, figures, voice-leading checks, auto-voicing ---------- */
+const VR={S:[60,81],A:[55,74],T:[48,67],B:[40,62]};
+function parseRN(t){const m=/^(vii|iii|vi|iv|ii|v|i)(°|\+)?(7)?([abcd])?$/i.exec(t);return{deg:['i','ii','iii','iv','v','vi','vii'].indexOf(m[1].toLowerCase()),seven:!!m[3],inv:m[4]?'abcd'.indexOf(m[4]):0}}
+function chordTones(k,ch){const form=k.minor?(ch.deg===4||ch.deg===6?'harm':'nat'):'maj';return[0,2,4,6].slice(0,ch.seven?4:3).map(i=>degNote(k,ch.deg+i,4,form))}
+function rnLabel(k,ch){const t=chordTones(k,ch).map(nMidi),a=(t[1]-t[0]+12)%12,b=(t[2]-t[0]+12)%12,R=['I','II','III','IV','V','VI','VII'][ch.deg];
+  const s=a===4&&b===7?R:a===3&&b===7?R.toLowerCase():a===3&&b===6?R.toLowerCase()+'°':a===4&&b===8?R+'+':R;return s+(ch.seven?'7':'')+(ch.inv?'abcd'[ch.inv]:'')}
+const lnIdx=ch=>ch.deg===4?1:ch.deg===6?0:-1;
+function figOf(k,ch){const F=ch.seven?[['7'],['6','5'],['4','3'],['4','2']]:[[],['6'],['6','4']];const lines=[...F[ch.inv]],t=chordTones(k,ch),bass=t[ch.inv];
+  t.forEach((n,i)=>{if(i===ch.inv||n.a===sigAcc(k.acc,n.l))return;const num=((nDia(n)-nDia(bass))%7+7)%7+1,sym=ACC[n.a],j=lines.indexOf(String(num));
+    if(j>=0)lines[j]=sym+num;else if(num===3)lines.push(sym);else lines.unshift(sym+num)});return lines}
