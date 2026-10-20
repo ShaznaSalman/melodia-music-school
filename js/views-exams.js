@@ -153,3 +153,11 @@ function cands(k,ch,fix={}){
   return res}
 function motion(p,c,k,chP,chC){const out=[],M=v=>nMidi(p[v]),C=v=>nMidi(c[v]);
   for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const u=VO[i],l=VO[j];if(M(u)===C(u)||M(l)===C(l))continue;
+    const i1=M(u)-M(l),i2=C(u)-C(l),c1=((i1%12)+12)%12,c2=((i2%12)+12)%12;
+    if(c1===7&&c2===7)out.push({v:[u,l],msg:`Consecutive 5ths between the ${VN[u]} and ${VN[l]}`,sev:'err',cost:1000});
+    else if(c1===0&&c2===0)out.push({v:[u,l],msg:`Consecutive octaves between the ${VN[u]} and ${VN[l]}`,sev:'err',cost:1000})}
+  const dS=C('S')-M('S'),dB=C('B')-M('B'),cSB=(((C('S')-C('B'))%12)+12)%12;
+  if(dS&&dB&&Math.sign(dS)===Math.sign(dB)&&(cSB===0||cSB===7)&&Math.abs(dS)>2&&!out.some(x=>x.v.includes('S')&&x.v.includes('B')))out.push({v:['S','B'],msg:`Hidden ${cSB?'5th':'octave'} between soprano and bass (similar motion with a leap in the soprano)`,sev:'warn',cost:40});
+  if((chP.deg===4||chP.deg===6)&&(chC.deg===0||chC.deg===5)){const ln=pcOf(degNote(k,6));if(pcOf(p.S)===ln&&C('S')-M('S')!==1)out.push({v:['S'],msg:'The leading note in the soprano should rise to the tonic',sev:'warn',cost:150});
+    VO.slice(1).forEach(v=>{if(pcOf(p[v])===ln&&C(v)-M(v)!==1)out.push({v:[v],msg:'',sev:'none',cost:8})})}
+  if(chP.seven&&chP.deg!==chC.deg){const sv=pcOf(chordTones(k,chP)[3]);VO.forEach(v=>{if(pcOf(p[v])===sv){const d=C(v)-M(v);if(d!==-1&&d!==-2)out.push({v:[v],msg:`The 7th (${nName(p[v])}) in the ${VN[v]} should fall by step`,sev:'err',cost:300})}})}
