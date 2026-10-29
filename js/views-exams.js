@@ -182,3 +182,10 @@ function checkHarmony(k,chs,cols){const out=[],add=(c,v,msg,sev)=>out.push({c,v,
     VO.forEach((v,j)=>{if(ti[j]<0)add(i,[v],`Chord ${i+1} (${rn}): ${nName(col[v])} in the ${VN[v]} isn’t a note of this chord (${t.map(nName).join('–')})`,'err')});
     if(pcOf(col.B)!==tp[ch.inv])add(i,['B'],`Chord ${i+1}: the bass should be ${nName(t[ch.inv])} for ${rn}`,'err');
     VO.forEach(v=>{const m=nMidi(col[v]);if(m<VR[v][0]-2||m>VR[v][1]+2)add(i,[v],`Chord ${i+1}: the ${VN[v]} is out of its normal range`,'warn')});
+    for(let j=0;j<3;j++){const u=VO[j],l=VO[j+1];if(nMidi(col[u])<nMidi(col[l]))add(i,[u,l],`Chord ${i+1}: the ${VN[u]} has crossed below the ${VN[l]}`,'err')}
+    if(nMidi(col.S)-nMidi(col.A)>12)add(i,['S','A'],`Chord ${i+1}: more than an octave between soprano and alto`,'err');
+    if(nMidi(col.A)-nMidi(col.T)>12)add(i,['A','T'],`Chord ${i+1}: more than an octave between alto and tenor`,'err');
+    if(!ti.includes(-1)){if(!ti.includes(1))add(i,[],`Chord ${i+1}: the 3rd (${nName(t[1])}) is missing`,'err');if(ch.seven&&!ti.includes(3))add(i,[],`Chord ${i+1}: the 7th (${nName(t[3])}) is missing`,'err');
+      const ln=lnIdx(ch);if(ln>=0&&ti.filter(x=>x===ln).length>1)add(i,VO.filter((v,j)=>ti[j]===ln),`Chord ${i+1}: the leading note (${nName(t[ln])}) is doubled`,'err');
+      if(!ch.seven&&ch.inv===2&&ti.filter(x=>x===2).length<2)add(i,[],`Chord ${i+1}: in a 6/4 chord, double the bass`,'warn');
+      const q=(nMidi(t[1])-nMidi(t[0])+12)%12;if(!ch.seven&&ch.inv===0&&q===4&&ti.filter(x=>x===1).length>1)add(i,[],`Chord ${i+1}: avoid doubling the 3rd of a major chord`,'warn')}
