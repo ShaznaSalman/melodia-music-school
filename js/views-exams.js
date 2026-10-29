@@ -172,3 +172,13 @@ function staticCost(k,ch,v,last){let c=Math.random()*3;const t=chordTones(k,ch).
   if(last&&pcOf(v.S)!==pcOf(chordTones(k,ch)[0]))c+=14;return c}
 function transCost(k,a,b,u,v){let c=0;VO.forEach(x=>{const d=Math.abs(nMidi(v[x])-nMidi(u[x]));c+=x==='B'?d*.15:x==='S'?(d<=2?d*.6:d*1.6):(d<=2?d*.5:d*1.2)});motion(u,v,k,a,b).forEach(i=>c+=i.cost);return c}
 function voiceProg(k,chs,fixed=[]){const C=chs.map((ch,i)=>cands(k,ch,fixed[i]||{}));if(C.some(c=>!c.length))return null;
+  const tabs=[C[0].map(v=>({cost:staticCost(k,chs[0],v,chs.length===1),back:-1}))];
+  for(let i=1;i<C.length;i++)tabs.push(C[i].map(v=>{let best=1e12,bi=-1;C[i-1].forEach((u,j)=>{const c=tabs[i-1][j].cost+transCost(k,chs[i-1],chs[i],u,v);if(c<best){best=c;bi=j}});return{cost:best+staticCost(k,chs[i],v,i===chs.length-1),back:bi}}));
+  const last=tabs[tabs.length-1];let bi=last.reduce((b,x,i)=>x.cost<last[b].cost?i:b,0);const res=[];
+  for(let i=C.length-1;i>=0;i--){res.unshift(C[i][bi]);bi=tabs[i][bi].back}return res}
+function checkHarmony(k,chs,cols){const out=[],add=(c,v,msg,sev)=>out.push({c,v,msg,sev});
+  cols.forEach((col,i)=>{const ch=chs[i],rn=rnLabel(k,ch);if(VO.some(v=>!col[v])){add(i,[],`Chord ${i+1}: fill in all four parts`,'err');return}
+    const t=chordTones(k,ch),tp=t.map(pcOf),ti=VO.map(v=>tp.indexOf(pcOf(col[v])));
+    VO.forEach((v,j)=>{if(ti[j]<0)add(i,[v],`Chord ${i+1} (${rn}): ${nName(col[v])} in the ${VN[v]} isn’t a note of this chord (${t.map(nName).join('–')})`,'err')});
+    if(pcOf(col.B)!==tp[ch.inv])add(i,['B'],`Chord ${i+1}: the bass should be ${nName(t[ch.inv])} for ${rn}`,'err');
+    VO.forEach(v=>{const m=nMidi(col[v]);if(m<VR[v][0]-2||m>VR[v][1]+2)add(i,[v],`Chord ${i+1}: the ${VN[v]} is out of its normal range`,'warn')});
