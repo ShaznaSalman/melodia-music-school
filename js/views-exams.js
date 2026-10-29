@@ -161,3 +161,14 @@ function motion(p,c,k,chP,chC){const out=[],M=v=>nMidi(p[v]),C=v=>nMidi(c[v]);
   if((chP.deg===4||chP.deg===6)&&(chC.deg===0||chC.deg===5)){const ln=pcOf(degNote(k,6));if(pcOf(p.S)===ln&&C('S')-M('S')!==1)out.push({v:['S'],msg:'The leading note in the soprano should rise to the tonic',sev:'warn',cost:150});
     VO.slice(1).forEach(v=>{if(pcOf(p[v])===ln&&C(v)-M(v)!==1)out.push({v:[v],msg:'',sev:'none',cost:8})})}
   if(chP.seven&&chP.deg!==chC.deg){const sv=pcOf(chordTones(k,chP)[3]);VO.forEach(v=>{if(pcOf(p[v])===sv){const d=C(v)-M(v);if(d!==-1&&d!==-2)out.push({v:[v],msg:`The 7th (${nName(p[v])}) in the ${VN[v]} should fall by step`,sev:'err',cost:300})}})}
+  VO.forEach(v=>{const dd=Math.abs(nDia(c[v])-nDia(p[v])),sm=Math.abs(C(v)-M(v));
+    if(dd===1&&sm===3)out.push({v:[v],msg:`Augmented 2nd in the ${VN[v]} (${nName(p[v])}–${nName(c[v])})`,sev:'err',cost:500});
+    else if(sm>12)out.push({v:[v],msg:`Leap of more than an octave in the ${VN[v]}`,sev:'warn',cost:60});
+    else if(dd===3&&sm===6)out.push({v:[v],msg:`Augmented 4th leap in the ${VN[v]}`,sev:'warn',cost:40})});
+  for(let i=0;i<3;i++){const u=VO[i],l=VO[i+1];if(C(l)>M(u)||C(u)<M(l))out.push({v:[u,l],msg:`Overlapping parts: ${VN[u]} and ${VN[l]}`,sev:'warn',cost:30})}
+  return out}
+function staticCost(k,ch,v,last){let c=Math.random()*3;const t=chordTones(k,ch).map(nMidi),q=(t[1]-t[0]+12)%12;
+  if(!ch.seven&&ch.inv===0&&q===4&&v.ti.filter(x=>x===1).length>1)c+=25;if(!v.ti.includes(2))c+=6;
+  if(last&&pcOf(v.S)!==pcOf(chordTones(k,ch)[0]))c+=14;return c}
+function transCost(k,a,b,u,v){let c=0;VO.forEach(x=>{const d=Math.abs(nMidi(v[x])-nMidi(u[x]));c+=x==='B'?d*.15:x==='S'?(d<=2?d*.6:d*1.6):(d<=2?d*.5:d*1.2)});motion(u,v,k,a,b).forEach(i=>c+=i.cost);return c}
+function voiceProg(k,chs,fixed=[]){const C=chs.map((ch,i)=>cands(k,ch,fixed[i]||{}));if(C.some(c=>!c.length))return null;
