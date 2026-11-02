@@ -189,3 +189,15 @@ function checkHarmony(k,chs,cols){const out=[],add=(c,v,msg,sev)=>out.push({c,v,
       const ln=lnIdx(ch);if(ln>=0&&ti.filter(x=>x===ln).length>1)add(i,VO.filter((v,j)=>ti[j]===ln),`Chord ${i+1}: the leading note (${nName(t[ln])}) is doubled`,'err');
       if(!ch.seven&&ch.inv===2&&ti.filter(x=>x===2).length<2)add(i,[],`Chord ${i+1}: in a 6/4 chord, double the bass`,'warn');
       const q=(nMidi(t[1])-nMidi(t[0])+12)%12;if(!ch.seven&&ch.inv===0&&q===4&&ti.filter(x=>x===1).length>1)add(i,[],`Chord ${i+1}: avoid doubling the 3rd of a major chord`,'warn')}
+    if(i>0&&VO.every(v=>cols[i-1][v]))motion(cols[i-1],col,k,chs[i-1],ch).forEach(m=>{if(m.sev!=='none')add(i,m.v,`Chords ${i}–${i+1}: ${m.msg}`,m.sev)})});
+  return out}
+const PROGS={maj:['I IV V I','I vi iib V I','I IV Ic V I','I Vb I IV V I','I iib V7 I','I IV V vi','vi iib Ic V I','I IVb V I','I V vi IV Ic V I','I ii7b V7 I','I iii IV V I'],
+  min:['i iv V i','i VI iib V i','i iv ic V i','i V7 i','i ivb V VI','i VI iv V i','i iib V7 i','i ivb Ic V i'.replace('Ic','ic')]};
+const progOf=s=>s.split(' ').map(parseRN);
+const chordPlay=(cols,beat=.9)=>cols.forEach((c,i)=>{const ms=VO.map(v=>c[v]).filter(Boolean).map(nMidi);if(ms.length)playChord(ms,beat*.95,i*beat,{strum:0,inst:'piano',vol:.26,hl:false})});
+
+/* ---------- 4. question generators ---------- */
+function mcq(q,ans,dist,ex='',extra={}){const o=[ans,...shuffle([...new Set(dist.filter(d=>d!==ans))]).slice(0,3)];const sh=shuffle(o.map((t,i)=>({t,c:i===0})));return{q,opts:sh.map(x=>x.t),a:sh.findIndex(x=>x.c),ex,...extra}}
+const TS_ALL=['2/4','3/4','4/4','2/2','3/2','4/2','3/8','6/8','9/8','12/8','6/4','5/4','7/8','5/8'];
+const TS_G=g=>TS_ALL.slice(0,g<=1?3:g===2?7:g===3?10:g===4?11:14);
+const TSD={'2/4':[2,'q'],'3/4':[3,'q'],'4/4':[4,'q'],'2/2':[2,'h'],'3/2':[3,'h'],'4/2':[4,'h'],'3/8':[3,'e'],'6/8':[2,'q.'],'9/8':[3,'q.'],'12/8':[4,'q.'],'6/4':[2,'h.'],'5/4':[5,'q'],'7/8':['223'],'5/8':['32']};
