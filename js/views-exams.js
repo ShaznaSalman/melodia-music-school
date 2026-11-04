@@ -201,3 +201,12 @@ function mcq(q,ans,dist,ex='',extra={}){const o=[ans,...shuffle([...new Set(dist
 const TS_ALL=['2/4','3/4','4/4','2/2','3/2','4/2','3/8','6/8','9/8','12/8','6/4','5/4','7/8','5/8'];
 const TS_G=g=>TS_ALL.slice(0,g<=1?3:g===2?7:g===3?10:g===4?11:14);
 const TSD={'2/4':[2,'q'],'3/4':[3,'q'],'4/4':[4,'q'],'2/2':[2,'h'],'3/2':[3,'h'],'4/2':[4,'h'],'3/8':[3,'e'],'6/8':[2,'q.'],'9/8':[3,'q.'],'12/8':[4,'q.'],'6/4':[2,'h.'],'5/4':[5,'q'],'7/8':['223'],'5/8':['32']};
+const tsLen=ts=>{const[a,b]=ts.split('/').map(Number);return a*4/b};
+const DV={w:4,h:2,q:1,e:.5,s:.25},durV=it=>DV[it.d]*(it.dot?1.5:1);
+const BEATPAT={q:[['q'],['q'],['e','e'],['e','e'],['e','s','s'],['s','s','e'],['s','s','s','s']],h:[['h'],['h'],['q','q'],['q','e','e'],['q.','e']],e:[['e'],['e'],['s','s']],
+  'q.':[['q.'],['q','e'],['e','e','e'],['q.']],'h.':[['h.'],['h','q'],['q','q','q']],2:[['q'],['e','e']],3:[['q.'],['q','e'],['e','e','e']]};
+const tk=s=>({d:s.replace('.',''),dot:s.endsWith('.')});
+function genBar(ts){const sp=TSD[ts],groups=typeof sp[0]==='string'?sp[0].split('').map(Number):Array(sp[0]).fill(sp[1]),out=[];let i=0;
+  while(i<groups.length){const u=groups[i];if(u==='q'&&i%2===0&&i+1<groups.length&&ts!=='3/4'&&Math.random()<.25){out.push(...pick([['h'],['q.','e']]).map(tk));i+=2;continue}
+    const p=pick(BEATPAT[u]).map(tk);if(p.length===1&&Math.random()<.14)p[0].rest=true;out.push(...p);i++}return out}
+const RNAME={w:'semibreve',h:'minim',q:'crotchet',e:'quaver',s:'semiquaver'},US={w:'whole',h:'half',q:'quarter',e:'eighth',s:'16th'};
