@@ -210,3 +210,13 @@ function genBar(ts){const sp=TSD[ts],groups=typeof sp[0]==='string'?sp[0].split(
   while(i<groups.length){const u=groups[i];if(u==='q'&&i%2===0&&i+1<groups.length&&ts!=='3/4'&&Math.random()<.25){out.push(...pick([['h'],['q.','e']]).map(tk));i+=2;continue}
     const p=pick(BEATPAT[u]).map(tk);if(p.length===1&&Math.random()<.14)p[0].rest=true;out.push(...p);i++}return out}
 const RNAME={w:'semibreve',h:'minim',q:'crotchet',e:'quaver',s:'semiquaver'},US={w:'whole',h:'half',q:'quarter',e:'eighth',s:'16th'};
+const restName=it=>`${it.dot?'dotted ':''}${RNAME[it.d]} rest`;
+function beatsText(ts){const[a,b]=ts.split('/').map(Number);if(ts==='7/8')return'7 quavers, grouped 2+2+3';if(ts==='5/8')return'5 quavers, grouped 3+2';
+  if(b===8&&a%3===0&&a>3)return`${a/3} dotted-crotchet beats (${a} quavers)`;if(ts==='6/4')return'2 dotted-minim beats';return`${a} ${{2:'minim',4:'crotchet',8:'quaver'}[b]} beat${a>1?'s':''}`}
+function playItems(items,bpm=90,snd='piano'){stopSound();const q=60/bpm;let t=0;items.forEach(it=>{if(it.bar||it.end)return;if(it.n&&!it.rest)playNote(nMidi(it.n),Math.max(.15,durV(it)*q*.9),t,{inst:snd,hl:false});if(it.chord)playChord(it.chord.map(nMidi),durV(it)*q,t,{hl:false});t+=durV(it)*q})}
+function playRhythm(items,bpm=96){stopSound();const q=60/bpm;let t=0;items.forEach(it=>{if(it.bar||it.end||it.q)return;if(!it.rest)drum('rim',t,.9);t+=durV(it)*q})}
+const B4=N('B4');
+const GEN={
+  ts(g){const pool=TS_G(g),ts=pick(pool),items=[];[0,1].forEach(i=>{genBar(ts).forEach(it=>items.push(it.rest?it:{...it,n:B4}));items.push(i?{end:true}:{bar:true})});
+    const len=tsLen(ts),dist=[...pool,...TS_ALL].filter(t=>Math.abs(tsLen(t)-len)>.01);
+    return mcq(`<p>Which time signature belongs at the start of these bars?</p>${scoreSVG({items,beat:beatFor(ts)})}`,ts,[...new Set(dist)].slice(0,8),`Each bar adds up to ${beatsText(ts)}, so the time signature is ${ts}.`,{play:()=>playRhythm(items)})},
