@@ -220,3 +220,9 @@ const GEN={
   ts(g){const pool=TS_G(g),ts=pick(pool),items=[];[0,1].forEach(i=>{genBar(ts).forEach(it=>items.push(it.rest?it:{...it,n:B4}));items.push(i?{end:true}:{bar:true})});
     const len=tsLen(ts),dist=[...pool,...TS_ALL].filter(t=>Math.abs(tsLen(t)-len)>.01);
     return mcq(`<p>Which time signature belongs at the start of these bars?</p>${scoreSVG({items,beat:beatFor(ts)})}`,ts,[...new Set(dist)].slice(0,8),`Each bar adds up to ${beatsText(ts)}, so the time signature is ${ts}.`,{play:()=>playRhythm(items)})},
+  rest(g){const ts=pick(TS_G(Math.min(g,4))),bar=genBar(ts),cand=bar.map((it,i)=>i).filter(i=>!bar[i].rest&&['q','h','e'].includes(bar[i].d));if(!cand.length)return GEN.rest(g);
+    const i=pick(cand),ans=restName(bar[i]),items=bar.map((it,j)=>j===i?{q:true}:it.rest?it:{...it,n:B4});items.push({end:true});
+    const all=['semibreve rest','minim rest','crotchet rest','quaver rest','semiquaver rest','dotted crotchet rest','dotted minim rest'];
+    return mcq(`<p>Which single rest completes this bar at the <b>?</b></p>${scoreSVG({items,time:ts})}`,ans,all,`A ${ts} bar holds ${beatsText(ts)}. The missing part lasts a ${RNAME[bar[i].d]}${bar[i].dot?' (dotted)':''} — a ${US[bar[i].d]} note’s worth.`)},
+  pitch(g){const clef=clefFor(g),ref=CLEF_REF[clef],[lo,hi]=g<=2?[-2,10]:[-5,13],d=ref+rand(lo,hi),l=((d%7)+7)%7,o=Math.floor(d/7);
+    let a=0;if(Math.random()<(g<=1?.25:.4))a=pick(g>=4?[-1,1,1,-1,2,-2]:[-1,1]);const n={l,a,o},other=clef==='treble'?'bass':'treble',od=d-ref+CLEF_REF[other];
