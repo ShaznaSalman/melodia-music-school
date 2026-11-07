@@ -226,3 +226,9 @@ const GEN={
     return mcq(`<p>Which single rest completes this bar at the <b>?</b></p>${scoreSVG({items,time:ts})}`,ans,all,`A ${ts} bar holds ${beatsText(ts)}. The missing part lasts a ${RNAME[bar[i].d]}${bar[i].dot?' (dotted)':''} — a ${US[bar[i].d]} note’s worth.`)},
   pitch(g){const clef=clefFor(g),ref=CLEF_REF[clef],[lo,hi]=g<=2?[-2,10]:[-5,13],d=ref+rand(lo,hi),l=((d%7)+7)%7,o=Math.floor(d/7);
     let a=0;if(Math.random()<(g<=1?.25:.4))a=pick(g>=4?[-1,1,1,-1,2,-2]:[-1,1]);const n={l,a,o},other=clef==='treble'?'bass':'treble',od=d-ref+CLEF_REF[other];
+    const tips={treble:'Treble clef lines (bottom to top): E G B D F; spaces: F A C E.',bass:'Bass clef lines: G B D F A; spaces: A C E G.',alto:'Alto clef: middle C is on the middle line.',tenor:'Tenor clef: middle C is on the 4th line up.'};
+    return mcq(`<p>Name this note in the <b>${clef}</b> clef.</p>${scoreSVG({clef,items:[{n,d:'w'}],w:190})}`,nName(n),[nName({l:(l+1)%7,a,o}),nName({l:(l+6)%7,a,o}),nName({l,a:a?0:pick([1,-1]),o}),nName({l:((od%7)+7)%7,a,o}),nName({l:(l+2)%7,a,o})],tips[clef],{play:()=>playNote(nMidi(n),1.3,0,{hl:false})})},
+  keysig(g){const K=GK[g],minor=g>=2&&K.m.length&&Math.random()<.4,list=minor?K.m:K.M,acc=pick(list),k=mkKey(acc,minor),clef=clefFor(g);
+    const near=list.filter(x=>x!==acc).sort((p,q)=>Math.abs(p-acc)-Math.abs(q-acc)).slice(0,4);
+    return mcq(`<p>Which <b>${minor?'minor':'major'}</b> key has this key signature?</p>${scoreSVG({clef,ks:acc,items:[],w:210})}`,keyName(k),[...near.map(x=>keyName(mkKey(x,minor))),keyName(mkKey(Math.max(-7,Math.min(7,-acc||1)),minor))],
+      `${acc===0?'No sharps or flats':Math.abs(acc)+(acc>0?' sharp':' flat')+(Math.abs(acc)>1?'s':'')} → ${keyName(k)}${minor?` (the relative minor of ${keyName(mkKey(acc,false))})`:''}.`)},
