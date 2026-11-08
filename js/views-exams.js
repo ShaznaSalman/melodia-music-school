@@ -232,3 +232,10 @@ const GEN={
     const near=list.filter(x=>x!==acc).sort((p,q)=>Math.abs(p-acc)-Math.abs(q-acc)).slice(0,4);
     return mcq(`<p>Which <b>${minor?'minor':'major'}</b> key has this key signature?</p>${scoreSVG({clef,ks:acc,items:[],w:210})}`,keyName(k),[...near.map(x=>keyName(mkKey(x,minor))),keyName(mkKey(Math.max(-7,Math.min(7,-acc||1)),minor))],
       `${acc===0?'No sharps or flats':Math.abs(acc)+(acc>0?' sharp':' flat')+(Math.abs(acc)>1?'s':'')} → ${keyName(k)}${minor?` (the relative minor of ${keyName(mkKey(acc,false))})`:''}.`)},
+  scale(g){const k=pickKey(g,g>=2),form=k.minor?pick(['harm','mel']):'maj',clef=clefFor(g),o=octFor(k.t.l,clef,-3,3),ns=rng(0,7).map(i=>degNote(k,i,o,form));
+    const nm=t=>nName(k.t)+' '+t,ans=nm(k.minor?(form==='harm'?'harmonic minor':'melodic minor'):'major');
+    const rel=mkKey(k.acc,!k.minor),dist=k.minor?[nm(form==='harm'?'melodic minor':'harmonic minor'),nm('major'),keyName(rel),nm('natural minor')]:g>=2?[nm('harmonic minor'),nm('melodic minor'),keyName(mkKey(k.acc,true))+' (harmonic)',...GK[g].M.filter(x=>x!==k.acc).slice(0,2).map(x=>keyName(mkKey(x,false)))]:GK[1].M.filter(x=>x!==k.acc).map(x=>keyName(mkKey(x,false)));
+    const items=ns.map(n=>({n,d:'q'}));items.push({end:true});
+    return mcq(`<p>This scale is written with accidentals instead of a key signature. Which scale is it?</p>${scoreSVG({clef,items})}`,ans,dist,k.minor?(form==='harm'?'Raised 7th only = harmonic minor.':'Raised 6th and 7th going up = melodic minor.'):`The accidentals match the key signature of ${keyName(k)}.`,{play:()=>playItems(items,150)})},
+  missing(g){const K=GK[g],clef=clefFor(g);
+    if(K.m.length&&Math.random()<.5){const k=mkKey(pick(K.m),true),o=octFor(k.t.l,clef,-3,3),ns=rng(0,7).map(i=>degNote(k,i,o,'harm')),sh=ns.map((n,i)=>i===6?{...n,a:sigAcc(k.acc,n.l)}:n),items=sh.map(n=>({n,d:'q'}));items.push({end:true});
