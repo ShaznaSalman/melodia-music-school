@@ -243,3 +243,10 @@ const GEN={
     const k=mkKey(pick(K.M.filter(x=>x)),false),o=octFor(k.t.l,clef,-3,3),ns=rng(0,7).map(i=>degNote(k,i,o)),idx=pick(rng(0,6).filter(i=>ns[i].a!==0)),sh=ns.map((n,i)=>i===idx||(idx===0&&i===7)?{...n,a:0}:n),items=sh.map(n=>({n,d:'q'}));items.push({end:true});
     return mcq(`<p>This should be the scale of <b>${keyName(k)}</b>, but a note is missing its accidental. Which note should it be?</p>${scoreSVG({clef,items})}`,nName(ns[idx]),[nName(sh[idx]),...ns.filter((n,i)=>i!==idx&&n.a===0).slice(0,3).map(n=>nName({...n,a:k.acc>0?1:-1}))],`${keyName(k)} has ${Math.abs(k.acc)} ${k.acc>0?'sharp':'flat'}${Math.abs(k.acc)>1?'s':''}.`)},
   degree(g){const k=pickKey(Math.max(g,2),g>=3),clef=clefFor(g),o=octFor(k.t.l,clef,-2,4),i=rand(0,6),n=degNote(k,i,o);
+    const TECH=['tonic','supertonic','mediant','subdominant','dominant','submediant','leading note'],NUM=['1st','2nd','3rd','4th','5th','6th','7th'],L=g>=3?TECH:NUM;
+    return mcq(`<p>In <b>${keyName(k)}</b>, this note is the…</p>${scoreSVG({clef,ks:k.acc,items:[{n,d:'w'}],w:210})}`,L[i],L.filter((_,j)=>j!==i),`Count up from the tonic ${nName(k.t)}: ${nName(n)} is degree ${i+1} (${TECH[i]}).`,{play:()=>{playNote(nMidi(degNote(k,0,o)),.8,0,{hl:false});playNote(nMidi(n),1,.9,{hl:false})}})},
+  interval(g){const clef=clefFor(g);let a,b,ans,dist;
+    if(g<=2){const k=pickKey(g,false),o=octFor(k.t.l,clef,-2,2);a=degNote(k,0,o);const i=rand(1,7);b=degNote(k,i,o);const L=['2nd','3rd','4th','5th','6th','7th','8ve'];ans=L[i-1];dist=L.filter(x=>x!==ans)}
+    else{if(g===3){const k=pickKey(3,true),o=octFor(k.t.l,clef,-2,2);a=degNote(k,0,o);b=degNote(k,rand(1,7),o)}
+      else{let ok=false;while(!ok){const ref=CLEF_REF[clef],d=ref+rand(-2,4);a={l:((d%7)+7)%7,o:Math.floor(d/7),a:pick([0,0,0,1,-1])};const steps=g>=5&&Math.random()<.35?rand(8,12):rand(1,7),sn=steps%7+1,oc=Math.floor(steps/7);
+        const perf=[1,4,5].includes(sn)||steps===7,base=steps===7?12:({1:0,2:2,3:4,4:5,5:7,6:9,7:11}[sn]+12*oc),off=perf?pick([0,0,1,-1]):pick([0,-1,0,-1,1,-2]);b=mv(a,steps,base+off);ok=Math.abs(b.a)<=(g>=5?2:1)}}
