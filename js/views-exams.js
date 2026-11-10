@@ -250,3 +250,9 @@ const GEN={
     else{if(g===3){const k=pickKey(3,true),o=octFor(k.t.l,clef,-2,2);a=degNote(k,0,o);b=degNote(k,rand(1,7),o)}
       else{let ok=false;while(!ok){const ref=CLEF_REF[clef],d=ref+rand(-2,4);a={l:((d%7)+7)%7,o:Math.floor(d/7),a:pick([0,0,0,1,-1])};const steps=g>=5&&Math.random()<.35?rand(8,12):rand(1,7),sn=steps%7+1,oc=Math.floor(steps/7);
         const perf=[1,4,5].includes(sn)||steps===7,base=steps===7?12:({1:0,2:2,3:4,4:5,5:7,6:9,7:11}[sn]+12*oc),off=perf?pick([0,0,1,-1]):pick([0,-1,0,-1,1,-2]);b=mv(a,steps,base+off);ok=Math.abs(b.a)<=(g>=5?2:1)}}
+      ans=ivName(a,b);const m=/^(compound )?(\w+) (.+)$/.exec(ans),cp=m[1]||'',nm=m[3],qs=['perfect','major','minor','augmented','diminished'].filter(q=>q!==m[2]),j=ORD.indexOf(nm);
+      dist=[...qs.map(q=>cp+q+' '+nm),cp+m[2]+' '+(ORD[j+1]||ORD[j-1]),cp+m[2]+' '+(ORD[j-1]||ORD[j+1])].filter(x=>!/perfect (2nd|3rd|6th|7th)|(major|minor) (unison|4th|5th|octave)/.test(x))}
+    const harm=Math.random()<.4&&nDia(b)-nDia(a)>1,items=harm?[{chord:[a,b],d:'w'}]:[{n:a,d:'h'},{n:b,d:'h'}];
+    return mcq(`<p>Name the interval (the lower note is ${harm?'the bottom of the chord':'the first note'}).</p>${scoreSVG({clef,items,w:200})}`,ans,dist,`Count letter names from ${nName(a)} to ${nName(b)}, then the semitones (${nMidi(b)-nMidi(a)}) decide the quality.`,{play:()=>{playNote(nMidi(a),1,0,{hl:false});playNote(nMidi(b),1,harm?0:.9,{hl:false})}})},
+  chord(g){const k=pickKey(g,g>=3),clef=pick(['treble','bass']);
+    if(g===2){const o=octFor(k.t.l,clef,-1,3),ns=[0,2,4].map(i=>degNote(k,i,o));return mcq(`<p>This is the tonic triad of which key?</p>${scoreSVG({clef,ks:k.acc,items:[{chord:ns,d:'w'}],w:200})}`,keyName(k),[keyName(mkKey(k.acc,!k.minor)),...GK[2].M.filter(x=>x!==k.acc).slice(0,3).map(x=>keyName(mkKey(x,false)))],'The bottom note of a root-position tonic triad is the key note.',{play:()=>playChord(ns.map(nMidi),1.5,0,{hl:false})})}
