@@ -261,3 +261,10 @@ const GEN={
     const ans=rnLabel(k,ch),dist=[...degs.filter(d=>d!==ch.deg).map(d=>rnLabel(k,{deg:d,seven:false,inv:ch.inv})),...(g>=5?[0,1,2].filter(i=>i!==ch.inv).map(i=>rnLabel(k,{...ch,inv:i})):[])];
     return mcq(`<p>In <b>${keyName(k)}</b>, which chord is this?${g>=5?' (b = first inversion, c = second inversion)':''}</p>${scoreSVG({clef,ks:k.acc,items:[{chord:ns,d:'w'}],w:200})}`,ans,dist,`Notes ${ord.map(nName).join('–')}: the root is ${nName(t[0])} (degree ${ch.deg+1}), and ${nName(ord[0])} is in the bass.`,{play:()=>playChord(ns.map(nMidi),1.5,0,{hl:false})})},
   cadence(g){const k=pickKey(Math.min(g,6),true),mm=s=>k.minor?s.replace(/^I(?=$|[bc])/,'i').replace(/^IV/,'iv').replace(/^vi$/,'VI'):s;
+    const T=[['Perfect',['IV','V','I']],['Perfect',['iib','V','I']],['Imperfect',['I','IV','V']],['Imperfect',['vi','Ic','V']],['Plagal',['V','IV','I']],['Interrupted',['IV','V','vi']]],tp=pick(T),chs=tp[1].map(mm).map(s=>s==='iib'&&k.minor?'iib':s).map(parseRN);
+    const v=voiceProg(k,chs);if(!v)return GEN.cadence(g);
+    return mcq(`<p>In <b>${keyName(k)}</b>, which cadence ends this phrase (last two chords)?</p>${gsSVG({ks:k.acc,cols:v})}`,tp[0]+' cadence',['Perfect cadence','Imperfect cadence','Plagal cadence','Interrupted cadence'],`The last two chords are ${chs.slice(-2).map(c=>rnLabel(k,c)).join(' – ')}.`,{play:()=>chordPlay(v)})},
+  term(g){const pool=TERMS.filter(t=>t[2]<=g),recent=pool.filter(t=>t[2]>=g-1),t=pick(Math.random()<.6&&recent.length?recent:pool);
+    if(Math.random()<.3)return mcq(`<p>Which term means <b>“${t[1]}”</b>?</p>`,t[0],shuffle(pool.filter(x=>x[1]!==t[1])).slice(0,6).map(x=>x[0]));
+    return mcq(`<p>What does <b class="term">${t[0]}</b> mean?</p>`,t[1],shuffle(pool.filter(x=>x[1]!==t[1])).slice(0,6).map(x=>x[1]))},
+  context(g){const k=pickKey(Math.min(g,5),g>=2),ts=pick(TS_G(Math.min(g,3)).filter(t=>['2/4','3/4','4/4','6/8'].includes(t))),clef=g>=4&&Math.random()<.3?'bass':'treble',o=octFor(k.t.l,clef,-1,3);
