@@ -268,3 +268,9 @@ const GEN={
     if(Math.random()<.3)return mcq(`<p>Which term means <b>“${t[1]}”</b>?</p>`,t[0],shuffle(pool.filter(x=>x[1]!==t[1])).slice(0,6).map(x=>x[0]));
     return mcq(`<p>What does <b class="term">${t[0]}</b> mean?</p>`,t[1],shuffle(pool.filter(x=>x[1]!==t[1])).slice(0,6).map(x=>x[1]))},
   context(g){const k=pickKey(Math.min(g,5),g>=2),ts=pick(TS_G(Math.min(g,3)).filter(t=>['2/4','3/4','4/4','6/8'].includes(t))),clef=g>=4&&Math.random()<.3?'bass':'treble',o=octFor(k.t.l,clef,-1,3);
+    const bars=[0,1,2,3].map(()=>genBar(ts).map(x=>({...x,rest:false})));let deg=pick([0,2,4]);const all=bars.flat(),last=all.length-1;
+    all.forEach((it,i)=>{if(i===last)deg=Math.random()<.5?0:7;else if(i===last-1&&k.minor)deg=pick([-1,6]);else if(i>0)deg=Math.max(-2,Math.min(9,deg+pick([-2,-1,-1,1,1,2,0])));it.deg=deg;it.n=degNote(k,deg,o)});
+    const items=[];bars.forEach((b,i)=>{items.push(...b);items.push(i<3?{bar:true}:{end:true})});
+    const svg=scoreSVG({clef,ks:k.acc,time:ts,items}),play=()=>playItems(items,96),hd=`<p>Look at this melody, then answer the question.</p>${svg}`;
+    const V=['key','count','high'];if(g>=3&&nDia(all[0].n)!==nDia(all[1].n))V.push('iv');const v=pick(V);
+    if(v==='key')return mcq(hd+`<p><b>What is the key of this melody?</b></p>`,keyName(k),[keyName(mkKey(k.acc,!k.minor)),keyName(mkKey(Math.max(-7,Math.min(7,k.acc+1)),k.minor)),keyName(mkKey(Math.max(-7,Math.min(7,k.acc-1)),k.minor))],k.minor?`The key signature fits ${keyName(mkKey(k.acc,false))} or ${keyName(k)}; the raised leading note and the final tonic show it is ${keyName(k)}.`:`The key signature and the final note (${nName(k.t)}) show ${keyName(k)}.`,{play});
