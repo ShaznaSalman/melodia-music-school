@@ -274,3 +274,10 @@ const GEN={
     const svg=scoreSVG({clef,ks:k.acc,time:ts,items}),play=()=>playItems(items,96),hd=`<p>Look at this melody, then answer the question.</p>${svg}`;
     const V=['key','count','high'];if(g>=3&&nDia(all[0].n)!==nDia(all[1].n))V.push('iv');const v=pick(V);
     if(v==='key')return mcq(hd+`<p><b>What is the key of this melody?</b></p>`,keyName(k),[keyName(mkKey(k.acc,!k.minor)),keyName(mkKey(Math.max(-7,Math.min(7,k.acc+1)),k.minor)),keyName(mkKey(Math.max(-7,Math.min(7,k.acc-1)),k.minor))],k.minor?`The key signature fits ${keyName(mkKey(k.acc,false))} or ${keyName(k)}; the raised leading note and the final tonic show it is ${keyName(k)}.`:`The key signature and the final note (${nName(k.t)}) show ${keyName(k)}.`,{play});
+    if(v==='count'){const L=pick(all).n,cnt=all.filter(x=>x.n.l===L.l&&x.n.a===L.a).length;return mcq(hd+`<p><b>How many times does the note ${nName(L)} appear?</b> (any octave)</p>`,String(cnt),[cnt+1,cnt-1,cnt+2,cnt-2].filter(x=>x>0).map(String),'',{play})}
+    if(v==='high'){const mx=Math.max(...all.map(x=>nMidi(x.n))),bi=bars.findIndex(b=>b.some(x=>nMidi(x.n)===mx)),uniq=bars.filter(b=>b.some(x=>nMidi(x.n)===mx)).length===1;
+      if(uniq)return mcq(hd+`<p><b>In which bar is the highest note?</b></p>`,'Bar '+(bi+1),['Bar 1','Bar 2','Bar 3','Bar 4'],'',{play})}
+    if(v==='iv')return mcq(hd+`<p><b>Name the interval between the first two notes.</b></p>`,ivName(all[0].n,all[1].n),['major 2nd','minor 3rd','perfect 4th','major 3rd','perfect 5th','minor 2nd'],'',{play});
+    return GEN.context(g)},
+  transpose(g){if(g===4||Math.random()<.35){const from=pick(['treble','bass','alto']),to=pick(['treble','bass','alto','tenor'].filter(c=>c!==from&&(g>=5||c!=='tenor'))),d=CLEF_REF[from]+rand(-1,9),n={l:((d%7)+7)%7,o:Math.floor(d/7),a:pick([0,0,1,-1])};
+      const sv=x=>scoreSVG({clef:to,items:[{n:x,d:'w'}],w:150}),same=d-CLEF_REF[from]+CLEF_REF[to],pos={l:((same%7)+7)%7,o:Math.floor(same/7),a:n.a};
