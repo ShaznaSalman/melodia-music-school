@@ -281,3 +281,8 @@ const GEN={
     return GEN.context(g)},
   transpose(g){if(g===4||Math.random()<.35){const from=pick(['treble','bass','alto']),to=pick(['treble','bass','alto','tenor'].filter(c=>c!==from&&(g>=5||c!=='tenor'))),d=CLEF_REF[from]+rand(-1,9),n={l:((d%7)+7)%7,o:Math.floor(d/7),a:pick([0,0,1,-1])};
       const sv=x=>scoreSVG({clef:to,items:[{n:x,d:'w'}],w:150}),same=d-CLEF_REF[from]+CLEF_REF[to],pos={l:((same%7)+7)%7,o:Math.floor(same/7),a:n.a};
+      const opts=[n,withO(n,n.o+1),withO(n,n.o-1),pos,mv(n,1,2)].filter((x,i,arr)=>arr.findIndex(y=>nDia(y)===nDia(x)&&y.a===x.a)===i);
+      return{...mcq(`<p>Which of these is the <b>same pitch</b> as this note, written in the <b>${to}</b> clef?</p>${scoreSVG({clef:from,items:[{n,d:'w'}],w:170})}`,sv(n),opts.slice(1).map(sv),`The note is ${nName(n)}${n.o}. Find the same letter and octave in the ${to} clef.`),svgOpts:true}}
+    const I=pick([['clarinet in B♭',-1,-2],['trumpet in B♭',-1,-2],['clarinet in A',-2,-3],['horn in F',-4,-7],['alto saxophone in E♭',-5,-9]]),n={l:rand(0,6),o:4,a:pick([0,0,1,-1])},s=mv(n,I[1],I[2]);
+    return mcq(`<p>This note is <b>written</b> for <b>${I[0]}</b>. Which note actually <b>sounds</b> (concert pitch)?</p>${scoreSVG({clef:'treble',items:[{n,d:'w'}],w:170})}`,nName(s),[nName(mv(n,-I[1],-I[2])),nName(n),nName(mv(n,-1,-2)),nName(mv(n,-2,-4)),nName(mv(n,-4,-7))],`A ${I[0]} sounds ${{'-2':'a major 2nd','-3':'a minor 3rd','-7':'a perfect 5th','-9':'a major 6th'}[I[2]]} lower than written.`)},
+  ornament(){const f=pick(FACTS.ornaments);return mcq(`<p>${f.q}</p>`,f.o[f.a],f.o.filter((_,i)=>i!==f.a),f.ex||'')},
