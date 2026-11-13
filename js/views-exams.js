@@ -286,3 +286,10 @@ const GEN={
     const I=pick([['clarinet in B♭',-1,-2],['trumpet in B♭',-1,-2],['clarinet in A',-2,-3],['horn in F',-4,-7],['alto saxophone in E♭',-5,-9]]),n={l:rand(0,6),o:4,a:pick([0,0,1,-1])},s=mv(n,I[1],I[2]);
     return mcq(`<p>This note is <b>written</b> for <b>${I[0]}</b>. Which note actually <b>sounds</b> (concert pitch)?</p>${scoreSVG({clef:'treble',items:[{n,d:'w'}],w:170})}`,nName(s),[nName(mv(n,-I[1],-I[2])),nName(n),nName(mv(n,-1,-2)),nName(mv(n,-2,-4)),nName(mv(n,-4,-7))],`A ${I[0]} sounds ${{'-2':'a major 2nd','-3':'a minor 3rd','-7':'a perfect 5th','-9':'a major 6th'}[I[2]]} lower than written.`)},
   ornament(){const f=pick(FACTS.ornaments);return mcq(`<p>${f.q}</p>`,f.o[f.a],f.o.filter((_,i)=>i!==f.a),f.ex||'')},
+  instrument(){const f=pick(FACTS.instruments);return mcq(`<p>${f.q}</p>`,f.o[f.a],f.o.filter((_,i)=>i!==f.a),f.ex||'')},
+  analysis(){const f=pick(FACTS.analysis);return mcq(`<p>${f.q}</p>`,f.o[f.a],f.o.filter((_,i)=>i!==f.a),f.ex||'')},
+  hChord(g){const k=pickKey(g,true);let ch={deg:pick(g>=7?[0,1,2,3,4,5,6]:[0,1,3,4,5]),seven:false,inv:pick([0,0,1,1,2])};
+    if(Math.random()<.3){ch={deg:pick([4,4,1]),seven:true,inv:pick([0,1,2,3])}}if(!ch.seven&&ch.inv===2&&![0,3,4].includes(ch.deg))ch.inv=1;if(ch.deg===6&&!ch.seven)ch.inv=1;
+    const v=voiceProg(k,[ch]);if(!v)return GEN.hChord(g);const ans=rnLabel(k,ch);
+    const dist=[...[0,1,2,3].filter(i=>i!==ch.inv&&(ch.seven||i<3)).map(i=>rnLabel(k,{...ch,inv:i})),rnLabel(k,{...ch,deg:(ch.deg+2)%7,seven:false,inv:0}),rnLabel(k,{...ch,deg:(ch.deg+5)%7,seven:false})];
+    return mcq(`<p>In <b>${keyName(k)}</b>, name this chord — Roman numeral and position (b = 1st inversion, c = 2nd, d = 3rd).</p>${gsSVG({ks:k.acc,cols:v})}`,ans,dist,`Notes: ${chordTones(k,ch).map(nName).join('–')} (root ${nName(chordTones(k,ch)[0])}); bass ${nName(v[0].B)}.`,{play:()=>chordPlay(v,1.6)})},
