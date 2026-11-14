@@ -293,3 +293,9 @@ const GEN={
     const v=voiceProg(k,[ch]);if(!v)return GEN.hChord(g);const ans=rnLabel(k,ch);
     const dist=[...[0,1,2,3].filter(i=>i!==ch.inv&&(ch.seven||i<3)).map(i=>rnLabel(k,{...ch,inv:i})),rnLabel(k,{...ch,deg:(ch.deg+2)%7,seven:false,inv:0}),rnLabel(k,{...ch,deg:(ch.deg+5)%7,seven:false})];
     return mcq(`<p>In <b>${keyName(k)}</b>, name this chord — Roman numeral and position (b = 1st inversion, c = 2nd, d = 3rd).</p>${gsSVG({ks:k.acc,cols:v})}`,ans,dist,`Notes: ${chordTones(k,ch).map(nName).join('–')} (root ${nName(chordTones(k,ch)[0])}); bass ${nName(v[0].B)}.`,{play:()=>chordPlay(v,1.6)})},
+  hFig(g){const k=pickKey(g,true);let ch={deg:pick([0,1,3,4,5]),seven:false,inv:pick([0,1,1,2])};if(Math.random()<.35)ch={deg:4,seven:true,inv:pick([0,1,2,3])};if(!ch.seven&&ch.inv===2&&![0,3,4].includes(ch.deg))ch.inv=1;
+    const t=chordTones(k,ch),B=fitRange(withO(t[ch.inv],3),41,57),ans=rnLabel(k,ch);
+    return mcq(`<p>In <b>${keyName(k)}</b>, which chord does this figured bass indicate?</p>${gsSVG({ks:k.acc,cols:[{B,fig:figOf(k,ch)}],tall:true})}`,ans,[...[0,1,2].filter(i=>i!==ch.inv).map(i=>rnLabel(k,{...ch,inv:i,seven:false})),rnLabel(k,{deg:(ch.deg+5)%7,seven:false,inv:(ch.inv+1)%3}),rnLabel(k,{deg:(ch.deg+2)%7,seven:false,inv:Math.max(0,ch.inv-1)})],
+      `Build the intervals in the figure above ${nName(B)}: ${t.map(nName).join('–')} → ${ans}.`,{play:()=>playChord([nMidi(B),...t.map(n=>nMidi(withO(n,4)))],1.6,0,{hl:false})})},
+  hErr(g){const want=pick(['5ths','8ves','hidden','none']),PAIRS=[['I','IV'],['IV','V'],['V','vi'],['I','V'],['ii','V'],['V','I'],['vi','ii'],['IV','I'],['I','vi']];let found=null;
+    for(let t=0;t<400&&!found;t++){const k=pickKey(6,true),pr=pick(PAIRS).map(s=>k.minor?{I:'i',IV:'iv',vi:'VI',ii:'iib'}[s]||s:s),chs=pr.map(parseRN),A=cands(k,chs[0]),B=cands(k,chs[1]);if(!A.length||!B.length)continue;
