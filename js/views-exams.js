@@ -324,3 +324,16 @@ const PLAN={1:{ts:3,rest:2,pitch:5,keysig:3,scale:2,degree:2,interval:3,term:3,c
   7:{hChord:3,hFig:3,hErr:3,cadence:1,hNct:3,hChrom:3,hMod:2,analysis:2},8:{hChord:3,hFig:3,hErr:3,hNct:3,hChrom:4,hMod:2,analysis:2}};
 function makePaper(g,onlySec,count){let plan=Object.entries(PLAN[g]);if(onlySec){plan=plan.filter(([gen])=>GEN_SEC[gen]===onlySec);const tot=plan.reduce((a,p)=>a+p[1],0);plan=plan.map(([gen,c])=>[gen,Math.max(1,Math.round(c/tot*(count||10)))])}
   const qs=[],seen=new Set();plan.forEach(([gen,c])=>{for(let i=0,tries=0;i<c&&tries<40;tries++){try{const q=GEN[gen](g);if(seen.has(q.q))continue;seen.add(q.q);q.sec=GEN_SEC[gen];qs.push(q);i++}catch(e){console.warn(gen,e)}}});return qs}
+const band=s=>s>=90?['Distinction','#ffd23f']:s>=80?['Merit','#c084fc']:s>=66?['Pass','#3ee69a']:['Not yet','#ff5577'];
+
+/* ---------- 5. views ---------- */
+VIEWS.exams=(el,a,b,c)=>{
+  if(a==='g'&&GRADE_INFO[b])return gradePage(el,+b);
+  if(a==='paper'&&GRADE_INFO[b])return paperRunner(el,+b,{instant:c==='practice'});
+  if(a==='section'&&GRADE_INFO[b])return paperRunner(el,+b,{instant:true,sec:decodeURIComponent(c)});
+  if(a==='compose')return melodyWorkshop(el);
+  if(a==='harmony')return harmonyWorkshop(el,b||'parts');
+  setCrumbs([['Exams']]);store.exams=store.exams||{};
+  el.innerHTML=`<div class="page-head"><div><div class="eyebrow">Exam prep · Grades 1–8</div><h1>Theory <span class="grad-text">exams</span></h1>
+    <p class="sub">Unlimited practice papers in the style of the graded theory exams (ABRSM-style marking: <b>66 pass · 80 merit · 90 distinction</b>), plus composition and four-part harmony workshops that check your work.</p></div></div>
+  <div class="games grades">${rng(1,8).map(g=>{const G=GRADE_INFO[g],r=store.exams[g],bd=r?band(r.best):null;return`<a class="game-card grade-card" href="#/exams/g/${g}" style="--c:${G.c}">${r?`<span class="gstat" style="color:${bd[1]}">${r.best}% · ${bd[0]}</span>`:''}<span class="gnum">${g}</span><b>Grade ${g}</b><small>${G.t}</small></a>`}).join('')}</div>
