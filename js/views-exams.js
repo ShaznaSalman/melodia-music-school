@@ -318,3 +318,9 @@ const GEN={
 };
 const GEN_SEC={ts:'Rhythm',rest:'Rhythm',pitch:'Pitch',keysig:'Keys & scales',scale:'Keys & scales',missing:'Keys & scales',degree:'Keys & scales',interval:'Intervals',chord:'Chords',cadence:'Chords',term:'Terms & signs',context:'Music in context',transpose:'Transposition',ornament:'Ornaments & instruments',instrument:'Ornaments & instruments',
   hChord:'Harmony',hFig:'Figured bass',hErr:'Part-writing',hNct:'Melodic decoration',hChrom:'Chromatic harmony',hMod:'Keys & modulation',analysis:'Analysis'};
+const PLAN={1:{ts:3,rest:2,pitch:5,keysig:3,scale:2,degree:2,interval:3,term:3,context:2},2:{ts:3,rest:2,pitch:4,keysig:3,scale:2,missing:1,interval:3,chord:2,term:3,context:2},
+  3:{ts:3,rest:1,pitch:4,keysig:3,scale:2,missing:1,degree:1,interval:3,chord:2,term:3,context:2},4:{ts:2,rest:1,pitch:4,keysig:2,scale:2,missing:1,interval:3,chord:2,transpose:1,ornament:1,instrument:1,term:3,context:2},
+  5:{ts:2,pitch:3,keysig:2,scale:2,interval:3,chord:3,cadence:2,transpose:2,ornament:1,instrument:1,term:2,context:2},6:{hChord:4,hFig:3,hErr:3,cadence:2,hNct:3,hChrom:1,hMod:2,analysis:2},
+  7:{hChord:3,hFig:3,hErr:3,cadence:1,hNct:3,hChrom:3,hMod:2,analysis:2},8:{hChord:3,hFig:3,hErr:3,hNct:3,hChrom:4,hMod:2,analysis:2}};
+function makePaper(g,onlySec,count){let plan=Object.entries(PLAN[g]);if(onlySec){plan=plan.filter(([gen])=>GEN_SEC[gen]===onlySec);const tot=plan.reduce((a,p)=>a+p[1],0);plan=plan.map(([gen,c])=>[gen,Math.max(1,Math.round(c/tot*(count||10)))])}
+  const qs=[],seen=new Set();plan.forEach(([gen,c])=>{for(let i=0,tries=0;i<c&&tries<40;tries++){try{const q=GEN[gen](g);if(seen.has(q.q))continue;seen.add(q.q);q.sec=GEN_SEC[gen];qs.push(q);i++}catch(e){console.warn(gen,e)}}});return qs}
