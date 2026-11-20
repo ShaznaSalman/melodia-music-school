@@ -337,3 +337,10 @@ VIEWS.exams=(el,a,b,c)=>{
   el.innerHTML=`<div class="page-head"><div><div class="eyebrow">Exam prep · Grades 1–8</div><h1>Theory <span class="grad-text">exams</span></h1>
     <p class="sub">Unlimited practice papers in the style of the graded theory exams (ABRSM-style marking: <b>66 pass · 80 merit · 90 distinction</b>), plus composition and four-part harmony workshops that check your work.</p></div></div>
   <div class="games grades">${rng(1,8).map(g=>{const G=GRADE_INFO[g],r=store.exams[g],bd=r?band(r.best):null;return`<a class="game-card grade-card" href="#/exams/g/${g}" style="--c:${G.c}">${r?`<span class="gstat" style="color:${bd[1]}">${r.best}% · ${bd[0]}</span>`:''}<span class="gnum">${g}</span><b>Grade ${g}</b><small>${G.t}</small></a>`}).join('')}</div>
+  <h2 class="section-title">✍️ Composition & harmony workshops</h2>
+  <div class="games">
+    <a class="game-card feature" href="#/exams/harmony" style="--c:#c084fc"><span class="gi">🎼</span><b>Harmony Workshop</b><small>Write SATB parts on a real grand stave: complete the inner parts, realise a figured bass, or choose chords for a melody. Every consecutive 5th, bad doubling and unresolved note is caught.</small><span class="tag">Grades 6–8</span></a>
+    <a class="game-card" href="#/exams/compose" style="--c:#ff7a45"><span class="gi">✍️</span><b>Melody Workshop</b><small>Compose an 8-bar melody for an instrument from a given opening, then get an examiner-style checklist.</small><span class="tag">Grades 5–6</span></a>
+  </div>
+  <h2 class="section-title">🎓 Exam Track lessons</h2>
+  <div class="grid sm">${LESSONS.filter(l=>l.level==='pro').map(l=>`<a class="tile" href="#/learn/${l.id}">${store.lessons[l.id]?'<span class="done">✓</span>':''}<span class="ic">${l.icon}</span><b>${l.title}</b><small>${l.sum}</small></a>`).join('')}</div>
