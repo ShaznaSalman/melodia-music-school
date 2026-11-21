@@ -344,3 +344,10 @@ VIEWS.exams=(el,a,b,c)=>{
   </div>
   <h2 class="section-title">🎓 Exam Track lessons</h2>
   <div class="grid sm">${LESSONS.filter(l=>l.level==='pro').map(l=>`<a class="tile" href="#/learn/${l.id}">${store.lessons[l.id]?'<span class="done">✓</span>':''}<span class="ic">${l.icon}</span><b>${l.title}</b><small>${l.sum}</small></a>`).join('')}</div>
+  <div class="card" style="margin-top:26px"><h3>📄 Official papers</h3><p class="hint">These practice papers are original material written in the style of the syllabus — Melodia is not affiliated with ABRSM. For real past papers and the official syllabus, see <a href="https://www.abrsm.org/" target="_blank" rel="noopener">abrsm.org</a> (past papers are sold as books and downloads), and practise with your teacher.</p></div>`;
+};
+function gradePage(el,g){const G=GRADE_INFO[g],r=(store.exams||{})[g],secs=[...new Set(Object.keys(PLAN[g]).map(x=>GEN_SEC[x]))],terms=TERMS.filter(t=>t[2]===g);
+  setCrumbs([['Grade '+g]]);
+  el.innerHTML=`${backBar('exams','Exams')}<div class="inst-hero" style="--c:${G.c}"><div class="big-orb" style="font:800 3.6rem var(--display)">${g}</div><div class="info"><div class="eyebrow" style="color:${G.c}">Grade ${g} theory</div><h1>${G.t}</h1>
+      <ul class="lbody" style="margin:8px 0 0 20px">${G.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+      <div class="row c" style="margin-top:16px"><a class="btn primary big" href="#/exams/paper/${g}">📝 Full practice paper</a><a class="btn big" href="#/exams/paper/${g}/practice">💡 Paper with instant feedback</a></div></div>
