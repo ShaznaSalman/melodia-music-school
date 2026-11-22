@@ -355,3 +355,11 @@ function gradePage(el,g){const G=GRADE_INFO[g],r=(store.exams||{})[g],secs=[...n
   <h2 class="section-title">🎯 Practise one section</h2><div class="chips">${secs.map(s=>`<a class="btn" href="#/exams/section/${g}/${encodeURIComponent(s)}">${s}</a>`).join('')}${g>=5?`<a class="btn" href="#/exams/compose">✍️ Composition</a>`:''}${g>=6?`<a class="btn" href="#/exams/harmony">🎼 Harmony workshop</a>`:''}</div>
   <div class="row" style="margin-top:22px"><div class="card grow"><h3>📚 Lessons for this grade</h3><div class="ytlist">${G.lessons.map(id=>LESSONS.find(l=>l.id===id)).filter(Boolean).map(l=>`<a class="quest" href="#/learn/${l.id}"><span class="qi">${l.icon}</span><span><b>${l.title}</b><small>${store.lessons[l.id]?'✓ completed':l.sum}</small></span><span class="go">›</span></a>`).join('')}</div></div>
     <div class="card grow"><h3>📺 Video help</h3>${ytList([[`Grade ${g} music theory — full course`,`grade ${g} music theory abrsm`],[`Grade ${g} theory exam tips`,`grade ${g} music theory exam tips`],[`Grade ${g} theory past paper walkthrough`,`grade ${g} music theory past paper walkthrough`]])}
+      ${r?.hist?.length?`<h3 style="margin-top:18px">Recent attempts</h3><table class="simple">${r.hist.slice(-5).reverse().map(h=>`<tr><td class="hint">${h.d}</td><td><b>${h.s}%</b></td><td style="color:${band(h.s)[1]}">${band(h.s)[0]}</td></tr>`).join('')}</table>`:''}</div></div>
+  ${terms.length?`<h2 class="section-title">📖 Terms & signs new at Grade ${g}</h2><div class="card"><table class="simple">${terms.map(t=>`<tr><td style="width:40%"><b>${t[0]}</b></td><td>${t[1]}</td></tr>`).join('')}</table><p class="hint" style="margin-top:10px">Papers also test terms from earlier grades.</p></div>`:''}`;
+}
+function paperRunner(el,g,opt){
+  const qs=makePaper(g,opt.sec,opt.sec?10:0),S={i:0,ans:Array(qs.length).fill(null),start:Date.now(),done:false};
+  setCrumbs([[opt.sec?opt.sec:'Grade '+g+' paper']]);
+  el.innerHTML=`<div class="stepper" style="max-width:940px"><div class="st-top"><a class="iconbtn" href="#/exams/g/${g}" title="Leave the paper">✕</a>
+      <div><div class="eyebrow">Grade ${g} · ${opt.sec?esc(opt.sec)+' practice':opt.instant?'Practice paper (instant feedback)':'Practice paper'}</div></div><span class="st-count" id="xTime" style="margin-left:auto">0:00</span></div>
