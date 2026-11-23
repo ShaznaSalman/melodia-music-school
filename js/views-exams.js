@@ -363,3 +363,10 @@ function paperRunner(el,g,opt){
   setCrumbs([[opt.sec?opt.sec:'Grade '+g+' paper']]);
   el.innerHTML=`<div class="stepper" style="max-width:940px"><div class="st-top"><a class="iconbtn" href="#/exams/g/${g}" title="Leave the paper">✕</a>
       <div><div class="eyebrow">Grade ${g} · ${opt.sec?esc(opt.sec)+' practice':opt.instant?'Practice paper (instant feedback)':'Practice paper'}</div></div><span class="st-count" id="xTime" style="margin-left:auto">0:00</span></div>
+    <div class="qnav" id="xNav"></div><div id="xBody"></div>
+    <div class="st-nav" id="xFoot"><button class="btn" id="xPrev">← Back</button><span class="hint" id="xHint"></span><button class="btn primary" id="xNext">Next →</button></div></div>`;
+  const tmr=setInterval(()=>{const s=Math.floor((Date.now()-S.start)/1000);$('#xTime')&&($('#xTime').textContent=`⏱ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`)},1000);onLeave(()=>clearInterval(tmr));
+  const nav=()=>{$('#xNav').innerHTML=qs.map((q,i)=>`<button class="qn${i===S.i?' cur':''}${S.ans[i]!=null?(opt.instant||S.done?(S.ans[i]===q.a?' ok':' bad'):' done'):''}" data-i="${i}" title="${esc(q.sec)}">${i+1}</button>`).join('');$$('#xNav .qn').forEach(b=>b.onclick=()=>{S.i=+b.dataset.i;render()})};
+  const render=()=>{if(S.i>=qs.length)return result();nav();const q=qs[S.i],a=S.ans[S.i],reveal=opt.instant&&a!=null;
+    $('#xBody').innerHTML=`<div class="st-card qcard xcard"><div class="eyebrow">${esc(q.sec)} · Question ${S.i+1} of ${qs.length}</div><div class="xq">${q.q}</div>
+      ${q.play?`<button class="btn sm" id="xPlay" style="margin:6px 0 12px">🔊 Listen</button>`:''}
