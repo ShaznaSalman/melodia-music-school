@@ -370,3 +370,10 @@ function paperRunner(el,g,opt){
   const render=()=>{if(S.i>=qs.length)return result();nav();const q=qs[S.i],a=S.ans[S.i],reveal=opt.instant&&a!=null;
     $('#xBody').innerHTML=`<div class="st-card qcard xcard"><div class="eyebrow">${esc(q.sec)} · Question ${S.i+1} of ${qs.length}</div><div class="xq">${q.q}</div>
       ${q.play?`<button class="btn sm" id="xPlay" style="margin:6px 0 12px">🔊 Listen</button>`:''}
+      <div class="answers${q.svgOpts?' svgopts':''}">${q.opts.map((o,j)=>`<button class="ans${reveal?(j===q.a?' right':j===a?' wrong':''):a===j?' chosen':''}" data-j="${j}" ${reveal?'disabled':''}><span class="k">${j+1}</span><span class="ot">${o}</span></button>`).join('')}</div>
+      <div>${reveal?`<div class="explain">${a===q.a?'✅ <b>Correct!</b> ':'❌ <b>Not quite.</b> '}${q.ex||''}</div>`:''}</div></div>`;
+    $('#xPlay')&&($('#xPlay').onclick=()=>q.play());$$('.ans',$('#xBody')).forEach(b=>b.onclick=()=>choose(+b.dataset.j));
+    $('#xPrev').disabled=S.i===0;$('#xNext').textContent=S.i===qs.length-1?'Finish paper 🏁':'Next →';
+    $('#xHint').innerHTML=`Answered ${S.ans.filter(x=>x!=null).length}/${qs.length} · keys <kbd>1</kbd>–<kbd>4</kbd>, <kbd>←</kbd> <kbd>→</kbd>`};
+  const choose=j=>{if(opt.instant&&S.ans[S.i]!=null)return;S.ans[S.i]=j;if(opt.instant){const ok=j===qs[S.i].a;ok?[72,76,79].forEach((m,n)=>playNote(m,.3,n*.07,{inst:'piano',hl:false,vol:.16})):playNote(50,.4,0,{inst:'piano',hl:false,vol:.18});render();if(ok)fx.burstEl($(`.ans[data-j="${j}"]`),'#3ee69a',18)}else{render();const at=S.i;if(S.i<qs.length-1)later(()=>{if(S.i===at&&!S.done){S.i++;render()}},260)}};
+  const next=()=>{if(S.i===qs.length-1){const left=S.ans.filter(x=>x==null).length;if(left&&!confirm(`${left} question${left>1?'s are':' is'} unanswered. Finish anyway?`))return;S.i=qs.length;render()}else{S.i++;render()}};
