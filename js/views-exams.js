@@ -377,3 +377,10 @@ function paperRunner(el,g,opt){
     $('#xHint').innerHTML=`Answered ${S.ans.filter(x=>x!=null).length}/${qs.length} · keys <kbd>1</kbd>–<kbd>4</kbd>, <kbd>←</kbd> <kbd>→</kbd>`};
   const choose=j=>{if(opt.instant&&S.ans[S.i]!=null)return;S.ans[S.i]=j;if(opt.instant){const ok=j===qs[S.i].a;ok?[72,76,79].forEach((m,n)=>playNote(m,.3,n*.07,{inst:'piano',hl:false,vol:.16})):playNote(50,.4,0,{inst:'piano',hl:false,vol:.18});render();if(ok)fx.burstEl($(`.ans[data-j="${j}"]`),'#3ee69a',18)}else{render();const at=S.i;if(S.i<qs.length-1)later(()=>{if(S.i===at&&!S.done){S.i++;render()}},260)}};
   const next=()=>{if(S.i===qs.length-1){const left=S.ans.filter(x=>x==null).length;if(left&&!confirm(`${left} question${left>1?'s are':' is'} unanswered. Finish anyway?`))return;S.i=qs.length;render()}else{S.i++;render()}};
+  $('#xNext').onclick=next;$('#xPrev').onclick=()=>{if(S.i>0){S.i--;render()}};
+  keyOverride=ch=>{if(S.done)return false;if(ch==='arrowright'){next();return true}if(ch==='arrowleft'){$('#xPrev').click();return true}if(/^[1-4]$/.test(ch)&&+ch<=qs[S.i]?.opts.length){choose(+ch-1);return true}return false};
+  spaceHandler=()=>qs[S.i]?.play?.();
+  const result=()=>{S.done=true;clearInterval(tmr);$('#xFoot').style.display='none';$('#xNav').style.display='none';
+    const right=qs.filter((q,i)=>S.ans[i]===q.a).length,score=Math.round(right/qs.length*100),[bn,bc]=band(score),mins=Math.round((Date.now()-S.start)/60000);
+    const secs=[...new Set(qs.map(q=>q.sec))].map(s=>{const L=qs.map((q,i)=>[q,i]).filter(([q])=>q.sec===s);return[s,L.filter(([q,i])=>S.ans[i]===q.a).length,L.length]});
+    if(!opt.sec){store.exams=store.exams||{};const r=store.exams[g]=store.exams[g]||{best:0,n:0,hist:[]};const first=score>r.best;r.best=Math.max(r.best,score);r.n++;r.hist=[...(r.hist||[]),{d:today(),s:score}].slice(-20);persist();
