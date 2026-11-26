@@ -391,3 +391,11 @@ function paperRunner(el,g,opt){
       <div class="secbars">${secs.map(([s,a,t])=>`<div class="pathbar"><span style="width:180px;text-align:left">${esc(s)}</span><div class="progress"><i style="width:${a/t*100}%"></i></div>${a}/${t}</div>`).join('')}</div>
       <div class="row c" style="justify-content:center;margin-top:20px"><button class="btn primary big" id="xAgain">↻ New ${opt.sec?'set':'paper'}</button><a class="btn big" href="#/exams/g/${g}">Grade ${g} page</a></div></div>
     <h2 class="section-title">🔎 Review your answers</h2><div class="review">${qs.map((q,i)=>{const ok=S.ans[i]===q.a;return`<details class="rv ${ok?'ok':'bad'}" ${ok?'':'open'}><summary><span class="rvn">${i+1}</span>${ok?'✅':'❌'} <span class="hint">${esc(q.sec)}</span></summary>
+      <div class="xq">${q.q}</div><p><b>Your answer:</b> <span class="${q.svgOpts?'svgin':''}">${S.ans[i]!=null?q.opts[S.ans[i]]:'— (no answer)'}</span></p>${ok?'':`<p><b>Correct answer:</b> <span class="${q.svgOpts?'svgin':''}">${q.opts[q.a]}</span></p>`}${q.ex?`<div class="explain">💡 ${q.ex}</div>`:''}</details>`}).join('')}</div>`;
+    $('#xAgain').onclick=()=>route();window.scrollTo({top:0,behavior:'smooth'})};
+  if(!qs.length){el.innerHTML='<p>Could not build a paper.</p>';return}render();
+}
+
+/* ----- Melody Workshop ----- */
+const COMP_INST=[{n:'Violin',snd:'violin',clef:'treble',lo:55,hi:88},{n:'Flute',snd:'flute',clef:'treble',lo:60,hi:91},{n:'Oboe',snd:'flute',clef:'treble',lo:58,hi:89},{n:'Cello',snd:'violin',clef:'bass',lo:36,hi:69},{n:'Recorder',snd:'flute',clef:'treble',lo:60,hi:86}];
+const MOTIFS={'4/4':[[[0,2],[2,2],[4,3],[2,1]],[[4,2],[2,1],[3,1],[4,4]],[[0,3],[1,1],[2,2],[4,2]]],'3/4':[[[0,2],[2,2],[4,2]],[[4,3],[2,1],[0,2]],[[2,2],[3,1],[2,1],[1,2]]],'2/4':[[[0,1],[2,1],[4,2]],[[4,3],[2,1]],[[0,2],[4,2]]],'6/8':[[[0,2],[2,1],[4,3]],[[4,3],[2,3]],[[0,1],[1,1],[2,1],[4,3]]]};
