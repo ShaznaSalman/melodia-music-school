@@ -384,3 +384,10 @@ function paperRunner(el,g,opt){
     const right=qs.filter((q,i)=>S.ans[i]===q.a).length,score=Math.round(right/qs.length*100),[bn,bc]=band(score),mins=Math.round((Date.now()-S.start)/60000);
     const secs=[...new Set(qs.map(q=>q.sec))].map(s=>{const L=qs.map((q,i)=>[q,i]).filter(([q])=>q.sec===s);return[s,L.filter(([q,i])=>S.ans[i]===q.a).length,L.length]});
     if(!opt.sec){store.exams=store.exams||{};const r=store.exams[g]=store.exams[g]||{best:0,n:0,hist:[]};const first=score>r.best;r.best=Math.max(r.best,score);r.n++;r.hist=[...(r.hist||[]),{d:today(),s:score}].slice(-20);persist();
+      addXP(Math.round(score/5)+(score>=66?15:0)+(score>=90?20:0),score>=66?`Grade ${g}: ${bn}!`:'Paper complete');if(score>=66)later(()=>fx.confetti(score>=90?220:120),300)}else addXP(right,'Section practice');
+    $('#xBody').innerHTML=`<div class="st-card result"><div class="eyebrow">Grade ${g} · ${opt.sec?esc(opt.sec):'practice paper'} · ${mins} min</div>
+      <div class="big-ring">${ring(score/100,170,14,bc)}<b>${score}%</b></div><h1 style="color:${bc}">${bn}</h1>
+      <p class="muted">${right} of ${qs.length} correct · Pass 66 · Merit 80 · Distinction 90</p>
+      <div class="secbars">${secs.map(([s,a,t])=>`<div class="pathbar"><span style="width:180px;text-align:left">${esc(s)}</span><div class="progress"><i style="width:${a/t*100}%"></i></div>${a}/${t}</div>`).join('')}</div>
+      <div class="row c" style="justify-content:center;margin-top:20px"><button class="btn primary big" id="xAgain">↻ New ${opt.sec?'set':'paper'}</button><a class="btn big" href="#/exams/g/${g}">Grade ${g} page</a></div></div>
+    <h2 class="section-title">🔎 Review your answers</h2><div class="review">${qs.map((q,i)=>{const ok=S.ans[i]===q.a;return`<details class="rv ${ok?'ok':'bad'}" ${ok?'':'open'}><summary><span class="rvn">${i+1}</span>${ok?'✅':'❌'} <span class="hint">${esc(q.sec)}</span></summary>
