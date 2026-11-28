@@ -399,3 +399,14 @@ function paperRunner(el,g,opt){
 /* ----- Melody Workshop ----- */
 const COMP_INST=[{n:'Violin',snd:'violin',clef:'treble',lo:55,hi:88},{n:'Flute',snd:'flute',clef:'treble',lo:60,hi:91},{n:'Oboe',snd:'flute',clef:'treble',lo:58,hi:89},{n:'Cello',snd:'violin',clef:'bass',lo:36,hi:69},{n:'Recorder',snd:'flute',clef:'treble',lo:60,hi:86}];
 const MOTIFS={'4/4':[[[0,2],[2,2],[4,3],[2,1]],[[4,2],[2,1],[3,1],[4,4]],[[0,3],[1,1],[2,2],[4,2]]],'3/4':[[[0,2],[2,2],[4,2]],[[4,3],[2,1],[0,2]],[[2,2],[3,1],[2,1],[1,2]]],'2/4':[[[0,1],[2,1],[4,2]],[[4,3],[2,1]],[[0,2],[4,2]]],'6/8':[[[0,2],[2,1],[4,3]],[[4,3],[2,3]],[[0,1],[1,1],[2,1],[4,3]]]};
+const LEN_TOK={1:'e',2:'q',3:'q.',4:'h',6:'h.',8:'w'};
+function melodyWorkshop(el){
+  setCrumbs([['Melody Workshop']]);let W;const TEMPI=[['','Tempo…'],['66','Adagio'],['80','Andante'],['104','Moderato'],['132','Allegro']],DYN=['','pp','p','mp','mf','f'];
+  const newTask=()=>{const inst=pick(COMP_INST),k=pickKey(6,true),ts=pick(Object.keys(MOTIFS)),slots={'2/4':4,'3/4':6,'4/4':8,'6/8':6}[ts];let o=1;while(nMidi(degNote(k,0,o))<inst.lo+3)o++;
+    const rows=rng(-3,11).filter(d=>{const m=nMidi(degNote(k,d,o));return m>=inst.lo&&m<=inst.hi}).reverse();let s=0;
+    const bars=Array.from({length:8},()=>[]);pick(MOTIFS[ts]).forEach(([deg,len])=>{bars[0].push({s,len,deg,lock:true});s+=len});
+    W={inst,k,ts,slots,o,rows,bars,tool:2,rest:false,tempo:'',dyn:''}};
+  const midiOf=d=>nMidi(degNote(W.k,d,W.o));
+  const render=()=>{const lens=[1,2,3,4,6,8].filter(l=>l<=W.slots&&(W.ts!=='6/8'||[1,2,3,6].includes(l)));
+    el.innerHTML=`${backBar('exams','Exams')}<div class="page-head"><div><div class="eyebrow">Melody Workshop · Grades 5–6</div><h1>Compose for <span class="grad-text">${W.inst.n}</span></h1>
+      <p class="sub">Continue the opening (bar 1) to make an <b>8-bar melody</b> in <b>${keyName(W.k)}</b>, <b>${W.ts}</b> time. Pick a note length, then click the grid. Click a note to delete it. Add a tempo and dynamic, then press <b>Check</b>.</p></div></div>
