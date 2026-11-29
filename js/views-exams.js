@@ -421,3 +421,11 @@ function melodyWorkshop(el){
       <div class="mw-score">${[0,4].map(st=>scoreSVG({clef:W.inst.clef,ks:W.k.acc,time:st===0?W.ts:null,beat:beatFor(W.ts),items:toItems(st,st+4),w:900})).join('')}</div></div>
     <div class="card" id="mwRes"><h3>Examiner checklist</h3><p class="hint">Press <b>Check</b> when you’ve written all 8 bars.</p></div>`;
     $$('[data-len]',el).forEach(b=>b.onclick=()=>{W.tool=+b.dataset.len;W.rest=false;render()});$('[data-rest]',el).onclick=()=>{W.rest=!W.rest;render()};
+    $('#mwT').onchange=e=>W.tempo=e.target.value;$('#mwD').onchange=e=>W.dyn=e.target.value;
+    $$('.mc',el).forEach(c=>c.onclick=()=>place(+c.dataset.b,+c.dataset.s,W.rows[+c.dataset.r]));
+    $$('.mev',el).forEach(m=>m.onclick=()=>{const bar=W.bars[+m.dataset.b],e=bar[+m.dataset.e];if(e.lock)return toast('The opening is given — keep it','🔒');bar.splice(+m.dataset.e,1);render()});
+    $('#mwPlay').onclick=play;$('#mwCheck').onclick=check;$('#mwClear').onclick=()=>{W.bars.forEach((b,i)=>{if(i)b.length=0});render()};$('#mwNew').onclick=()=>{newTask();render()}};
+  const place=(bi,s,deg)=>{const len=W.rest?Math.min(W.tool,2*Math.ceil(W.tool/2)):W.tool;if(s+len>W.slots)return toast('Not enough room in this bar — choose a shorter note','📏');
+    const bar=W.bars[bi];if(bar.some(e=>e.lock&&e.s<s+len&&s<e.s+e.len))return toast('The opening is given — keep it','🔒');
+    for(let i=bar.length-1;i>=0;i--){const e=bar[i];if(e.s<s+len&&s<e.s+e.len)bar.splice(i,1)}bar.push(W.rest?{s,len,rest:true}:{s,len,deg});bar.sort((a,b)=>a.s-b.s);
+    if(!W.rest)playNote(midiOf(deg),.5,0,{inst:W.inst.snd,hl:false});render()};
