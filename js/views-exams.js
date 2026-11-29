@@ -414,3 +414,10 @@ function melodyWorkshop(el){
       <select id="mwT">${TEMPI.map(([v,n])=>`<option value="${v}" ${W.tempo===v?'selected':''}>${n}</option>`).join('')}</select><select id="mwD">${DYN.map(d=>`<option ${W.dyn===d?'selected':''} value="${d}">${d||'Dynamic…'}</option>`).join('')}</select>
       <button class="btn primary" id="mwPlay">▶ Play</button><button class="btn" id="mwCheck">✅ Check</button><button class="btn" id="mwClear">Clear</button><button class="btn" id="mwNew">🎲 New task</button></div>
       <div class="fbwrap" style="margin-top:14px"><div class="mw"><div class="mw-labels">${W.rows.map(d=>`<span style="color:${noteColor(midiOf(d))}">${nName(degNote(W.k,d,W.o))}${degNote(W.k,d,W.o).o}</span>`).join('')}</div>
+        ${W.bars.map((bar,bi)=>`<div class="mw-bar" data-b="${bi}" style="grid-template-columns:repeat(${W.slots},1fr);grid-template-rows:repeat(${W.rows.length},22px)">
+          ${W.rows.map((d,ri)=>rng(0,W.slots-1).map(s=>`<i class="mc${s%(W.ts==='6/8'?3:2)===0?' mb':''}${d%7===0?' mt':''}" data-b="${bi}" data-s="${s}" data-r="${ri}" style="grid-row:${ri+1};grid-column:${s+1}"></i>`).join('')).join('')}
+          ${bar.map((e,ei)=>{const ri=e.rest?Math.floor(W.rows.length/2):W.rows.indexOf(e.deg);return`<b class="mev${e.lock?' lock':''}${e.rest?' rest':''}" data-b="${bi}" data-e="${ei}" style="grid-row:${ri+1};grid-column:${e.s+1} / span ${e.len};--nc:${e.rest?'#6f6a92':noteColor(midiOf(e.deg))}">${e.rest?'rest':nName(degNote(W.k,e.deg,W.o))}</b>`}).join('')}
+          <span class="mw-num">${bi+1}</span></div>`).join('')}</div></div>
+      <div class="mw-score">${[0,4].map(st=>scoreSVG({clef:W.inst.clef,ks:W.k.acc,time:st===0?W.ts:null,beat:beatFor(W.ts),items:toItems(st,st+4),w:900})).join('')}</div></div>
+    <div class="card" id="mwRes"><h3>Examiner checklist</h3><p class="hint">Press <b>Check</b> when you’ve written all 8 bars.</p></div>`;
+    $$('[data-len]',el).forEach(b=>b.onclick=()=>{W.tool=+b.dataset.len;W.rest=false;render()});$('[data-rest]',el).onclick=()=>{W.rest=!W.rest;render()};
