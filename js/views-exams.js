@@ -429,3 +429,10 @@ function melodyWorkshop(el){
     const bar=W.bars[bi];if(bar.some(e=>e.lock&&e.s<s+len&&s<e.s+e.len))return toast('The opening is given — keep it','🔒');
     for(let i=bar.length-1;i>=0;i--){const e=bar[i];if(e.s<s+len&&s<e.s+e.len)bar.splice(i,1)}bar.push(W.rest?{s,len,rest:true}:{s,len,deg});bar.sort((a,b)=>a.s-b.s);
     if(!W.rest)playNote(midiOf(deg),.5,0,{inst:W.inst.snd,hl:false});render()};
+  const toItems=(b0,b1)=>{const items=[];for(let bi=b0;bi<b1;bi++){let s=0;const bar=W.bars[bi];const fill=gap=>{while(gap>0){const l=[8,6,4,3,2,1].find(x=>x<=gap&&LEN_TOK[x]&&(W.ts!=='6/8'||[1,2,3,6].includes(x)));const t=tk(LEN_TOK[l]);items.push({...t,rest:true});gap-=l}};
+      bar.forEach(e=>{if(e.s>s)fill(e.s-s);const t=tk(LEN_TOK[e.len]);items.push(e.rest?{...t,rest:true}:{...t,n:degNote(W.k,e.deg,W.o)});s=e.s+e.len});if(s<W.slots)fill(W.slots-s);items.push(bi===7?{end:true}:{bar:true})}return items};
+  const flat=()=>W.bars.flatMap((b,bi)=>b.filter(e=>!e.rest).map(e=>({...e,bi,t:bi*W.slots+e.s})));
+  const play=()=>{stopSound();const q=30/(+W.tempo||96)*(W.ts==='6/8'?.7:1);flat().forEach(e=>{playNote(midiOf(e.deg),e.len*q*.95,e.t*q,{inst:W.inst.snd,hl:false,vol:.3});
+    later(()=>{const m=$(`.mev[data-b="${e.bi}"][data-e="${W.bars[e.bi].indexOf(W.bars[e.bi].find(x=>x.s===e.s))}"]`);m?.classList.add('lit');later(()=>m?.classList.remove('lit'),e.len*q*900)},e.t*q*1000)})};
+  const check=()=>{const F=flat(),C=[],beat=W.ts==='6/8'?3:2;const add=(ok,t,d)=>C.push([ok,t,d]);
+    const empty=W.bars.map((b,i)=>b.some(e=>!e.rest)?-1:i).filter(i=>i>=0);add(!empty.length,'Every bar has notes',empty.length?`Bar${empty.length>1?'s':''} ${empty.map(i=>i+1).join(', ')} ${empty.length>1?'are':'is'} empty.`:'All 8 bars are written.');
