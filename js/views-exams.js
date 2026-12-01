@@ -436,3 +436,9 @@ function melodyWorkshop(el){
     later(()=>{const m=$(`.mev[data-b="${e.bi}"][data-e="${W.bars[e.bi].indexOf(W.bars[e.bi].find(x=>x.s===e.s))}"]`);m?.classList.add('lit');later(()=>m?.classList.remove('lit'),e.len*q*900)},e.t*q*1000)})};
   const check=()=>{const F=flat(),C=[],beat=W.ts==='6/8'?3:2;const add=(ok,t,d)=>C.push([ok,t,d]);
     const empty=W.bars.map((b,i)=>b.some(e=>!e.rest)?-1:i).filter(i=>i>=0);add(!empty.length,'Every bar has notes',empty.length?`Bar${empty.length>1?'s':''} ${empty.map(i=>i+1).join(', ')} ${empty.length>1?'are':'is'} empty.`:'All 8 bars are written.');
+    if(F.length<6){add(false,'Write more of the melody','You need at least a few notes in each bar before the checklist means much.');return showRes(C)}
+    const L=F[F.length-1],P=F[F.length-2],lastBar=W.bars[7].filter(e=>!e.rest);
+    add(L.bi===7&&((L.deg%7)+7)%7===0&&L.len>=beat&&L.s%beat===0,'Ends on the tonic, on a strong beat, with a long note',`Finish on ${nName(W.k.t)} in bar 8, on a beat, at least a ${beat===3?'dotted crotchet':'crotchet'} long.`);
+    const pd=((P.deg%7)+7)%7;add([1,6,4].includes(pd),'Strong approach to the final note','The second-to-last note is best the 2nd, 7th or 5th degree — it makes a perfect-cadence feel.');
+    const b4=W.bars[3].filter(e=>!e.rest).pop();add(b4&&[1,4,6].includes(((b4.deg%7)+7)%7),'Bar 4 ends with an open “question” (2nd, 5th or 7th)','Make the half-way point sound unfinished — an imperfect-cadence feel.');
+    const iv=F.slice(1).map((e,i)=>e.deg-F[i].deg),steps=iv.filter(d=>Math.abs(d)<=1).length/iv.length;add(steps>=.5,'Mostly stepwise movement',`${Math.round(steps*100)}% of moves are steps or repeats (aim for at least half).`);
