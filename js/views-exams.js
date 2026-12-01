@@ -447,3 +447,9 @@ function melodyWorkshop(el){
     const ms=F.map(e=>midiOf(e.deg)),mx=Math.max(...ms),mxI=F.filter(e=>midiOf(e.deg)===mx);add(mxI.length<=2&&mxI[0].bi>=3,'One clear climax in the second half',`The highest note (${nName(degNote(W.k,mxI[0].deg,W.o))}) ${mxI.length>2?'appears too often':mxI[0].bi<3?'comes too early':'is well placed'}.`);
     add(Math.max(...ms)-Math.min(...ms)<=19&&ms.every(m=>m>=W.inst.lo&&m<=W.inst.hi),`Suits the ${W.inst.n}’s range`,`Range used: ${Math.max(...ms)-Math.min(...ms)} semitones.`);
     const lnBad=F.filter((e,i)=>((e.deg%7)+7)%7===6&&F[i+1]&&!(F[i+1].deg-e.deg===1||F[i+1].deg-e.deg===-1)).length;add(!lnBad,'The leading note resolves',lnBad?'The 7th degree should usually rise to the tonic (or fall by step in a scale).':'Leading notes move correctly.');
+    const a2=F.filter((e,i)=>i&&Math.abs(e.deg-F[i-1].deg)===1&&Math.abs(midiOf(e.deg)-midiOf(F[i-1].deg))===3).length;add(!a2,'No augmented 2nds',a2?'In minor keys, avoid moving directly between the 6th and raised 7th.':'No augmented 2nds.');
+    const r1=W.bars[0].map(e=>e.len).join(),reuse=W.bars.slice(1).some(b=>b.filter(e=>!e.rest).length>1&&b.map(e=>e.len).join()===r1);add(reuse,'The opening rhythm (motif) returns later','Re-use bar 1’s rhythm at least once — it gives the melody unity.');
+    const kinds=new Set(F.map(e=>e.len)).size;add(kinds>=3,'Rhythmic variety',`${kinds} different note lengths used.`);
+    add(!!W.tempo&&!!W.dyn,'Performance directions (tempo & dynamic)','Examiners expect a tempo, dynamics and phrasing.');
+    showRes(C)};
+  const showRes=C=>{const ok=C.filter(c=>c[0]).length,p=ok/C.length,lab=p>=.9?['Distinction standard','#ffd23f']:p>=.75?['Merit standard','#c084fc']:p>=.6?['Pass standard','#3ee69a']:['Keep working','#ff5577'];
