@@ -453,3 +453,16 @@ function melodyWorkshop(el){
     add(!!W.tempo&&!!W.dyn,'Performance directions (tempo & dynamic)','Examiners expect a tempo, dynamics and phrasing.');
     showRes(C)};
   const showRes=C=>{const ok=C.filter(c=>c[0]).length,p=ok/C.length,lab=p>=.9?['Distinction standard','#ffd23f']:p>=.75?['Merit standard','#c084fc']:p>=.6?['Pass standard','#3ee69a']:['Keep working','#ff5577'];
+    $('#mwRes').innerHTML=`<div class="row c" style="justify-content:space-between"><h3 style="margin:0">Examiner checklist</h3><span class="pill" style="color:${lab[1]}">${ok}/${C.length} · ${lab[0]}</span></div>
+      <div class="checks">${C.map(([o,t,d])=>`<div class="chk ${o?'ok':'no'}"><span>${o?'✓':'✕'}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>`;
+    if(p>=.9){fx.confetti(120);addXP(20,'Great composition!')}$('#mwRes').scrollIntoView({behavior:'smooth',block:'start'})};
+  newTask();render();
+}
+
+/* ----- Harmony Workshop ----- */
+function harmonyWorkshop(el,mode){
+  if(!['parts','figured','harmonise'].includes(mode))mode='parts';setCrumbs([['Harmony Workshop']]);let H;
+  const OPTS={maj:['I','Ib','Ic','ii','iib','iii','IV','IVb','V','Vb','V7','vi','viib'],min:['i','ib','ic','iib','III','iv','ivb','V','Vb','V7','VI','viib']};
+  const fresh=()=>{let k,chs,model;do{k=pickKey(6,true);chs=progOf(pick(PROGS[k.minor?'min':'maj']));model=voiceProg(k,chs)}while(!model);
+    const given=mode==='parts'?{S:1,B:1}:mode==='figured'?{B:1}:{S:1};
+    H={k,chs,model,given,cols:model.map(m=>({S:given.S?m.S:null,A:null,T:null,B:given.B?m.B:null})),sel:{c:0,v:mode==='figured'?'S':'A'},issues:null,pick:Array(chs.length).fill('')}};
