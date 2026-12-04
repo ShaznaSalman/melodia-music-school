@@ -466,3 +466,8 @@ function harmonyWorkshop(el,mode){
   const fresh=()=>{let k,chs,model;do{k=pickKey(6,true);chs=progOf(pick(PROGS[k.minor?'min':'maj']));model=voiceProg(k,chs)}while(!model);
     const given=mode==='parts'?{S:1,B:1}:mode==='figured'?{B:1}:{S:1};
     H={k,chs,model,given,cols:model.map(m=>({S:given.S?m.S:null,A:null,T:null,B:given.B?m.B:null})),sel:{c:0,v:mode==='figured'?'S':'A'},issues:null,pick:Array(chs.length).fill('')}};
+  const render=()=>{const M={parts:['Complete the alto & tenor','The soprano and bass are given. Add the alto and tenor so every chord is complete and the parts move smoothly.'],figured:['Realise the figured bass','Only the bass and figures are given. Add soprano, alto and tenor.'],harmonise:['Harmonise the melody','Choose a chord for each melody note — Melodia writes the other parts so you can hear and check your choices.']}[mode];
+    const errBy={};(H.issues||[]).forEach(x=>{if(x.sev==='err'||x.sev==='warn')x.v.forEach(v=>{(errBy[x.c]=errBy[x.c]||{})[v]=1})});
+    const cols=H.cols.map((c,i)=>({...c,err:errBy[i],lab:mode==='parts'?rnLabel(H.k,H.chs[i]):mode==='harmonise'?H.pick[i]:'',fig:mode==='figured'?figOf(H.k,H.chs[i]):null}));
+    el.innerHTML=`${backBar('exams','Exams')}<div class="page-head"><div><div class="eyebrow">Harmony Workshop · Grades 6–8</div><h1>${M[0]}</h1><p class="sub">${M[1]} Key: <b>${keyName(H.k)}</b>.</p></div></div>
+    <div class="tabs">${[['parts','🎼 Alto & tenor'],['figured','🔢 Figured bass'],['harmonise','🎵 Harmonise a melody']].map(([m,l])=>`<a class="${m===mode?'on':''}" href="#/exams/harmony/${m}">${l}</a>`).join('')}</div>
