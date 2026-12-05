@@ -477,3 +477,9 @@ function harmonyWorkshop(el,mode){
       <div class="hw-stave fbwrap">${gsSVG({ks:H.k.acc,cols,sel:mode==='harmonise'?null:H.sel,given:H.given,hit:mode!=='harmonise',tall:mode==='figured'})}</div>
       ${mode==='harmonise'?`<div class="hw-picks" style="--n:${H.chs.length}">${H.chs.map((_,i)=>`<select data-i="${i}"><option value="">Chord ${i+1}…</option>${OPTS[H.k.minor?'min':'maj'].map(o=>{const l=rnLabel(H.k,parseRN(o));return`<option value="${o}" ${H.pick[i]===o?'selected':''}>${l}</option>`}).join('')}</select>`).join('')}</div>`
       :`<p class="hint" style="margin-top:8px">Click the stave to place the selected part in the highlighted chord · <kbd>↑</kbd><kbd>↓</kbd> move the note by step · <kbd>←</kbd><kbd>→</kbd> change chord · <kbd>1</kbd>–<kbd>4</kbd> choose the part · <kbd>Delete</kbd> removes it.</p>`}</div>
+    <div class="card" id="hwRes">${resHTML()}</div>`;
+    $$('.hw-tools [data-v]',el).forEach(b=>b.onclick=()=>{H.sel.v=b.dataset.v;render()});
+    $$('[data-acc]',el).forEach(b=>b.onclick=()=>{const n=H.cols[H.sel.c][H.sel.v];if(!n||H.given[H.sel.v])return;n.a=+b.dataset.acc;H.issues=null;playNote(nMidi(n),.6,0,{hl:false});render()});
+    $('#hwPlay').onclick=()=>chordPlay(H.cols,1.1);$('#hwCheck')&&($('#hwCheck').onclick=check);$('#hwNew').onclick=()=>{fresh();render()};
+    $('#hwAns').onclick=()=>{if(mode==='harmonise'){H.pick=H.chs.map(c=>OPTS[H.k.minor?'min':'maj'].find(o=>rnLabel(H.k,parseRN(o))===rnLabel(H.k,c))||'');H.cols=H.model.map(m=>({...m}));H.issues=[]}else{H.cols=H.model.map(m=>({...m}));check(true)}render()};
+    const svg=$('.hw-stave svg',el);if(svg&&mode!=='harmonise'){svg.addEventListener('click',e=>{const hd=e.target.closest('.hd');if(hd){H.sel={c:+hd.dataset.c,v:hd.dataset.v};if(H.given[H.sel.v])H.sel.v=VO.find(v=>!H.given[v]);render();return}
