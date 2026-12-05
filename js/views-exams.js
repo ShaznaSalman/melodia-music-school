@@ -483,3 +483,11 @@ function harmonyWorkshop(el,mode){
     $('#hwPlay').onclick=()=>chordPlay(H.cols,1.1);$('#hwCheck')&&($('#hwCheck').onclick=check);$('#hwNew').onclick=()=>{fresh();render()};
     $('#hwAns').onclick=()=>{if(mode==='harmonise'){H.pick=H.chs.map(c=>OPTS[H.k.minor?'min':'maj'].find(o=>rnLabel(H.k,parseRN(o))===rnLabel(H.k,c))||'');H.cols=H.model.map(m=>({...m}));H.issues=[]}else{H.cols=H.model.map(m=>({...m}));check(true)}render()};
     const svg=$('.hw-stave svg',el);if(svg&&mode!=='harmonise'){svg.addEventListener('click',e=>{const hd=e.target.closest('.hd');if(hd){H.sel={c:+hd.dataset.c,v:hd.dataset.v};if(H.given[H.sel.v])H.sel.v=VO.find(v=>!H.given[v]);render();return}
+      const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse()),x0=+svg.dataset.x0,cw=+svg.dataset.cw,c=Math.floor((p.x-x0)/cw);if(c<0||c>=H.cols.length)return;
+      const v=H.sel.v,treb=v==='S'||v==='A',d=treb?30+Math.round((GS.TB-p.y)/5):18+Math.round((GS.BB-p.y)/5);H.sel.c=c;setNote(c,v,d)})}
+    if(mode==='harmonise')$$('.hw-picks select',el).forEach(s=>s.onchange=()=>{H.pick[+s.dataset.i]=s.value;harmonise();render()})};
+  const smart=(c,d)=>{const l=((d%7)+7)%7,t=chordTones(H.k,H.chs[c]).find(n=>n.l===l);return{l,o:Math.floor(d/7),a:t?t.a:sigAcc(H.k.acc,l)}};
+  const setNote=(c,v,d)=>{if(H.given[v])return toast(`The ${VN[v]} is given`,'🔒');const n=smart(c,d);H.cols[c][v]=n;H.issues=null;playNote(nMidi(n),.6,0,{hl:false,inst:'piano'});
+    if(H.sel.c<H.cols.length-1&&!H.cols[H.sel.c+1][v])H.sel.c++;render()};
+  const check=(silent)=>{H.issues=checkHarmony(H.k,H.chs,H.cols);if(silent===true)return;const e=H.issues.filter(x=>x.sev==='err').length;
+    if(!e&&!H.issues.some(x=>x.msg.includes('fill in'))){fx.confetti(H.issues.length?60:160);addXP(H.issues.length?8:15,H.issues.length?'Harmony correct!':'Flawless harmony!')}render()};
