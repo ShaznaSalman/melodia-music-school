@@ -491,3 +491,10 @@ function harmonyWorkshop(el,mode){
     if(H.sel.c<H.cols.length-1&&!H.cols[H.sel.c+1][v])H.sel.c++;render()};
   const check=(silent)=>{H.issues=checkHarmony(H.k,H.chs,H.cols);if(silent===true)return;const e=H.issues.filter(x=>x.sev==='err').length;
     if(!e&&!H.issues.some(x=>x.msg.includes('fill in'))){fx.confetti(H.issues.length?60:160);addXP(H.issues.length?8:15,H.issues.length?'Harmony correct!':'Flawless harmony!')}render()};
+  const harmonise=()=>{H.issues=[];const chs=H.pick.map(p=>p?parseRN(p):null);if(chs.some(c=>!c)){H.cols=H.model.map(m=>({S:m.S,A:null,T:null,B:null}));return}
+    const fixed=H.model.map(m=>({S:m.S})),bad=chs.map((ch,i)=>chordTones(H.k,ch).some(n=>pcOf(n)===pcOf(fixed[i].S))?-1:i).filter(i=>i>=0);
+    if(bad.length){bad.forEach(i=>H.issues.push({c:i,v:['S'],msg:`Chord ${i+1}: the melody note ${nName(fixed[i].S)} isn’t in ${rnLabel(H.k,chs[i])}`,sev:'err'}));H.cols=H.model.map(m=>({S:m.S,A:null,T:null,B:null}));return}
+    const v=voiceProg(H.k,chs,fixed);if(!v){H.issues.push({c:0,v:[],msg:'These chords can’t be voiced with this melody — try different positions.',sev:'err'});return}
+    H.cols=v.map(x=>({...x}));const userChs=chs;H.chs=userChs;H.issues=checkHarmony(H.k,userChs,H.cols);
+    const lab=i=>rnLabel(H.k,userChs[i]).replace(/[bcd]$/,''),n=userChs.length,a=lab(n-2).toUpperCase(),b=lab(n-1).toUpperCase();
+    H.issues.push(a.startsWith('V')&&b==='I'&&!userChs[n-1].inv?{c:n-1,v:[],msg:'Ends with a perfect cadence (V–I) ✓',sev:'good'}:a==='IV'&&b==='I'?{c:n-1,v:[],msg:'Ends with a plagal cadence (IV–I) ✓',sev:'good'}:b==='V'?{c:n-1,v:[],msg:'Ends on V (imperfect cadence) — a final phrase usually needs a perfect cadence',sev:'warn'}:{c:n-1,v:[],msg:'The ending is weak — finish with V–I',sev:'warn'});
