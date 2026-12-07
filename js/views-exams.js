@@ -498,3 +498,9 @@ function harmonyWorkshop(el,mode){
     H.cols=v.map(x=>({...x}));const userChs=chs;H.chs=userChs;H.issues=checkHarmony(H.k,userChs,H.cols);
     const lab=i=>rnLabel(H.k,userChs[i]).replace(/[bcd]$/,''),n=userChs.length,a=lab(n-2).toUpperCase(),b=lab(n-1).toUpperCase();
     H.issues.push(a.startsWith('V')&&b==='I'&&!userChs[n-1].inv?{c:n-1,v:[],msg:'Ends with a perfect cadence (V–I) ✓',sev:'good'}:a==='IV'&&b==='I'?{c:n-1,v:[],msg:'Ends with a plagal cadence (IV–I) ✓',sev:'good'}:b==='V'?{c:n-1,v:[],msg:'Ends on V (imperfect cadence) — a final phrase usually needs a perfect cadence',sev:'warn'}:{c:n-1,v:[],msg:'The ending is weak — finish with V–I',sev:'warn'});
+    userChs.forEach((c,i)=>{if(i&&lab(i-1).toUpperCase().startsWith('V')&&lab(i).toUpperCase()==='IV')H.issues.push({c:i,v:[],msg:`Chords ${i}–${i+1}: V to IV is a weak (backwards) progression`,sev:'warn'});
+      if(!c.seven&&c.inv===2&&!(userChs[i+1]&&userChs[i+1].deg===4))H.issues.push({c:i,v:[],msg:`Chord ${i+1}: a second inversion (c) should normally go to V`,sev:'warn'})});
+    if(H.issues.every(x=>x.sev==='good')){fx.confetti(120);addXP(12,'Lovely harmonisation!')}};
+  const resHTML=()=>{if(H.issues==null)return`<h3>Feedback</h3><p class="hint">${mode==='harmonise'?'Choose a chord for every melody note.':'Write all the missing parts, then press <b>Check</b>.'}</p>`;
+    const e=H.issues.filter(x=>x.sev==='err'),w=H.issues.filter(x=>x.sev==='warn'),g=H.issues.filter(x=>x.sev==='good'),score=Math.max(0,10-e.length*2-w.length);
+    return`<div class="row c" style="justify-content:space-between"><h3 style="margin:0">Feedback</h3><span class="pill" style="color:${!e.length?'#3ee69a':'#ff5577'}">${!e.length&&!w.length?'Perfect! ':''}${score}/10</span></div>
