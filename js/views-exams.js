@@ -504,3 +504,11 @@ function harmonyWorkshop(el,mode){
   const resHTML=()=>{if(H.issues==null)return`<h3>Feedback</h3><p class="hint">${mode==='harmonise'?'Choose a chord for every melody note.':'Write all the missing parts, then press <b>Check</b>.'}</p>`;
     const e=H.issues.filter(x=>x.sev==='err'),w=H.issues.filter(x=>x.sev==='warn'),g=H.issues.filter(x=>x.sev==='good'),score=Math.max(0,10-e.length*2-w.length);
     return`<div class="row c" style="justify-content:space-between"><h3 style="margin:0">Feedback</h3><span class="pill" style="color:${!e.length?'#3ee69a':'#ff5577'}">${!e.length&&!w.length?'Perfect! ':''}${score}/10</span></div>
+      <div class="checks">${[...e.map(x=>['no',x.msg]),...w.map(x=>['warn',x.msg]),...g.map(x=>['ok',x.msg])].map(([c,m])=>`<div class="chk ${c}"><span>${c==='no'?'✕':c==='warn'?'!':'✓'}</span><div><b>${m}</b></div></div>`).join('')||'<div class="chk ok"><span>✓</span><div><b>No errors — every chord is complete and the parts move correctly.</b></div></div>'}</div>`};
+  keyOverride=ch=>{if(mode==='harmonise')return false;const c=H.sel.c,v=H.sel.v,n=H.cols[c][v];
+    if(/^[1-4]$/.test(ch)){const nv=VO[+ch-1];if(!H.given[nv]){H.sel.v=nv;render()}return true}
+    if(ch==='arrowleft'||ch==='arrowright'){H.sel.c=Math.max(0,Math.min(H.cols.length-1,c+(ch==='arrowleft'?-1:1)));render();return true}
+    if((ch==='arrowup'||ch==='arrowdown')&&!H.given[v]){const base=n?nDia(n):(v==='S'?35:v==='A'?32:v==='T'?27:22);H.sel.c=c;const keep=H.sel.c;setNote(c,v,base+(n?(ch==='arrowup'?1:-1):0));H.sel.c=keep;render();return true}
+    if((ch==='delete'||ch==='backspace')&&!H.given[v]){H.cols[c][v]=null;H.issues=null;render();return true}return false};
+  fresh();render();
+}
