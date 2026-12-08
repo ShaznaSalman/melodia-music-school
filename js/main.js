@@ -16,3 +16,16 @@ $('#vol').oninput=e=>{store.settings.vol=+e.target.value;persist();if(master)mas
 
 /* piano label preferences */
 const applyLabels=()=>{const s=store.settings;$('#piano').classList.toggle('nonames',s.names===false);$('#piano').classList.toggle('nokeys',s.keys===false);document.body.classList.toggle('nocolors',s.colors===false);
+  $('#showNames').checked=s.names!==false;$('#showKeys').checked=s.keys!==false;$('#showColors').checked=s.colors!==false};
+[['showNames','names'],['showKeys','keys'],['showColors','colors']].forEach(([id,k])=>$('#'+id).onchange=e=>{store.settings[k]=e.target.checked;persist();applyLabels()});
+applyLabels();
+
+/* piano drawer: each screen decides; the user can override until they navigate */
+/* in lessons the piano starts hidden; if you open (or close) it there, later lessons remember that */
+const rememberLessonPiano=on=>{if(/^#\/learn\//.test(location.hash)){store.settings.lessonPiano=on;persist()}};
+$('#pianoFab').onclick=()=>{const on=!document.body.classList.contains('piano-on');setPiano(on);rememberLessonPiano(on);ac()};
+$('#pianoClose').onclick=()=>{setPiano(false);rememberLessonPiano(false)};
+addEventListener('keydown',e=>{if(e.key==='`'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();$('#pianoFab').click()}if(e.key==='Escape')$('#soundPop').classList.remove('open')});
+
+route();
+if(!store.profile)setTimeout(()=>onboarding(),350);
