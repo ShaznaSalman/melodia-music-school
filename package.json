@@ -1,0 +1,9 @@
+{
+  "name": "melodia",
+  "private": true,
+  "description": "Melodia: learn music in the browser.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\""
+  }
+}
