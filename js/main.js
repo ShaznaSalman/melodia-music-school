@@ -2,6 +2,7 @@
    Melodia — start-up
    ========================================================= */
 buildPiano();
+buildDock();
 renderXP();
 
 /* sound popover */

@@ -128,10 +128,10 @@ function buildPiano(){
 function labelKeys(){const inv={};for(const[ch,o]of Object.entries(KEYMAP))inv[kbBase+o]=ch.toUpperCase();
   for(const m in keyEl)keyEl[m].innerHTML=`<span class="kb">${inv[m]||''}</span><span class="nm">${pcName(+m)}${+m%12===0?`<i>${Math.floor(m/12)-1}</i>`:''}</span>`;
   $('#octInfo')&&($('#octInfo').textContent='Computer keys start at '+midiName(kbBase))}
-function flash(m,ms=250){const k=keyEl[Math.round(m)];if(!k)return;k.classList.add('on');clearTimeout(k._t);k._t=setTimeout(()=>k.classList.remove('on'),ms);fx.note(Math.round(m))}
+function flash(m,ms=250){typeof hitCell==='function'&&hitCell(Math.round(m));const k=keyEl[Math.round(m)];if(!k)return;k.classList.add('on');clearTimeout(k._t);k._t=setTimeout(()=>k.classList.remove('on'),ms);fx.note(Math.round(m))}
 function markWrong(m){const k=keyEl[m];if(!k)return;k.classList.add('wrong');setTimeout(()=>k.classList.remove('wrong'),350)}
-function hl(ms,cls='hl'){ms.forEach(m=>keyEl[toMidi(m)]?.classList.add(cls))}
-function clearHl(cls){$$('.key.'+cls).forEach(k=>k.classList.remove(cls))}
+function hl(ms,cls='hl'){ms.forEach(m=>{keyEl[toMidi(m)]?.classList.add(cls);$$(`#dockAlt [data-m="${toMidi(m)}"]`).forEach(c=>c.classList.add(cls))})}
+function clearHl(cls){$$('.key.'+cls+', #dockAlt .'+cls).forEach(k=>k.classList.remove(cls))}
 let noteHandler=null;
 function userNote(m){playNote(m,1);noteHandler?.(m)}
 addEventListener('keydown',e=>{
@@ -159,7 +159,8 @@ const ALIASES=[[/^theory\/drill$/,'practice/notes'],[/^theory\/keysig$/,'practic
   [/^songs\/melody\/(\d+)$/,'practice/hero/$1'],[/^songs\/melody$/,'practice/hero'],[/^songs\/playalong$/,'practice/playalong'],[/^songs\/library$/,'practice/library'],[/^songs$/,'practice'],
   [/^tools\/(.+)$/,'studio/$1'],[/^tools$/,'studio'],[/^progress$/,'me']];
 let pianoWanted=false;
-function usePiano(on=true){pianoWanted=on}
+// force: 'piano' for a screen that only works on the piano keys (Melody Hero)
+function usePiano(on=true,force=null){pianoWanted=on;if(typeof dockForced!=='undefined')dockForced=force}
 function route(){
   let h=location.hash.replace(/^#\/?/,'')||'home';
   for(const[re,to]of ALIASES)if(re.test(h)){location.replace('#/'+h.replace(re,to));return}
@@ -168,7 +169,7 @@ function route(){
   const name=parts[0],view=VIEWS[name]||VIEWS.home;const main=$('#main');main.innerHTML='';window.scrollTo(0,0);
   const el=document.createElement('div');el.className='view';main.appendChild(el);
   $$('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.v===name||(name==='learn'&&a.dataset.v==='home')));
-  pianoWanted=false;view(el,...parts.slice(1));setPiano(pianoWanted);
+  pianoWanted=false;if(typeof dockForced!=='undefined')dockForced=null;view(el,...parts.slice(1));setPiano(pianoWanted);typeof drawDock==='function'&&$('#dockTabs')&&drawDock();
 }
 addEventListener('hashchange',route);
 
@@ -231,8 +232,8 @@ function chordMidis(frets,tuning){return frets.map((f,i)=>f<0?null:tuning[i]+f).
 
 /* ---------------- fretboard ---------------- */
 function fretboard(el,tuning,opt={}){
-  const frets=opt.frets||15,cols=`50px repeat(${frets},1fr)`,inst=opt.inst||'guitar',strings=[...tuning].map((m,i)=>({m,i})).reverse();
-  let h=`<div class="fbwrap"><div class="fretboard">`;
+  const frets=opt.frets||15,cols=`${opt.open||50}px repeat(${frets},1fr)`,inst=opt.inst||'guitar',strings=[...tuning].map((m,i)=>({m,i})).reverse();
+  let h=`<div class="fbwrap"><div class="fretboard" style="--open:${opt.open||50}px">`;
   strings.forEach(({m,i},k)=>{h+=`<div class="fstring" style="grid-template-columns:${cols}">`;
     for(let f=0;f<=frets;f++)h+=`<div class="fcell${f===0?' open':''}" data-m="${m+f}" style="--sw:${1+(strings.length-1-k)*.5}px;--nc:${noteColor(m+f)}"><span>${pcName(m+f)}</span></div>`;h+='</div>'});
   h+=`<div class="fnums" style="grid-template-columns:${cols}">${Array.from({length:frets+1},(_,f)=>`<span>${f===0?'open':f}${[3,5,7,9,15].includes(f)?' •':f===12?' ••':''}</span>`).join('')}</div></div></div>`;
