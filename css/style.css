@@ -642,3 +642,7 @@ html,body{overflow-x:hidden}
 .hw-picks{display:grid;grid-template-columns:repeat(var(--n),minmax(90px,1fr));gap:6px;margin-top:10px;min-width:520px}
 .hw-picks select{background:var(--bg2);color:var(--text);border:1px solid var(--line2);border-radius:10px;padding:8px 6px;font:600 .82rem var(--body);width:100%}
 @media (max-width:820px){.svgopts{grid-template-columns:1fr 1fr}.gnum{font-size:3.6rem}.qn{width:30px;height:30px}}
+
+/* install as an app */
+.installcard:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px}
+.installcard p{margin:2px 0 0}

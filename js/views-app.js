@@ -392,10 +392,18 @@ VIEWS.me=el=>{
   <div class="kpis">
     <div class="kpi"><small>Total XP</small><b>${store.xp}</b></div><div class="kpi"><small>Streak</small><b>🔥 ${store.streak.count||0}</b></div>
     <div class="kpi"><small>Lessons</small><b>${done}/${LESSONS.length}</b></div><div class="kpi"><small>Songs mastered</small><b>${songs}</b></div>
-    <div class="kpi"><small>This week</small><b>${weekMinutes()} min</b></div></div><div id="pv"></div>`;
+    <div class="kpi"><small>This week</small><b>${weekMinutes()} min</b></div></div><div class="card installcard" id="installCard" hidden></div><div id="pv"></div>`;
   VIEWS.progress($('#pv'));$('#pv h1')?.remove();$('#pv p.sub')?.remove();setCrumbs([['Me']]);
   $('#redo').onclick=()=>onboarding(true);
+  drawInstall();
 };
+/* install Melodia as an app (it works offline once opened) */
+function drawInstall(){const c=$('#installCard');if(!c||typeof Pwa==='undefined')return;
+  if(Pwa.installed||(!Pwa.canInstall&&!Pwa.ios)){c.hidden=true;return}c.hidden=false;
+  c.innerHTML=`<div><b>📲 Install Melodia</b><p class="muted">Practise in its own window, even with no internet.</p></div>
+    ${Pwa.canInstall?'<button class="btn primary" id="inst">Install</button>':'<p class="muted">On iPhone or iPad: tap <b>Share</b> in Safari, then <b>Add to Home Screen</b>.</p>'}`;
+  const b=$('#inst',c);if(b)b.onclick=()=>Pwa.install()}
+addEventListener('pwa',drawInstall);
 
 /* ======================= ONBOARDING ======================= */
 function onboarding(force){
