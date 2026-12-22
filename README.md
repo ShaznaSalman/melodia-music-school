@@ -31,3 +31,10 @@ An interactive music school with a lesson map from basic to advanced theory, ear
 | `js/main.js` | start-up |
 
 Run it locally by opening `index.html` in a browser.
+
+## Install as an app and use offline
+
+Open Melodia once (from a web server or GitHub Pages, not straight from the file) and it keeps working with no internet. You can install it with the browser's install button or the card on the **Me** page. On iPhone: Share → Add to Home Screen.
+
+- `sw.js` keeps a copy of the app's files. When you add a file that the page loads, add it to `SHELL` and change `VERSION`.
+- `npm test` checks that every file the page loads is in that list.
