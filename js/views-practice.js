@@ -272,7 +272,7 @@ function toolCircle(el){
 /* ----- free play ----- */
 function toolFree(el){
   const S={hist:[],rec:false,notes:[],start:0};
-  el.innerHTML=`<h1>🎙️ Free Play & Record</h1><p class="sub">Play anything on the piano (change the sound with the 🔊 button at the top). Record a take and play it back.</p>
+  el.innerHTML=`<h1>🎙️ Free Play & Record</h1><p class="sub">Play anything on the instrument at the bottom of the screen: piano, guitar, bass, ukulele, violin, flute or drums. Switch with the tabs above it. Record a take and play it back.</p>
   <div class="row"><div class="card grow"><h3>Notes you played</h3><div class="chips" id="fH"><span class="hint">Press any key…</span></div>
    <div class="row" style="margin-top:16px"><button class="btn" id="fR">⏺ Record</button><button class="btn" id="fP" disabled>▶ Play back</button><button class="btn" id="fC">Clear</button></div><p class="hint" id="fI"></p></div>
    <div class="card grow"><h3>Ideas</h3><ul class="lbody" style="margin-left:20px"><li>Improvise using only black keys — that’s the F♯ major pentatonic, it always sounds good!</li><li>Make up a 4-note motif, then repeat it starting on different notes.</li><li>Record a chord loop, then play it back and improvise over it.</li><li>Try the same melody with Piano, Violin and Flute sounds.</li></ul></div></div>`;

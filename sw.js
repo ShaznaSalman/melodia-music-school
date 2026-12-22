@@ -3,7 +3,7 @@
      is only used when there is no connection (so a page never mixes old and new files)
    - Google fonts: cached the first time they are used
 */
-const VERSION = 'mel-2026-12-18';
+const VERSION = 'mel-2026-12-22b';
 const FONTS = 'mel-fonts';
 const SHELL = [
   './',
@@ -16,6 +16,8 @@ const SHELL = [
   'js/core.js',
   'js/data-theory.js',
   'js/data-instruments.js',
+  'js/dock-art.js',
+  'js/dock.js',
   'js/data-songs.js',
   'js/data-exams.js',
   'js/views-learn.js',

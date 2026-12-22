@@ -216,7 +216,7 @@ function heroPicker(el){
 }
 function heroGame(el,idx){
   const S=MELODIES[idx];if(!S)return go('practice/hero');
-  setCrumbs([[S.name]]);usePiano(true);
+  setCrumbs([[S.name]]);usePiano(true,'piano');
   const notes=[];let t=0;parseSeq(S.n).forEach(([m,d])=>{if(m!=null)notes.push({m,t,d,st:0});t+=d});const END=t;
   el.innerHTML=`<div class="hero-stage"><canvas id="hc"></canvas>
     <div class="hero-hud">
