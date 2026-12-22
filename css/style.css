@@ -228,7 +228,7 @@ table.simple tr:last-child td{border-bottom:0}
 .fbwrap{overflow-x:auto;padding-bottom:4px}
 .fretboard{min-width:760px;background:linear-gradient(180deg,#3b2414,#2a180c);border-radius:14px;padding:8px 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 16px 40px -20px #000}
 .fstring{display:grid;position:relative}
-.fstring::before{content:'';position:absolute;left:50px;right:0;top:50%;height:var(--sw,1px);background:linear-gradient(90deg,#d8d2c2,#a7a095);transform:translateY(-50%);opacity:.85}
+.fstring::before{content:'';position:absolute;left:var(--open,50px);right:0;top:50%;height:var(--sw,1px);background:linear-gradient(90deg,#d8d2c2,#a7a095);transform:translateY(-50%);opacity:.85}
 .fcell{height:32px;display:grid;place-items:center;border-right:2px solid #b8b09a55;position:relative;cursor:pointer;z-index:1}
 .fcell.open{border-right:5px solid #efe7d0;background:rgba(0,0,0,.25)}
 .fcell span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.66rem;font-weight:800;opacity:0;transform:scale(.4);transition:.25s var(--ease);background:var(--nc);color:#140f24}
@@ -646,3 +646,118 @@ html,body{overflow-x:hidden}
 /* install as an app */
 .installcard:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px}
 .installcard p{margin:2px 0 0}
+
+/* ======================= the playing dock: any instrument ======================= */
+body[data-dock=guitar]{--pianoH:288px} body[data-dock=ukulele]{--pianoH:262px} body[data-dock=bass],body[data-dock=violin]{--pianoH:224px} body[data-dock=flute]{--pianoH:214px} body[data-dock=drums]{--pianoH:222px}
+.docktabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:none;max-width:60%}
+.docktabs::-webkit-scrollbar{display:none}
+.docktabs button{display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;font:600 .78rem var(--body);white-space:nowrap;transition:.2s var(--ease)}
+.docktabs button span{font-size:1rem}
+.docktabs button:hover{color:var(--text);border-color:var(--a1)}
+.docktabs button.on{background:linear-gradient(135deg,var(--a1),var(--a3));color:#fff;border-color:transparent;box-shadow:0 6px 18px -8px var(--a3)}
+.docktabs button.off{opacity:.35}
+.dockalt{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.dockalt .fbwrap{flex:1}
+.dockalt .fretboard{min-width:720px;padding:6px 0}
+.dockalt .fcell{height:24px}
+.dockalt .fcell span{width:20px;height:20px;font-size:.6rem}
+.dockalt .fcell.hl span,.dockalt .fcell.next span,.dockalt .fcell.root span{opacity:1;transform:scale(1);box-shadow:0 0 12px -2px var(--nc)}
+.dockalt .fcell.wrong span{opacity:1;background:var(--bad);transform:scale(1.1)}
+.dockfb.fretless .fcell:not(.open){border-right-color:transparent}
+.dockfb.fretless .fretboard{background:linear-gradient(180deg,#1d1612,#0f0b09)}
+.strum{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;flex:none}
+.strum .hint{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-right:4px}
+.chordbtn{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:12px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,210,63,.14),rgba(255,210,63,.04));color:var(--text);cursor:pointer;font:700 .9rem var(--body);transition:transform .15s var(--ease)}
+.chordbtn kbd{font-size:.62rem;padding:0 5px}
+.chordbtn:hover{border-color:var(--gold)} .chordbtn.hit{transform:scale(.94);background:var(--gold);color:#140f24}
+.flutebody{flex:1;display:flex;align-items:center;gap:2px;padding:14px 18px;border-radius:60px;background:linear-gradient(180deg,#e9edf5,#a6aebf 55%,#7d8597);box-shadow:inset 0 2px 0 #fff,inset 0 -4px 10px rgba(0,0,0,.25),0 16px 30px -18px #000;overflow-x:auto}
+.hole{position:relative;flex:1;min-width:44px;height:100%;max-height:120px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:0 0 4px}
+.hole i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5d6577,#1b1f2a 70%);box-shadow:0 0 0 4px #c9ced9,0 0 0 6px #8c93a3;transition:.15s var(--ease)}
+.hole b{font-size:.72rem;color:#1b1f2a} .hole b small{font-size:.55rem;margin-left:1px;opacity:.7}
+.hole:hover i,.hole.hit i,.hole.hl i,.hole.next i{background:var(--nc);box-shadow:0 0 0 4px #fff,0 0 18px var(--nc)}
+.hole .sharp{position:absolute;top:2px;right:-11px;z-index:2;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.5rem;font-weight:800;color:#fff;background:#2a2f3c;box-shadow:0 0 0 2px #c9ced9}
+.hole .sharp.hit,.hole .sharp:hover,.hole .sharp.hl{background:var(--nc);color:#140f24}
+.pads{flex:1;display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
+.pad{border-radius:16px;border:1px solid var(--line2);cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 .85rem var(--body);background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.14),rgba(255,255,255,.03));transition:transform .1s}
+.pad kbd{font-size:.65rem}
+.pad-kick{background:radial-gradient(circle at 50% 30%,#ff557755,#ff557711)} .pad-snare{background:radial-gradient(circle at 50% 30%,#ffd23f55,#ffd23f11)}
+.pad-hat,.pad-ohat{background:radial-gradient(circle at 50% 30%,#00e0ff55,#00e0ff11)} .pad-tom{background:radial-gradient(circle at 50% 30%,#3ee69a55,#3ee69a11)}
+.pad-crash,.pad-ride{background:radial-gradient(circle at 50% 30%,#ff4fd855,#ff4fd811)} .pad-clap,.pad-rim{background:radial-gradient(circle at 50% 30%,#7c5cff66,#7c5cff11)}
+.pad.hit{animation:padhit .25s var(--ease)} @keyframes padhit{0%{transform:scale(.9);filter:brightness(1.8)}100%{transform:none}}
+@media (max-width:760px){
+  .docktabs{max-width:none;flex:1} .docktabs button b{display:none} .docktabs button{padding:5px 8px}
+  .pbar .ptitle{display:none}
+  .pads{grid-template-columns:repeat(5,1fr)} body[data-dock=drums]{--pianoH:262px}
+  .chordbtn{padding:6px 10px} .chordbtn kbd{display:none}
+}
+.pbar .ptitle{display:none}
+/* ---- the instruments drawn as themselves ---- */
+body[data-dock=guitar],body[data-dock=ukulele]{--pianoH:326px} body[data-dock=bass],body[data-dock=violin]{--pianoH:282px} body[data-dock=flute]{--pianoH:190px} body[data-dock=drums]{--pianoH:300px}
+.instrwrap{flex:1;overflow-x:auto;overflow-y:hidden;display:flex;justify-content:center;scrollbar-width:thin}
+.instr{display:flex;align-items:flex-start;height:var(--H);min-width:1060px;width:100%;max-width:1180px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+.instr svg.head,.instr svg.body{flex:none;display:block}
+.instr .neck{flex:1;min-width:0;position:relative;margin-left:-1px;margin-right:-1px;z-index:1}
+.instr .dockfb,.instr .fbwrap{height:100%}
+.instr .fbwrap{overflow:visible;padding:0}
+.instr .fretboard{min-width:0!important;height:100%;padding:4px 0;border-radius:0;background:linear-gradient(180deg,color-mix(in srgb,var(--board),#fff 10%),var(--board) 30%,var(--board) 70%,color-mix(in srgb,var(--board),#000 30%));box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.4)}
+.instr .fnums{display:none}
+.instr .fcell{height:var(--cell);border-right:3px solid #cfd4dc;box-shadow:1px 0 0 rgba(0,0,0,.35)}
+.instr .fcell.open{border-right:6px solid #f3ead2;background:rgba(0,0,0,.18);box-shadow:none}
+.instr .fcell span{width:calc(var(--cell) - 3px);height:calc(var(--cell) - 3px);font-size:.56rem}
+.instr .fcell.inlay::after{content:'';position:absolute;left:50%;bottom:0;width:11px;height:11px;border-radius:50%;transform:translate(-50%,50%);background:radial-gradient(circle at 35% 35%,#fff,#e8dfc8 60%,#b9ad8e);z-index:-1}
+.instr .fstring::before{background:linear-gradient(180deg,#fff,#b8b2a2);box-shadow:0 1px 1px rgba(0,0,0,.5)}
+.instr .dockfb.fretless .fcell:not(.open){border-right-color:transparent;box-shadow:none}
+.instr-violin .fretboard{background:linear-gradient(180deg,#2a2424,#0c0a0a 40%,#000)}
+.instr-bass .fretboard{border-radius:0}
+.dockalt .instr .fcell:hover span{opacity:.75;transform:scale(.95)}
+/* flute */
+.flute{display:flex;align-items:center;min-width:980px;width:100%;max-width:1500px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+.flute .fhead{width:120px;height:90px;flex:none} .flute .ffoot{width:80px;height:90px;flex:none}
+.flute .flutebody{flex:1;height:64px;max-height:64px;padding:0 6px;border-radius:0;margin:0 -1px;background:linear-gradient(180deg,#f6f8fc,#c3c9d6 45%,#7d8597);box-shadow:none;overflow:visible;position:relative}
+.flute .flutebody::before{content:'';position:absolute;left:0;right:0;top:12px;height:3px;background:#8c93a3;border-radius:2px}
+.flute .hole{height:64px;justify-content:center;gap:0;min-width:38px}
+.flute .hole i{width:30px;height:30px;background:radial-gradient(circle at 40% 35%,#f6f8fc,#aab1c0 60%,#6b7280);box-shadow:0 0 0 2px #8c93a3,0 3px 4px rgba(0,0,0,.35)}
+.flute .hole i::after{content:'';display:block;width:12px;height:12px;margin:9px auto;border-radius:50%;background:#3a3f4c}
+.flute .hole b{position:absolute;bottom:-20px;font-size:.66rem;color:var(--muted)} .flute .hole b small{font-size:.5rem}
+.flute .hole:hover i,.flute .hole.hit i,.flute .hole.hl i,.flute .hole.next i{background:radial-gradient(circle at 40% 35%,#fff,var(--nc));box-shadow:0 0 0 2px #fff,0 0 16px var(--nc)}
+.flute .hole .sharp{top:-12px;right:-12px;width:20px;height:20px;background:radial-gradient(circle at 40% 35%,#f6f8fc,#8c93a3);color:#1b1f2a;font-size:.45rem;box-shadow:0 0 0 1px #6b7280}
+/* drum kit */
+.kitwrap{min-width:820px;width:100%;max-width:1060px;display:flex;justify-content:center}
+.kit{height:236px;width:auto;max-width:100%;overflow:visible;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+.kp{cursor:pointer;transform-box:fill-box;transform-origin:center;outline:none}
+.kp:hover>:not(.klab){filter:brightness(1.15)}
+.kp:focus-visible>:not(.klab){filter:drop-shadow(0 0 6px #ff4fd8)}
+.kp.hit{animation:kphit .28s var(--ease)} @keyframes kphit{0%{transform:scale(.96);filter:brightness(1.7)}100%{transform:none}}
+.klab rect{fill:rgba(14,11,30,.82);stroke:rgba(255,255,255,.18)} .klab text{fill:#f5f3ff;font:700 11px var(--body)}
+.kp[data-t=rim] .klab,.kp[data-t=ohat] .klab{opacity:.9}
+@media (max-width:760px){
+  body[data-dock=guitar],body[data-dock=ukulele]{--pianoH:318px} body[data-dock=drums]{--pianoH:292px}
+  .instr{min-width:980px} .kitwrap{min-width:760px}
+}
+.instr-violin{max-width:900px;min-width:860px} .instr-ukulele{max-width:1000px}
+.instrwrap{justify-content:flex-start} .instrwrap>*{margin:0 auto}
+@media (max-width:760px){
+  .kitwrap{min-width:0} .kit{width:100%;height:auto;max-height:236px}
+  body[data-dock=drums]{--pianoH:236px}
+}
+@media (max-width:760px){ .kitwrap{min-width:640px} .kit{width:640px;max-height:none} body[data-dock=drums]{--pianoH:280px} }
+/* ---- materials: chrome frets, grained neck, vibrating strings, a spotlight ---- */
+.instr .fretboard{background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 5px,rgba(0,0,0,.08) 5px 6px,transparent 6px 11px),linear-gradient(180deg,color-mix(in srgb,var(--board),#fff 14%),var(--board) 25%,var(--board) 75%,color-mix(in srgb,var(--board),#000 35%))}
+.instr-violin .fretboard{background:linear-gradient(180deg,#2e2828,#0c0a0a 35%,#050404 75%,#000)}
+.instr .fcell{border-right:0;box-shadow:none;background:linear-gradient(90deg,transparent calc(100% - 5px),rgba(0,0,0,.45) calc(100% - 5px),#8c93a3 calc(100% - 4px),#fdfdff calc(100% - 2.5px),#9aa1ad 100%)}
+.instr .fcell.open{border-right:0;background:linear-gradient(90deg,rgba(0,0,0,.2) calc(100% - 8px),#e8dcc0 calc(100% - 8px),#fffaf0 calc(100% - 4px),#cbbd9a 100%)}
+.instr .dockfb.fretless .fcell:not(.open){background:none}
+.instr .fstring::before{background:linear-gradient(180deg,#fff,#a9a39a);box-shadow:0 2px 1px rgba(0,0,0,.45)}
+.instr-guitar .fstring:nth-child(n+3)::before,.instr-bass .fstring::before{background:repeating-linear-gradient(90deg,#f3d08a 0 1px,#a07a32 1px 2px);height:calc(var(--sw) + .6px)}
+.instr-ukulele .fstring::before{background:#f4efe2}
+.fstring.ring::before{animation:vib .7s cubic-bezier(.2,.6,.3,1)}
+@keyframes vib{0%{transform:translateY(-50%) scaleY(3.2);filter:blur(.6px);box-shadow:0 0 8px #fff8}12%{transform:translateY(calc(-50% + 1.6px)) scaleY(2.4)}24%{transform:translateY(calc(-50% - 1.4px)) scaleY(2)}40%{transform:translateY(calc(-50% + .8px)) scaleY(1.5)}60%{transform:translateY(calc(-50% - .4px)) scaleY(1.2)}100%{transform:translateY(-50%);filter:none}}
+.instr .fcell.inlay::after{width:12px;height:12px;background:radial-gradient(circle at 35% 30%,#fff,#e6f3f5 35%,#9ec7d8 60%,#c7a8d8 80%,#8a9db0)}
+.instrwrap{position:relative;isolation:isolate}
+.instrwrap::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 55% 70% at 50% 55%,rgba(124,92,255,.22),rgba(255,79,216,.08) 45%,transparent 72%)}
+.instr{filter:drop-shadow(0 22px 22px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(124,92,255,.15))}
+.instr svg.head,.instr svg.body{overflow:visible}
+.flute .flutebody{background:linear-gradient(180deg,#ffffff 0%,#eef1f7 22%,#b9c0cd 50%,#7d8597 80%,#a9b0be 100%)}
+.flute .hole i{background:radial-gradient(circle at 38% 30%,#fff,#d6dbe5 40%,#8c93a3 75%,#5c6270);box-shadow:0 0 0 2px #9aa1ad,0 4px 5px rgba(0,0,0,.4),inset 0 -2px 3px rgba(0,0,0,.25)}
+.flute .hole i::after{background:radial-gradient(circle at 40% 35%,#5c6270,#1b1f2a)}
+.kp.hit .klab{opacity:1}
